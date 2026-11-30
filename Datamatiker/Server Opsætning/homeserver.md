@@ -1,6 +1,6 @@
 ---
 host: homeserver
-opdateret: 2026-11-30 15:11
+opdateret: 2026-11-30 15:33
 os: Ubuntu 26.04.1 LTS (kerne 7.0.0-44)
 tags: [server, homelab]
 ---
@@ -18,7 +18,7 @@ En lille Ubuntu-server på en AMD G-Series-tynd klient. Den kører automatiske C
 | RAM | 14 GiB + 4 GiB swap |
 | Disk | Intel SSD 240 GB, LVM `/`: 13 GB brugt, 193 GB fri (7 %) |
 | OS | Ubuntu 26.04.1 LTS, kerne 7.0.0-44-generic |
-| Oppetid | 4 dage |
+| Oppetid | 4 dage, 48 min |
 
 ## Netværk og adgang
 | Hvad | Værdi | Bemærkning |
@@ -80,9 +80,11 @@ Ubuntu-standardting (NetworkManager, chrony, rsyslog, snapd, udisks2, fwupd, Mod
 ## Opmærksomhedspunkter
 - **Uptime Kuma kører ikke.** Start den med `cd ~/docker/uptime-kuma && sudo docker compose up -d`.
 - **Simon er ikke i `docker`-gruppen**, selvom tjeklisten i [[00 - Oversigt]] siger "`hello-world` virker uden sudo". Docker-status kan derfor kun ses med sudo. Kør `sudo usermod -aG docker simon` (log ud og ind bagefter), så skill'en kan læse containerne direkte.
-- **Jobsøgningen fejlede ved testkørslen 30-11 kl. 13:46** ("Execution error" i loggen). Tjek `~/logs/job-soegning-2026-11-30.log`.
+- **Jobsøgningen er ikke kørt færdig endnu.** Testkørslen 30-11 kl. 13:46 gav "Execution error", og den næste kl. 13:47 stopper efter `git pull` uden en "Slut"-linje (processen kører ikke længere, så den er afbrudt). Tjek `~/logs/job-soegning-2026-11-30.log` og kør `~/bin/job-soegning.sh` igen manuelt.
 - **To opsætninger til jobsøgning:** cron bruger `~/bin/job-soegning.sh`, men skill'en har også sin egen `run.sh` med strammere værktøjsrettigheder. Vælg én.
 - `git-autopull.sh` søger i `~/Code`, som ikke findes på serveren.
+- **Autopull-loggen viser vaulten to gange pr. kørsel**, selvom der kun er ét repo (`~/Documents/Obsidian/Obsidian`). Harmløst, men tyder på at linjen skrives dobbelt.
+- **`~/docker` er ikke et git-repo**, selvom [[09 - Docker]] anbefaler det (`git init` + `.gitignore`).
 - **Cockpit (9090) og SSH lytter på alle interfaces.** Tjek at ufw kun tillader dem fra LAN/Tailscale.
 - **Ingen backup** er sat op, selvom [[14 - Næste skridt]] kalder det det vigtigste.
 
@@ -91,6 +93,7 @@ Ubuntu-standardting (NetworkManager, chrony, rsyslog, snapd, udisks2, fwupd, Mod
 - Hvilke tjenester skal Uptime Kuma overvåge?
 
 ## Ændringslog
+- 2026-11-30 15:33: Ingen ændringer i services. Tilføjet: jobsøgningens anden testkørsel blev afbrudt, autopull logger vaulten dobbelt, `~/docker` er ikke versioneret.
 - 2026-11-30: Første version af noten.
 
 ## Mine noter
