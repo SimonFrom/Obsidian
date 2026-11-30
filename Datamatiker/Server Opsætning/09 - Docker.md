@@ -4,11 +4,11 @@ tags: [server, linux, homelab, docker]
 
 # 09 – Docker
 
-← [[08 - Tailscale]] | Næste: [[10 - Claude Code]] →
+← [[08 - Tailscale]] | Næste: [[10 - Immich, Pi-hole og Nextcloud]] →
 
 Docker installeres fra **Dockers eget apt-repository**. Ikke `docker.io` fra Ubuntu (gammel version) og ikke snap (problemer med rettigheder og mapper).
 
-## 1. Fjern eventuelle gamle/konfliktende pakker
+## 1. Fjern eventuelle Hgamle/konfliktende pakker
 
 ```bash
 for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do
@@ -176,4 +176,4 @@ Viser containere, logs, CPU/RAM og giver mulighed for at genstarte containere me
 
 ---
 
-Næste: [[10 - Claude Code]] →
+Næste: [[10 - Immich, Pi-hole og Nextcloud]] →

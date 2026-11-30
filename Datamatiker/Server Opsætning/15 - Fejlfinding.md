@@ -2,7 +2,7 @@
 tags: [server, linux, homelab, fejlfinding]
 ---
 
-# 14 – Fejlfinding
+# 15 – Fejlfinding
 
 ← [[00 - Oversigt]]
 

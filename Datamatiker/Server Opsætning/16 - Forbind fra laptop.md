@@ -2,7 +2,7 @@
 tags: [server, linux, homelab, ssh, tailscale, herdr]
 ---
 
-# 15 – Forbind fra min laptop
+# 16 – Forbind fra min laptop
 
 ← [[00 - Oversigt]]
 

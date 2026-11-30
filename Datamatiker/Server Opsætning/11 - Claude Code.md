@@ -2,9 +2,9 @@
 tags: [server, linux, homelab, claude]
 ---
 
-# 10 – Claude Code
+# 11 – Claude Code
 
-← [[09 - Docker]] | Næste: [[11 - Cron job - Jobsøgning]] →
+← [[10 - Immich, Pi-hole og Nextcloud]] | Næste: [[12 - Cron job - Jobsøgning]] →
 
 ## 1. Installér (native installer)
 
@@ -114,4 +114,4 @@ claude update
 
 ---
 
-Næste: [[11 - Cron job - Jobsøgning]] →
+Næste: [[12 - Cron job - Jobsøgning]] →

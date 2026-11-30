@@ -41,7 +41,7 @@ systemctl status ssh
 Så får serveren altid den samme IP, uden at jeg skal ændre noget på serveren.
 
 > [!note] Alternativ: fast IP på selve serveren (netplan)
-> Kan routeren ikke lave reservationer, kan IP'en sættes i `/etc/netplan/`. Det er beskrevet i [[14 - Fejlfinding#Fast IP med netplan]].
+> Kan routeren ikke lave reservationer, kan IP'en sættes i `/etc/netplan/`. Det er beskrevet i [[15 - Fejlfinding#Fast IP med netplan]].
 
 ## 3. Første SSH-login fra min primære PC
 

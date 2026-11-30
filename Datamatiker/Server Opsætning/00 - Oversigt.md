@@ -22,14 +22,15 @@ Rækkefølgen er valgt sådan, at jeg kan tage skærmen af så tidligt som mulig
 | 7 | [[07 - Teksteditor (micro)]] | ❌ | En editor jeg kan lide, før jeg skal redigere konfigurationsfiler |
 | 8 | [[08 - Tailscale]] | ❌ | Adgang til serveren hjemmefra og udefra uden at åbne porte i routeren |
 | 9 | [[09 - Docker]] | ❌ | Docker kører alle tjenesterne på serveren |
-| 10 | [[10 - Claude Code]] | ❌ | Kommer sidst, så Claude kan hjælpe med vedligehold og nye tjenester |
-| 11 | [[11 - Cron job - Jobsøgning]] | ❌ | Kører `job-soegning`-skill'en én gang om ugen om natten |
-| 12 | [[12 - Cron job - Auto pull af git repos]] | ❌ | `git pull` i alle repos hver nat |
-| 13 | [[13 - Næste skridt]] | ❌ | Backup, overvågning og forslag til tjenester |
+| 10 | [[10 - Immich, Pi-hole og Nextcloud]] | ❌ | Billedbackup, reklameblokering og egen sky – de første rigtige tjenester |
+| 11 | [[11 - Claude Code]] | ❌ | Kommer sidst, så Claude kan hjælpe med vedligehold og nye tjenester |
+| 12 | [[12 - Cron job - Jobsøgning]] | ❌ | Kører `job-soegning`-skill'en én gang om ugen om natten |
+| 13 | [[13 - Cron job - Auto pull af git repos]] | ❌ | `git pull` i alle repos hver nat |
+| 14 | [[14 - Næste skridt]] | ❌ | Backup, overvågning og forslag til tjenester |
 
-Fejlfinding: [[14 - Fejlfinding]]
+Fejlfinding: [[15 - Fejlfinding]]
 
-Ekstra enheder: [[15 - Forbind fra laptop]] – kan laves når som helst efter trin 8
+Ekstra enheder: [[16 - Forbind fra laptop]] – kan laves når som helst efter trin 8
 
 > [!tip] Hvorfor Claude Code til sidst?
 > Claude Code har mest værdi, når git, Docker og resten allerede er installeret. Så kan den arbejde direkte med `docker compose`, repos og logfiler. Den kan godt installeres tidligere, hvis jeg vil have hjælp undervejs.
@@ -73,10 +74,11 @@ Ret dem til, hvis jeg vælger noget andet:
 - [ ] Tailscale installeret på server og primær PC
 - [ ] Key expiry slået fra for serveren i Tailscale
 - [ ] Docker + Compose installeret, `hello-world` virker uden sudo
+- [ ] Immich, Pi-hole og Nextcloud kører (se [[10 - Immich, Pi-hole og Nextcloud]])
 - [ ] Claude Code installeret og logget ind
 - [ ] herdr-integration til Claude Code installeret
 - [ ] Vault klonet og skills kopieret til serveren
 - [ ] Cron job til ugentlig jobsøgning testet og oprettet
 - [ ] Cron job til natlig auto pull af git repos testet og oprettet
-- [ ] Laptop kan forbinde (se [[15 - Forbind fra laptop]])
+- [ ] Laptop kan forbinde (se [[16 - Forbind fra laptop]])
 - [ ] Backup sat op

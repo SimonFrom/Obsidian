@@ -2,9 +2,9 @@
 tags: [server, linux, homelab, claude, cron, job]
 ---
 
-# 11 – Cron job: ugentlig jobsøgning
+# 12 – Cron job: ugentlig jobsøgning
 
-← [[10 - Claude Code]] | Næste: [[12 - Cron job - Auto pull af git repos]] →
+← [[11 - Claude Code]] | Næste: [[13 - Cron job - Auto pull af git repos]] →
 
 Serveren kører min `job-soegning`-skill med Claude Code **én gang om ugen om natten** (natten til mandag kl. 03:00). Skill'en læser søgefilen i vaulten, skriver nye opslag i `Skal søges.md` og laver udkast til ansøgninger på Google Drev. Når den er færdig, bliver ændringerne pushet til GitHub, så de dukker op i Obsidian på min primære PC.
 
@@ -14,7 +14,7 @@ cron (man. 03:00) → job-soegning.sh → git pull → claude -p "/job-soegning"
 
 > [!info] Forudsætninger
 > - [[06 - Grundværktøjer og Git]]: serverens SSH-nøgle er lagt på GitHub
-> - [[10 - Claude Code]]: Claude Code er installeret og logget ind med min **claude.ai-konto**. Google Drev-connectoren følger med kontoen, og skill'en har brug for den.
+> - [[11 - Claude Code]]: Claude Code er installeret og logget ind med min **claude.ai-konto**. Google Drev-connectoren følger med kontoen, og skill'en har brug for den.
 
 ## 1. Hent vaulten til serveren
 
@@ -192,4 +192,4 @@ og i vaulten: `Datamatiker/Job/Jobsøgning/Kørselslog.md`.
 
 ---
 
-Næste: [[12 - Cron job - Auto pull af git repos]] →
+Næste: [[13 - Cron job - Auto pull af git repos]] →

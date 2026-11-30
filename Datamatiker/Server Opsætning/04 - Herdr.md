@@ -126,7 +126,7 @@ scp ~/.config/herdr/config.toml homeserver:~/.config/herdr/
 
 ## 7. Claude Code-integration (senere)
 
-Når Claude Code er installeret ([[10 - Claude Code]]), kobles herdr på, så den kan se Claude's status:
+Når Claude Code er installeret ([[11 - Claude Code]]), kobles herdr på, så den kan se Claude's status:
 
 ```bash
 herdr integration install claude
