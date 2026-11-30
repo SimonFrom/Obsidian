@@ -42,7 +42,7 @@ sudo systemctl enable --now tailscaled
 sudo tailscale up
 ```
 
-Installér også appen på telefonen, hvis jeg vil kunne nå serveren derfra. Laptoppen: se [[15 - Forbind fra laptop]].
+Installér også appen på telefonen, hvis jeg vil kunne nå serveren derfra. Laptoppen: se [[16 - Forbind fra laptop]].
 
 ## 5. MagicDNS – brug navnet i stedet for IP
 

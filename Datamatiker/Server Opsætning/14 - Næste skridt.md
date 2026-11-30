@@ -2,9 +2,9 @@
 tags: [server, linux, homelab]
 ---
 
-# 13 – Næste skridt
+# 14 – Næste skridt
 
-← [[12 - Cron job - Auto pull af git repos]] | Fejlfinding: [[14 - Fejlfinding]]
+← [[13 - Cron job - Auto pull af git repos]] | Fejlfinding: [[15 - Fejlfinding]]
 
 Grundopsætningen er færdig. Her er idéer til, hvad der er værd at lave bagefter, med de vigtigste først.
 
@@ -54,13 +54,13 @@ Når der er flere tjenester, kan jeg få adresser som `kuma.homeserver.ts.net` i
 
 ## 5. Populære tjenester til en hjemmeserver
 
+Immich, Pi-hole og Nextcloud er allerede sat op i [[10 - Immich, Pi-hole og Nextcloud]].
+
 | Tjeneste | Hvad |
 |----------|------|
 | **Jellyfin** | Egen Netflix til film og serier |
-| **Immich** | Billedbackup fra telefonen (Google Photos-alternativ) |
-| **Nextcloud** / **Seafile** | Filer og kalender |
+| **Seafile** | Filer (lettere alternativ til Nextcloud) |
 | **Vaultwarden** | Password manager (Bitwarden-kompatibel) |
-| **AdGuard Home** / **Pi-hole** | Reklameblokering for hele netværket |
 | **Home Assistant** | Smart home |
 | **Gitea** / **Forgejo** | Egen Git-server |
 | **Syncthing** | Synk mapper mellem enheder (fx min Obsidian-vault) |
