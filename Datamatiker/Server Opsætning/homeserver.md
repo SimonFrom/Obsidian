@@ -1,6 +1,6 @@
 ---
 host: homeserver
-opdateret: 2026-11-30 15:33
+opdateret: 2026-11-30 21:05
 os: Ubuntu 26.04.1 LTS (kerne 7.0.0-44)
 tags: [server, homelab]
 ---
@@ -61,6 +61,18 @@ Ubuntu-standardting (NetworkManager, chrony, rsyslog, snapd, udisks2, fwupd, Mod
 | Hver nat kl. 02:00 | `~/bin/git-autopull.sh` | `git pull --ff-only` af alle repos i `~/Documents`, `~/Code`, `~/docker`. Springer repos med lokale ændringer over | `~/logs/git-autopull-<dato>.log` | [[13 - Cron job - Auto pull af git repos]] |
 | Tirsdag kl. 03:00 | `~/bin/job-soegning.sh` | Puller vaulten, kører `claude -p "/job-soegning"`, committer og pusher resultatet til GitHub | `~/logs/job-soegning-<dato>.log` (slettes efter 90 dage) | [[12 - Cron job - Jobsøgning]] |
 
+## Automatisk genstart
+| Hvad | Opsætning | Bemærkning |
+|---|---|---|
+| Genstart efter opdateringer | `Unattended-Upgrade::Automatic-Reboot "true"`, kl. 04:00 (`/etc/apt/apt.conf.d/52unattended-upgrades-local`) | Genstarter kun, når en opdatering kræver det (fx ny kerne), ikke hver nat |
+| Docker | `docker.service` er enabled | Starter ved boot |
+| Uptime Kuma | restart policy `unless-stopped` | Starter igen sammen med Docker, medmindre den er stoppet manuelt |
+| Tailscale, Glances | enabled i systemd | Starter ved boot |
+| SSH | `ssh.service` står som disabled | Startes sandsynligvis via `ssh.socket`, når nogen forbinder |
+| Efter strømsvigt | ukendt | Kræver BIOS-indstillingen "Restore on AC Power Loss" |
+
+Der er ingen cron-jobs, der genstarter serveren.
+
 ## Værktøjer på serveren
 - **lazydocker**: TUI til at styre Docker-containere
 - **btop / htop / glances**: overvågning af ressourcer
@@ -91,8 +103,10 @@ Ubuntu-standardting (NetworkManager, chrony, rsyslog, snapd, udisks2, fwupd, Mod
 ## Åbne spørgsmål
 - Skal Cockpit kun være tilgængelig via Tailscale?
 - Hvilke tjenester skal Uptime Kuma overvåge?
+- Er "Restore on AC Power Loss" slået til i BIOS?
 
 ## Ændringslog
+- 2026-11-30 21:05: Tilføjet sektionen "Automatisk genstart" (genstart efter opdateringer kl. 04:00, Dockers restart policy, services der starter ved boot).
 - 2026-11-30 15:33: Ingen ændringer i services. Tilføjet: jobsøgningens anden testkørsel blev afbrudt, autopull logger vaulten dobbelt, `~/docker` er ikke versioneret.
 - 2026-11-30: Første version af noten.
 
