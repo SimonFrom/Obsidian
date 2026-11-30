@@ -159,9 +159,9 @@ micro ~/.ssh/authorized_keys      # slet linjen der ender på "laptop"
 
 ## Tjekliste
 
-- [ ] Tailscale, SSH og herdr installeret på laptoppen
-- [ ] Ny SSH-nøgle lavet på laptoppen
-- [ ] Nøglen lagt på serveren (GitHub, primær PC eller Tailscale SSH)
-- [ ] Laptoppen logget ind på Tailscale
-- [ ] `~/.ssh/config` sat op, og `ssh homeserver` virker
-- [ ] `herdr --remote homeserver` virker
+- [x] Tailscale, SSH og herdr installeret på laptoppen
+- [x] Ny SSH-nøgle lavet på laptoppen
+- [x] Nøglen lagt på serveren (GitHub, primær PC eller Tailscale SSH)
+- [x] Laptoppen logget ind på Tailscale
+- [x] `~/.ssh/config` sat op, og `ssh homeserver` virker
+- [x] `herdr --remote homeserver` virker
