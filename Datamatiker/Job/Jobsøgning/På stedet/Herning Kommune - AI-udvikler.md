@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1UGyDwf1eRyfOVqYvVmZ90UvC6KPFAr-KhNrJRwf6smU/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # AI-udvikler, Herning Kommune

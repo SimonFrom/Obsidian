@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1OUbzp57U28w52kGHJ8lMNQCGfsiAHduRXRbNO4zhqMk/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Integration Developer, Maki A/S
