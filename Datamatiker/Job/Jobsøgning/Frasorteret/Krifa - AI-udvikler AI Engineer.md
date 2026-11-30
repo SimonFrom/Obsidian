@@ -7,8 +7,8 @@ arbejdsform: hybrid (hjemmearbejde op til et par dage om ugen)
 frist: løbende
 fundet: 26/11/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/1OUKd4XDCarcBqjg8QSeoQL1c3RVqk43DAtsbuoCHzWM/edit
-cv: https://docs.google.com/document/d/1x3yfP606LPUTUSjVPA7ymykk7hyuvvha1ijrlsQNdIc/edit
+udkast:
+cv:
 sendt: false
 frasorter: true
 ---

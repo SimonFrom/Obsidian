@@ -7,7 +7,7 @@ arbejdsform: på stedet
 frist: 14/12/26
 fundet: 26/11/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/1Bbakw_9NAY6YguprVBncPKC5ivfnsxJOrqLyHFfHtpE/edit
+udkast:
 cv:
 sendt: false
 frasorter: true

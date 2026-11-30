@@ -4,7 +4,54 @@ Opslag, som agenten har set og valgt fra. De bliver ikke vurderet igen. Flyt et 
 
 Hver kørsel har sin egen boks, nyeste øverst. Den nyeste er foldet ud, de ældre er foldet sammen. Klik på en boks for at folde den ud.
 
-> [!note]+ 26/11/26 · 93 frasorteret
+> [!note]+ 30/11/26 · 25 frasorteret
+>
+> ### Frasorteret af dig
+>
+> | Stilling | Virksomhed | Note |
+> |---|---|---|
+> | [Softwareudvikler til Frontline & Automation](https://www.jobindex.dk/vis-job/h1718833) | NORMAL A/S | [[NORMAL AS - Softwareudvikler til Frontline & Automation\|note]] · udkast slettet |
+> | [AI-udvikler / AI Engineer](https://www.jobindex.dk/vis-job/h1718437) | Krifa | [[Krifa - AI-udvikler AI Engineer\|note]] · udkast slettet · CV slettet |
+> | [Senior AI Engineer](https://www.jobindex.dk/vis-job/h1716686) | GLS Denmark A/S | [[GLS Denmark AS - Senior AI Engineer\|note]] |
+> | [Developer – Dynamics 365 & Power Platform](https://www.jobindex.dk/vis-job/h1715666) | twoday A/S | [[twoday AS - Developer Dynamics 365 & Power Platform\|note]] |
+> | [IT-Integrationsudvikler](https://www.jobindex.dk/vis-job/h1718663) | V. Guldmann A/S | [[V. Guldmann AS - IT-Integrationsudvikler\|note]] |
+> | [Senior Platformspecialist – Dynamics 365, .NET og Azure](https://www.jobindex.dk/vis-job/h1715694) | Krifa | [[Krifa - Senior Platformspecialist Dynamics 365, .NET og Azure\|note]] |
+> | [Senior Software Developer (blind recruitment)](https://www.jobindex.dk/vis-job/h1714791) | DEIF A/S | [[DEIF AS - Senior Software Developer (blind recruitment)\|note]] |
+> | [Senior Data Engineer](https://www.jobindex.dk/vis-job/h1719803) | Elbek & Vejrup A/S | [[Elbek & Vejrup AS - Senior Data Engineer\|note]] |
+>
+> ### For langt væk
+>
+> | Stilling | Virksomhed | Sted | Bemærkning |
+> |---|---|---|---|
+> | [Bliv Senior Data Engineer til Financial Crime Prevention](https://www.jobindex.dk/vis-job/h1720538) | Nykredit | Taastrup eller Aalborg | Hjemmearbejde ikke oplyst. Databricks og PySpark, frist 14/12/26 |
+>
+> ### Ikke softwareudvikling
+>
+> | Stilling | Virksomhed | Bemærkning |
+> |---|---|---|
+> | [Application Engineer for Wind Turbine Controls](https://www.jobindex.dk/vis-job/h1720478) | DEIF A/S | Styring og idriftsættelse af vindmøller (C/C++, PLC, feltbusser, arbejde i højden) |
+> | [Teknisk IT-konsulent med stærk driftserfaring](https://www.jobindex.dk/vis-job/h1719891) | Morph IT ApS | Drift |
+> | [CTO](https://www.jobindex.dk/vis-job/r14125659) | Ukendt | Ledelse |
+> | [System- og sikkerhedskoordinator](https://www.jobindex.dk/vis-job/h1720409) | PFA | Infrastruktur og sikkerhed |
+> | [DevOps-konsulent med fokus på stabil drift af offentlige it-løsninger](https://www.jobindex.dk/vis-job/h1720091) | CGI Danmark A/S | Drift |
+> | [Operatør til Team 24/7](https://www.jobindex.dk/vis-job/h1720089) | JN Data A/S | Drift |
+> | [Er du vores nye IT-tekniker med flair for fejlsøgning?](https://www.jobindex.dk/vis-job/h1711603) | al dente software a/s | Support |
+> | [IT-supporter til DTU Bioengineering](https://www.jobindex.dk/vis-job/h1719914) | DTU | Support |
+> | [Atlassian Application Specialist](https://www.jobindex.dk/vis-job/h1720084) | Weibel Scientific A/S | Administration af Atlassian-værktøjer |
+> | [Data Scientist, Optimisation & Operations Research](https://www.jobindex.dk/vis-job/h1720067) | BESTSELLER | Optimering og dataanalyse, Aarhus C |
+> | [Senior Trader til Energihandel](https://www.jobindex.dk/vis-job/h1720155) | VEKS | Energihandel |
+> | [Aktuar til Alka Pricing and Modelling](https://www.jobindex.dk/vis-job/h1719915) | Tryg Forsikring A/S | Aktuar |
+> | [PhD scholarship in Data Science for Healthy and Sustainable Microbial Foods](https://www.jobindex.dk/vis-job/h1720447) | DTU | Ph.d.-stipendium |
+> | [PhD scholarship in Human health nutritional impact modelling](https://www.jobindex.dk/vis-job/h1719920) | DTU | Ph.d.-stipendium |
+> | [PhD scholarship in structural biology](https://www.jobindex.dk/vis-job/h1719918) | DTU | Ph.d.-stipendium |
+>
+> ### Andet
+>
+> | Stilling | Virksomhed | Grund | Bemærkning |
+> |---|---|---|---|
+> | [Digital Engineering Intern](https://www.jobindex.dk/vis-job/h1719646) | ABB A/S | Fjernet opslag | Middelfart. ABB skriver, at jobbet ikke længere er ledigt |
+
+> [!note]- 26/11/26 · 93 frasorteret
 >
 > ### Frasorteret af dig
 >
