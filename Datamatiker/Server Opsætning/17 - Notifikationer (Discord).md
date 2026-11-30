@@ -25,16 +25,16 @@ healthchecks.io (udefra) ──► Discord   (serveren er HELT nede / cron-job k
 ## 1. Discord: server, kanal og webhook
 
 1. Lav en privat Discord-server: **+** i venstre side → *Create My Own* → *For me and my friends*. Kald den fx `Homelab`.
-2. Lav kanaler:
-   - `#alarm` – ting der kræver handling (det her guiden bruger)
-   - evt. `#log` – "backup kørte OK" o.l., hvis jeg senere vil have det
-3. Kanalens tandhjul → **Integrations** → **Webhooks** → **New Webhook**
+2. Lav to kanaler:
+   - `#alarm` – ting der kræver, at jeg gør noget. Nævner mig (@), så der kommer push
+   - `#status` – godt at vide: jobsøgningens sammendrag, backup OK, nye versioner. Ingen @
+3. Lav en webhook i **hver** kanal: kanalens tandhjul → **Integrations** → **Webhooks** → **New Webhook**
    - Navn: `homeserver`, evt. et ikon
    - **Copy Webhook URL**
 4. Find mit bruger-ID, så alarmer kan nævne mig (`@Simon`) og give push, selvom kanalen er muted:
    - *User Settings* → *Advanced* → slå **Developer Mode** til
    - Højreklik på mit navn → **Copy User ID**
-5. På telefonen: hold på kanalen `#alarm` → *Notification Settings* → **All Messages**.
+5. På telefonen: hold på kanalen `#alarm` → *Notification Settings* → **All Messages**. `#status` kan stå på *Only @mentions*, så den ikke bipper.
 
 > [!danger] Webhook-URL'en er en adgangskode
 > Alle med URL'en kan skrive i kanalen. Den må aldrig i git eller i Obsidian. Lækker den: slet webhooken i Discord og lav en ny.
@@ -46,7 +46,10 @@ sudo micro /etc/notify.env
 ```
 
 ```bash
+# #alarm – standard
 DISCORD_WEBHOOK="https://discord.com/api/webhooks/1234567890/AbCdEf..."
+# #status – bruges med: notify -c status ...
+DISCORD_WEBHOOK_STATUS="https://discord.com/api/webhooks/1234567891/GhIjKl..."
 DISCORD_USER_ID="123456789012345678"
 ```
 
@@ -68,13 +71,27 @@ sudo micro /usr/local/bin/notify
 ```bash
 #!/usr/bin/env bash
 # Sender en besked til Discord.
-# Brug: notify [-l info|ok|warn|alarm] "Titel" ["Tekst"]
-#   alarm = rød + nævner mig (@), så der kommer push på telefonen
+# Brug: notify [-l info|ok|warn|alarm] [-c status] "Titel" ["Tekst"]
+#   -l alarm  = rød + nævner mig (@), så der kommer push på telefonen
+#   -c status = send til #status (DISCORD_WEBHOOK_STATUS) i stedet for #alarm
 set -euo pipefail
 source /etc/notify.env
 
 level=info
-if [ "${1:-}" = "-l" ]; then level="$2"; shift 2; fi
+channel=""
+while getopts "l:c:" opt; do
+  case "$opt" in
+    l) level="$OPTARG" ;;
+    c) channel="${OPTARG^^}" ;;    # status → STATUS
+    *) exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+
+# DISCORD_WEBHOOK_<KANAL>, ellers standard-webhooken (#alarm)
+var="DISCORD_WEBHOOK${channel:+_$channel}"
+url="${!var:-$DISCORD_WEBHOOK}"
+
 title="${1:?Mangler titel}"
 text="${2:-}"
 text="${text:0:3900}"   # Discord tillader max 4096 tegn i en embed
@@ -100,7 +117,7 @@ payload=$(jq -n \
 
 curl -fsS -m 10 --retry 3 --retry-all-errors --retry-delay 5 \
   -H "Content-Type: application/json" -d "$payload" \
-  "$DISCORD_WEBHOOK" > /dev/null
+  "$url" > /dev/null
 ```
 
 ```bash
@@ -114,6 +131,7 @@ sudo chmod 755 /usr/local/bin/notify
 ```bash
 notify "Test" "Hej fra homeserver"
 notify -l alarm "Test af alarm" "Her skulle jeg gerne få en push-besked"
+notify -c status -l ok "Test af status" "Den her skulle lande i #status"
 ```
 
 ## 4. Besked ved opstart og nedlukning
@@ -480,6 +498,294 @@ OnFailure=notify-failure@%n.service
 sudo systemctl daemon-reload
 ```
 
+## 10. Statusbesked når jobsøgningen har kørt
+
+Efter hver kørsel af `/job-soegning` ([[12 - Cron job - Jobsøgning]]) kommer der et kort sammendrag i `#status`:
+
+```
+📋 Jobsøgning 01/12/26
+21 nye · 2 udkast · 2 delvis match · 25 frasorteret
+
+Nye på listen:
+📝 AI Software Developer, Hesehus A/S · Odense C · hybrid · frist 14/01/27 · udkast
+🟡 Backend Developer, Firma X · Remote · frist løbende · delvis match
+⏳ …
+Udkast lavet til tidligere opslag:
+📝 Junior Developer, Maki · udkast
+
+Problemer: Jobnet sender videre til et login …
+```
+
+Stillingerne og "udkast" er links, der kan klikkes på. Fejler kørslen, kommer der i stedet en alarm i `#alarm` med slutningen af loggen.
+
+> [!info] Hvor kommer sammendraget fra?
+> Der bliver **ikke** spurgt Claude igen. Scriptet læser, hvad skill'en har ændret i vaulten (`git diff`), før det bliver committet:
+> - nye linjer i `Skal søges.md` → listen over opslag
+> - den nye linje i `Kørselslog.md` → tallene og problemerne
+>
+> Så koster det ingen ekstra tokens, og sammendraget passer altid med det, der rent faktisk står i vaulten.
+
+### Scriptet
+
+```bash
+micro ~/bin/job-summary.sh
+```
+
+```bash
+#!/usr/bin/env bash
+# Sender et sammendrag af jobsøgningen til Discord.
+# Kaldes af job-soegning.sh efter "git add -A" og før commit.
+# Brug: job-summary.sh <exit code fra claude> <logfil>
+set -uo pipefail
+
+STATUS="${1:-0}"
+LOG="${2:-}"
+VAULT="$HOME/Documents/Obsidian/Obsidian"
+LIST="Datamatiker/Job/Skal søges.md"
+RUNLOG="Datamatiker/Job/Jobsøgning/Kørselslog.md"
+MAX=12   # max antal opslag i beskeden (Discord har en grænse på længden)
+
+cd "$VAULT" || exit 1
+
+# Fejlede Claude? → alarm med slutningen af loggen
+if [ "$STATUS" != 0 ]; then
+  /usr/local/bin/notify -l alarm "Jobsøgningen fejlede (exit $STATUS)" \
+"Log: \`$LOG\`
+\`\`\`
+$(tail -n 20 "$LOG" 2>/dev/null | tail -c 1500)
+\`\`\`"
+  exit 0
+fi
+
+# Den nye linje i kørselsloggen
+run=$(git diff --cached -U0 -- "$RUNLOG" | grep '^+- ' | tail -n1 | sed 's/^+- //')
+if [ -z "$run" ]; then
+  /usr/local/bin/notify -l warn "Jobsøgningen skrev ikke i kørselsloggen" \
+    "Claude sluttede uden fejl, men der er ingen ny linje i \`Kørselslog.md\`. Tjek \`$LOG\`."
+  exit 0
+fi
+
+# "30/11/26 13:33 · 21 nye · … · problemer: …" → dato, tal og problemer
+dato=$(echo "$run" | cut -d' ' -f1)
+tal=$(echo "$run" | sed 's/ · problemer: .*//' | cut -d' ' -f4-)
+problemer=$(echo "$run" | sed -n 's/.* · problemer: //p')
+
+# Linjer på "Skal søges", der er fjernet / tilføjet i denne kørsel
+diff=$(git diff --cached -U0 -- "$LIST")
+removed_urls=$(echo "$diff" | grep '^-- \[' | grep -o '](http[^)]*)' | head -c 100000)
+
+nye=() ; opdateret=()
+while IFS= read -r line; do
+  [ -z "$line" ] && continue
+  url=$(echo "$line" | grep -o '](http[^)]*)' | head -n1)
+  # Gør linjen kortere: fjern "- [ ] " og [[note|note]]-linket
+  pretty=$(echo "$line" | sed -E 's/^\+- \[ \] //; s/ · \[\[[^]]*\]\]//')
+  case "$pretty" in
+    *"[udkast]("*)      icon="📝" ;;
+    *"udkast mangler"*) icon="⏳" ;;
+    *"delvis match"*)   icon="🟡" ;;
+    *)                  icon="•"  ;;
+  esac
+  if [ -n "$url" ] && grep -qF "$url" <<< "$removed_urls"; then
+    opdateret+=("$icon $pretty")
+  else
+    nye+=("$icon $pretty")
+  fi
+done < <(echo "$diff" | grep '^+- \[ \] ')
+
+liste() {   # liste <overskrift> <linjer…>  – max $MAX linjer
+  local title="$1"; shift
+  (( $# == 0 )) && return
+  echo "**$title**"
+  printf '%s\n' "${@:1:$MAX}"
+  (( $# > MAX )) && echo "… og $(( $# - MAX )) flere i \`Skal søges.md\`"
+  echo
+}
+
+text="**$tal**
+
+$(liste "Nye på listen:" "${nye[@]}")
+$(liste "Udkast lavet til tidligere opslag:" "${opdateret[@]}")"
+if [ -n "$problemer" ]; then
+  (( ${#problemer} > 500 )) && problemer="${problemer:0:500}…"
+  text+="
+**Problemer:** $problemer"
+fi
+
+/usr/local/bin/notify -c status -l ok "📋 Jobsøgning $dato" "$text"
+```
+
+```bash
+chmod +x ~/bin/job-summary.sh
+```
+
+### Ret `job-soegning.sh`
+
+Tre ændringer i `~/bin/job-soegning.sh` fra [[12 - Cron job - Jobsøgning#4. Script, der står for kørslen]]:
+
+1. En **`trap`**, så jeg får en alarm, hvis noget andet fejler (fx `git pull` eller `git push`).
+2. Claude må **ikke** stoppe scriptet, når den fejler (`|| status=$?`). Så kan fejlen sendes til Discord, og det, den nåede at lave, bliver stadig committet.
+3. **`job-summary.sh`** kaldes efter `git add -A`.
+
+```bash
+{
+  echo "=== Start $(date '+%F %T') ==="
+  trap '/usr/local/bin/notify -l alarm "Jobsøgning: fejl i scriptet" "Linje $LINENO fejlede. Se \`$LOG\`"' ERR
+  cd "$VAULT"
+
+  # Hent de seneste ændringer fra min primære PC
+  git pull --rebase --autostash
+
+  # Kør skill'en uden interaktion – en fejl her stopper ikke scriptet
+  status=0
+  claude -p "/job-soegning" \
+    --permission-mode acceptEdits \
+    --allowedTools "$ALLOWED_TOOLS" || status=$?
+
+  # Gem ændringerne, send sammendrag, og send dem tilbage til GitHub
+  git add -A
+  "$HOME/bin/job-summary.sh" "$status" "$LOG" || true
+  if git diff --cached --quiet; then
+    echo "Ingen ændringer at committe"
+  else
+    git commit -m "jobsøgning: automatisk kørsel $(date +%F)"
+    git push
+  fi
+
+  echo "=== Slut $(date '+%F %T') ==="
+  exit "$status"   # så healthchecks.io også ser fejlen
+} >> "$LOG" 2>&1
+```
+
+> [!note] `exit` inde i `{ … }`
+> Linjen `find … -mtime +90 -delete` efter blokken bliver ikke kørt, når der er `exit` i blokken. Flyt den op lige før `echo "=== Slut`.
+
+### Test
+
+Uden at køre Claude – sammendrag af den seneste kørsel, der allerede er committet:
+
+```bash
+cd ~/Documents/Obsidian/Obsidian
+git reset --soft HEAD~1          # læg sidste commit tilbage som "staged"
+~/bin/job-summary.sh 0 /dev/null
+git commit -C ORIG_HEAD          # commit igen med samme besked
+```
+
+> Kun hvis den seneste commit er en `jobsøgning: automatisk kørsel`-commit, og den **ikke** er pushet endnu. Ellers: kør hele `job-soegning.sh` som i [[12 - Cron job - Jobsøgning#5. Test scriptet, som cron ville køre det]].
+
+Test af alarmen: `~/bin/job-summary.sh 1 ~/logs/job-soegning-$(date +%F).log`
+
+## 11. På sigt: fejlmeldinger fra alle tjenester
+
+Målet er, at **alt** der kræver handling, ender i `#alarm`, og alt der bare er godt at vide, ender i `#status`. Det meste er allerede dækket af trin 4–8. For hver ny tjeneste går jeg listen igennem:
+
+| # | Hvad | Hvordan | Gør jeg selv noget? |
+|---|------|---------|---------------------|
+| 1 | Containeren dør | `docker-watch` (trin 5) | Nej – virker automatisk for alle containere |
+| 2 | Containeren er unhealthy / genstarter i ring | `daily-check` (trin 6) + `docker-watch` | Nej. Har containeren ingen healthcheck, kan jeg tilføje en i `compose.yaml` |
+| 3 | Tjenesten svarer ikke | Uptime Kuma-monitor ([[18 - Uptime Kuma#6. Mine monitors]]) | Ja – opret en monitor |
+| 4 | Fejl inde i tjenesten | Tjenestens egen Discord-/webhook-integration | Ja, hvis den har en (se nedenfor) |
+| 5 | Scripts og cron-jobs | `notify` + healthchecks.io (trin 7) | Ja – `notify` i scriptet og et tjek på healthchecks.io |
+
+**Tjenester med egen Discord-integration** (brug webhooken til `#alarm` eller `#status`):
+
+| Tjeneste | Hvad den kan sige | Kanal |
+|----------|-------------------|-------|
+| Uptime Kuma | Tjeneste nede / oppe | `#alarm` |
+| healthchecks.io | Server nede, cron-job fejlet | `#alarm` |
+| What's Up Docker / Watchtower | Nye versioner af images | `#status` |
+| Home Assistant | Alt muligt (automations) | efter behov |
+| Backup-script (restic/Borg) | Backup OK / fejlet | OK → `#status`, fejl → `#alarm` |
+
+**Tjenester der kun kan sende e-mail:** [Mailrise](https://github.com/YoRyan/mailrise) er en lille container, der tager imod e-mail (SMTP) og sender den videre til Discord. Så kan alle tjenester med e-mail-notifikationer sende til Discord.
+
+> [!tip] Hold støjen nede
+> Får jeg for mange beskeder i `#alarm`, begynder jeg at ignorere dem. Kun ting, jeg **skal** gøre noget ved, må nævne mig (`-l alarm`). Alt andet går i `#status` uden @.
+
+## 12. På sigt: skriv til Claude uden SSH
+
+Der er to officielle måder i Claude Code. Begge kræver, at en Claude Code-session **kører på serveren** – derfor i [[04 - Herdr|herdr]], så den bliver ved med at køre. Begge virker med min claude.ai-konto (ikke med en API-nøgle).
+
+### A. Remote Control – fra Claude-appen (nemmest, start her)
+
+Jeg styrer en session på serveren fra Claude-appen på telefonen eller fra claude.ai/code. Filer og kommandoer bliver på serveren.
+
+```bash
+# I en herdr-session på serveren
+cd ~/Documents/Obsidian/Obsidian
+claude --remote-control
+```
+
+- Den viser en URL. Tryk **mellemrum** for at få en QR-kode, og scan den med telefonen.
+- I Claude-appen: **Code** → sessionen står på listen.
+- I en session, der allerede kører: `/remote-control` (eller `/rc`).
+- Godkendelser (må Claude køre den her kommando?) kan jeg give fra appen.
+
+Dokumentation: <https://code.claude.com/docs/en/remote-control>
+
+### B. Channels – skriv til Claude i Discord
+
+Jeg skriver en DM til en **Discord-bot**, beskeden ryger ind i den kørende Claude Code-session, og Claude svarer tilbage i Discord. Det er en *research preview*, så detaljerne kan ændre sig – tjek dokumentationen: <https://code.claude.com/docs/en/channels>
+
+> [!important] Bot, ikke webhook
+> En webhook kan kun **sende** til Discord. For at Claude kan **læse** mine beskeder, skal der laves en rigtig bot med sin egen token.
+
+**1. Lav botten** på <https://discord.com/developers/applications>:
+1. **New Application** → navn fx `Claude homeserver`
+2. **Bot** → **Reset Token** → kopiér tokenen (det er en adgangskode)
+3. Samme side: slå **Message Content Intent** til (ellers kan botten ikke læse teksten i mine beskeder)
+4. **OAuth2 → URL Generator**: scope `bot`, rettigheder *View Channels*, *Send Messages*, *Read Message History* → åbn URL'en og tilføj botten til min `Homelab`-server
+
+**2. Installér plugin'et på serveren**
+
+Plugin'et kræver Bun:
+
+```bash
+curl -fsSL https://bun.sh/install | bash
+```
+
+Inde i `claude`:
+
+```
+/plugin marketplace add anthropics/claude-plugins-official
+/plugin install discord@claude-plugins-official
+/reload-plugins
+/discord:configure <bot-token>
+```
+
+Tokenen bliver gemt i `~/.claude/channels/discord/.env`.
+
+**3. Start sessionen med kanalen slået til** (i herdr):
+
+```bash
+cd ~/Documents/Obsidian/Obsidian
+claude --channels plugin:discord@claude-plugins-official
+```
+
+**4. Par min Discord-bruger:** send en DM til botten. Den svarer med en parringskode, som jeg skriver ind i Claude Code-sessionen. Kun parrede brugere kan skrive til Claude.
+
+**Eksempler på hvad jeg kan skrive:**
+- *"Hvorfor er immich_server stoppet? Kig i loggen"*
+- *"Kør jobsøgningen nu"*
+- *"Hvor meget plads er der tilbage på disken?"*
+
+> [!warning] Godkendelser og sikkerhed
+> - Beder Claude om lov til noget, venter den i **terminalen** på serveren. Er jeg ikke der, sker der ikke mere. Giv faste tilladelser til sikre kommandoer i `.claude/settings.json` (`allow`), fx `Bash(docker ps:*)`, `Bash(docker logs:*)`, `Bash(df:*)`.
+> - Brug **ikke** `--dangerously-skip-permissions`. Så kan alle, der får fat i min Discord-konto eller bot-token, køre hvad som helst på serveren.
+> - Bot-tokenen må aldrig i git. Lækker den: **Reset Token** i Developer Portal.
+
+### Hvilken skal jeg vælge?
+
+| | Remote Control | Channels (Discord) |
+|---|---|---|
+| Opsætning | Én kommando | Bot + plugin + Bun + parring |
+| Hvor skriver jeg | Claude-appen / claude.ai | Discord |
+| Godkendelser undervejs | ✅ fra appen | ❌ kun i terminalen (brug faste tilladelser) |
+| Samme sted som alarmerne | ❌ | ✅ – kan svare direkte på en alarm |
+| Status | Færdig funktion | Research preview |
+
+**Start med Remote Control.** Skift til (eller tilføj) Channels, når jeg gerne vil kunne reagere på en alarm direkte fra Discord.
+
 ## Oversigt over hvad jeg får besked om
 
 | Hændelse | Hvem opdager det | Hvornår |
@@ -491,17 +797,21 @@ sudo systemctl daemon-reload
 | Tjeneste svarer ikke | Uptime Kuma | Efter 1–2 min |
 | Genstart påkrævet, disk fuld, SMART, fejlede services | `daily-check` | Kl. 09:00 |
 | Cron-job fejlede eller kørte ikke | healthchecks.io | Efter jobbet / efter grace |
+| Jobsøgningen er færdig (sammendrag) | `job-summary.sh` → `#status` | Når kørslen er færdig |
+| Jobsøgningen fejlede | `job-summary.sh` / `trap` → `#alarm` | Med det samme |
 
 ## Filer
 
 | Fil | Hvad |
 |-----|------|
-| `/etc/notify.env` | Webhook-URL og mit Discord-ID (hemmelig, 640 root:simon) |
+| `/etc/notify.env` | Webhook-URL'er og mit Discord-ID (hemmelig, 640 root:simon) |
 | `/usr/local/bin/notify` | Sender en besked til Discord |
 | `/usr/local/bin/boot-notify` + `/etc/systemd/system/boot-notify.service` | Opstart / nedlukning |
 | `/usr/local/bin/docker-watch` + `/etc/systemd/system/docker-watch.service` | Container-hændelser |
 | `/usr/local/bin/daily-check` + `/etc/cron.d/daily-check` | Dagligt tjek |
 | `/var/lib/boot-notify/clean-shutdown` | Markør for ren nedlukning |
+| `~/bin/job-summary.sh` | Sammendrag af jobsøgningen |
+| `~/.claude/channels/discord/.env` | Bot-token til Claude Channels (hemmelig, kun hvis trin 12B er sat op) |
 
 ## Fejlfinding
 
@@ -513,6 +823,9 @@ sudo systemctl daemon-reload
 | Beskeden kommer, men ingen push på telefonen | Kanalen skal stå på *All Messages*, eller `DISCORD_USER_ID` mangler (bruges kun ved `-l alarm`) |
 | Ingen besked ved opstart | `journalctl -u boot-notify -b`. Typisk var netværket/DNS ikke klar. Pi-hole på samme server kan forsinke DNS |
 | Falsk "nedbrud" efter opstart | Nedlukningen nåede ikke at skrive markøren. `journalctl -u boot-notify -b -1` |
+| Intet jobsøgnings-sammendrag | Kør `~/bin/job-summary.sh 0 /dev/null` med ændringer staged (se trin 10). Står der "skrev ikke i kørselsloggen", har skill'en ikke logget kørslen |
+| Sammendraget lander i `#alarm` | `DISCORD_WEBHOOK_STATUS` mangler i `/etc/notify.env` – så bruges standard-webhooken |
+| Discord-botten svarer ikke (Channels) | Kører sessionen med `--channels`? Tjek `/mcp` i sessionen. Er *Message Content Intent* slået til? |
 | Ingen besked når en container dør | `systemctl status docker-watch` og `journalctl -u docker-watch -f`, mens jeg tester |
 | Besked når jeg selv stopper en container | Den stoppede ikke inden for 10 sek. og blev dræbt (exit code `137`). Normalt for langsomme containere. Sæt `stop_grace_period: 30s` i compose-filen |
 | healthchecks.io siger "down", selvom serveren kører | `grep CRON /var/log/syslog \| tail`, og prøv curl-linjen manuelt |

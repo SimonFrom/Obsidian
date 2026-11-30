@@ -113,6 +113,9 @@ chmod +x ~/bin/job-soegning.sh
 > [!warning] SSH-nøgle med passphrase
 > cron har ingen ssh-agent. Har serverens GitHub-nøgle en passphrase, fejler `git pull/push` om natten. Lav så en separat nøgle uden passphrase kun til det her (eller brug en *deploy key* med skriveadgang til Obsidian-repoet).
 
+> [!tip] Besked på Discord
+> Et sammendrag af hver kørsel (og en alarm, hvis den fejler) sættes op i [[17 - Notifikationer (Discord)#10. Statusbesked når jobsøgningen har kørt]]. Det kræver et par ændringer i scriptet herover.
+
 ## 5. Test scriptet, som cron ville køre det
 
 cron kører med et næsten tomt miljø. Test med samme betingelser:
