@@ -133,6 +133,8 @@ docker compose logs -f      # Ctrl+C for at stoppe visningen
 
 Åbn `http://homeserver:3001` på min primære PC (via Tailscale).
 
+> Den fulde opsætning (docker.sock, monitors, Discord, backup) står i [[18 - Uptime Kuma]].
+
 ### Daglige Docker-kommandoer
 
 | Kommando | Hvad |

@@ -23,7 +23,8 @@ sudo apt install -y restic
 
 ## 2. Overvågning
 
-- **Uptime Kuma** – er mine tjenester oppe? (eksemplet i [[09 - Docker]])
+- **Notifikationer på Discord** – besked ved genstart, nedbrud, containere der stopper, fuld disk m.m. Se [[17 - Notifikationer (Discord)]]
+- **Uptime Kuma** – er mine tjenester oppe? Se [[18 - Uptime Kuma]]
 - **btop** – live CPU/RAM/disk i terminalen.
 - **Beszel** eller **Netdata** – grafer over ressourceforbrug over tid.
 - Diskens helbred:

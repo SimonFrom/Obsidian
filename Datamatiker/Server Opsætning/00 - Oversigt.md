@@ -32,6 +32,10 @@ Fejlfinding: [[15 - Fejlfinding]]
 
 Ekstra enheder: [[16 - Forbind fra laptop]] – kan laves når som helst efter trin 8
 
+Notifikationer: [[17 - Notifikationer (Discord)]] – besked på Discord ved genstart, nedbrud og containere der stopper. Kan laves når som helst efter trin 9
+
+Overvågning: [[18 - Uptime Kuma]] – dashboard der tjekker, om tjenesterne svarer, og sender besked til Discord
+
 > [!tip] Hvorfor Claude Code til sidst?
 > Claude Code har mest værdi, når git, Docker og resten allerede er installeret. Så kan den arbejde direkte med `docker compose`, repos og logfiler. Den kan godt installeres tidligere, hvis jeg vil have hjælp undervejs.
 
@@ -78,6 +82,9 @@ Ret dem til, hvis jeg vælger noget andet:
 - [ ] Claude Code installeret og logget ind
 - [ ] herdr-integration til Claude Code installeret
 - [ ] Vault klonet og skills kopieret til serveren
+- [ ] Discord-notifikationer sat op og testet (se [[17 - Notifikationer (Discord)]])
+- [ ] healthchecks.io heartbeat sat op
+- [ ] Uptime Kuma kører med monitors og Discord (se [[18 - Uptime Kuma]])
 - [ ] Cron job til ugentlig jobsøgning testet og oprettet
 - [ ] Cron job til natlig auto pull af git repos testet og oprettet
 - [ ] Laptop kan forbinde (se [[16 - Forbind fra laptop]])
