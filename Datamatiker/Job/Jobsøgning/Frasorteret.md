@@ -4,7 +4,35 @@ Opslag, som agenten har set og valgt fra. De bliver ikke vurderet igen. Flyt et 
 
 Hver kørsel har sin egen boks, nyeste øverst. Den nyeste er foldet ud, de ældre er foldet sammen. Klik på en boks for at folde den ud.
 
-> [!note]+ 30/11/26 · 25 frasorteret
+> [!note]+ 01/12/26 · 11 frasorteret
+>
+> ### Frasorteret af dig
+>
+> | Stilling | Virksomhed | Note |
+> |---|---|---|
+> | [AI-udvikler](https://portal.signatur.dk/ExtJobs/DefaultHosting/JobDetails.aspx?ClientId=2330&WebAdId=169302) | Herning Kommune | [[Herning Kommune - AI-udvikler\|note]] · udkast slettet |
+> | [Fullstack-udvikler](https://www.jobindex.dk/vis-job/h1713255) | IDA | [[IDA - Fullstack-udvikler\|note]] · udkast slettet |
+> | [Integration Developer](https://www.jobindex.dk/vis-job/h1710579) | Maki A/S | [[Maki AS - Integration Developer\|note]] · udkast slettet |
+> | [Senior frontend- og appudvikler](https://www.jobindex.dk/jobannonce/h1720149/senior-frontend-og-appudvikler) | Optiunit ApS | [[Optiunit ApS - Senior frontend- og appudvikler\|note]] |
+> | [AI & Automation Engineer](https://www.jobindex.dk/jobannonce/h1720437/ai-automation-engineer) | SOS International | [[SOS International - AI & Automation Engineer\|note]] |
+>
+> ### Gode match, men for langt væk
+>
+> | Stilling | Virksomhed | Sted | Bemærkning |
+> |---|---|---|---|
+> | [Full Stack Engineer](https://www.jobindex.dk/vis-job/r14129072) | Devin ApS | København N (Nørrebrogade) | Hjemmearbejde ikke nævnt. Ellers et godt match: nyuddannet (0-2 år), React/TypeScript, Go og Rust. Startup på fire personer, 40-45.000 kr./md., ingen frist |
+> | [Full-stack Software Engineer – AI-driven Development](https://www.jobindex.dk/vis-job/r14128530) | Dokumenter.DK ApS | Kongens Lyngby | "Hjemmearbejde: Ikke oplyst". Ellers et godt match: React, PostgreSQL/Supabase og Python som fordel, AI-agenter i det daglige arbejde, frist snarest |
+>
+> ### Ikke softwareudvikling
+>
+> | Stilling | Virksomhed | Bemærkning |
+> |---|---|---|
+> | [Technical Consultant](https://www.jobindex.dk/vis-job/h1720727) | Inact ApS | Opstart af kunder med SQL-data og support, København S på stedet |
+> | [Vi søger Tender Manager](https://www.jobindex.dk/vis-job/h1720607) | Dansk Logistik Partner ApS | Tilbudsarbejde |
+> | [Linux Platform Specialist](https://www.jobindex.dk/vis-job/h1720621) | JN Data A/S | Drift |
+> | [Senior OT Konsulent - vil du lære ServiceNow?](https://www.jobindex.dk/vis-job/r14129180) | Devoteam A/S | ServiceNow-konsulent, København V |
+
+> [!note]- 30/11/26 · 25 frasorteret
 >
 > ### Frasorteret af dig
 >

@@ -7,7 +7,7 @@ arbejdsform: hybrid (mindst 2 dage på kontoret)
 frist: løbende
 fundet: 26/11/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/1c36JeKd_BihWyFs-u53MrVuq4dwPhXSY0YIGGncI-Vw/edit
+udkast:
 cv:
 sendt: false
 frasorter: true
