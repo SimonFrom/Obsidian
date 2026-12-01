@@ -171,11 +171,11 @@ dig @homeserver doubleclick.net   # skal give 0.0.0.0 (blokeret)
 
 ### 2.3 Log ind på web-UI'et
 
-| | |
-|---|---|
-| **Adresse** | `http://homeserver:8080/admin` (eller `http://192.168.0.171:8080/admin`) |
-| **Brugernavn** | Intet – Pi-hole har kun et password-felt |
-| **Password** | Værdien af `PIHOLE_PASSWORD` i `~/docker/pihole/.env` |
+|                |                                                                          |
+| -------------- | ------------------------------------------------------------------------ |
+| **Adresse**    | `http://homeserver:8080/admin` (eller `http://192.168.0.171:8080/admin`) |
+| **Brugernavn** | Intet – Pi-hole har kun et password-felt                                 |
+| **Password**   | Værdien af `PIHOLE_PASSWORD` i `~/docker/pihole/.env`                    |
 
 Glemt passwordet? Slå det op på serveren:
 
@@ -188,9 +188,6 @@ grep PIHOLE_PASSWORD ~/docker/pihole/.env
 > - Har jeg ændret `.env` bagefter, skal containeren genskabes: `docker compose up -d --force-recreate`
 > - Eller sæt bare et nyt: `docker exec -it pihole pihole setpassword`
 > - Brug kun bogstaver og tal i passwordet (fx fra `openssl`-kommandoen i afsnit 0) – et `$` bliver tolket af Docker Compose og ødelægger det.
-
-> [!note] Ikke det samme som andre logins
-> Pi-hole-passwordet har intet med serverens Linux-bruger (SSH/sudo), routeren, Immich eller Nextcloud at gøre. Hver tjeneste har sit eget login.
 
 ### 2.4 Brug Pi-hole på hjemmenetværket
 
