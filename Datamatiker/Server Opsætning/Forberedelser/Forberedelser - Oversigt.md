@@ -12,6 +12,7 @@ Når en plan er gennemført, flyttes den til en nummereret guide i [[00 - Oversi
 | Emne | Problem | Status | Note |
 |---|---|---|---|
 | DNS-sikring | Hele hjemmenettet mister internet, hvis serveren (Pi-hole) går ned | ❌ droppet – Pi-hole fjernes i stedet ([[10 - Immich, Pi-hole og Nextcloud#2. Pi-hole – fjernes igen]]) | [[DNS-sikring]] |
+| Opdateringsstrategi | Opdateringer kører uden varsel, og fejl opdages ikke | 📝 planlagt | [[Server opdaterings strategi]] |
 
 Status: 📝 planlagt · 🔧 i gang · ✅ færdig (flyttet til guide) · ❌ droppet
 
