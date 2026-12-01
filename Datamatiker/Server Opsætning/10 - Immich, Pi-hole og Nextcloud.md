@@ -169,9 +169,30 @@ dig @homeserver example.com       # skal give et svar
 dig @homeserver doubleclick.net   # skal give 0.0.0.0 (blokeret)
 ```
 
-Web-UI: `http://homeserver:8080/admin`
+### 2.3 Log ind på web-UI'et
 
-### 2.3 Brug Pi-hole på hjemmenetværket
+| | |
+|---|---|
+| **Adresse** | `http://homeserver:8080/admin` (eller `http://192.168.0.171:8080/admin`) |
+| **Brugernavn** | Intet – Pi-hole har kun et password-felt |
+| **Password** | Værdien af `PIHOLE_PASSWORD` i `~/docker/pihole/.env` |
+
+Glemt passwordet? Slå det op på serveren:
+
+```fish
+grep PIHOLE_PASSWORD ~/docker/pihole/.env
+```
+
+> [!warning] Passwordet virker ikke?
+> - Hvis `PIHOLE_PASSWORD` var tom, da containeren startede første gang, laver Pi-hole selv et tilfældigt password og skriver det i loggen: `docker compose logs pihole | grep -i password`
+> - Har jeg ændret `.env` bagefter, skal containeren genskabes: `docker compose up -d --force-recreate`
+> - Eller sæt bare et nyt: `docker exec -it pihole pihole setpassword`
+> - Brug kun bogstaver og tal i passwordet (fx fra `openssl`-kommandoen i afsnit 0) – et `$` bliver tolket af Docker Compose og ødelægger det.
+
+> [!note] Ikke det samme som andre logins
+> Pi-hole-passwordet har intet med serverens Linux-bruger (SSH/sudo), routeren, Immich eller Nextcloud at gøre. Hver tjeneste har sit eget login.
+
+### 2.4 Brug Pi-hole på hjemmenetværket
 
 I routerens indstillinger → **DHCP / LAN** → sæt **DNS-server** til `192.168.0.171`.
 
@@ -180,7 +201,7 @@ I routerens indstillinger → **DHCP / LAN** → sæt **DNS-server** til `192.16
 
 Enhederne får den nye DNS, når de forbinder igen (eller slå Wi-Fi fra/til).
 
-### 2.4 Brug Pi-hole via Tailscale (også uden for hjemmet)
+### 2.5 Brug Pi-hole via Tailscale (også uden for hjemmet)
 
 1. Tailscale admin console → **DNS** → **Nameservers** → **Add nameserver** → **Custom** → serverens Tailscale-IP (`tailscale ip -4`).
 2. Slå **Override local DNS** til.
@@ -191,7 +212,7 @@ Enhederne får den nye DNS, når de forbinder igen (eller slå Wi-Fi fra/til).
 
 Nu får telefon og laptop reklameblokering, når Tailscale er slået til – også på mobildata.
 
-### 2.5 Nyttigt
+### 2.6 Nyttigt
 
 | Kommando | Hvad |
 |----------|------|
