@@ -351,9 +351,9 @@ docker compose logs -f app     # opgraderingen kører automatisk ved start
 
 ## Tjekliste
 
-- [ ] Immich kører, admin oprettet, telefonen tager backup
-- [ ] Port 53 frigjort, Pi-hole kører, `dig @homeserver` virker
-- [ ] Router bruger Pi-hole som DNS
+- [x] Immich kører, admin oprettet, telefonen tager backup
+- [x] Port 53 frigjort, Pi-hole kører, `dig @homeserver` virker
+- [x] Router bruger Pi-hole som DNS
 - [ ] Tailscale DNS peger på Pi-hole, `accept-dns=false` på serveren
 - [ ] Nextcloud kører, background jobs sat til Cron, ingen advarsler i Overview
 - [ ] Nextcloud-klient på primær PC og telefon
