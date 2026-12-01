@@ -45,6 +45,7 @@ Overvågning: [[18 - Uptime Kuma]] – dashboard der tjekker, om tjenesterne sva
 - **UFW (firewall)** og **unattended-upgrades** (automatiske sikkerhedsopdateringer).
 - **herdr** – faste terminal-sessioner til AI-agenter. Processer (fx Claude Code) bliver ved med at køre, selvom SSH-forbindelsen ryger. **tmux** som reserve.
 - **btop, ncdu, curl, unzip** – overvågning og diverse værktøjer.
+- **fish** som shell – samme som på min primære PC. Alle kommandoer i guiden er skrevet til fish. Scripts (cron, systemd) er stadig bash med `#!/usr/bin/env bash` i toppen.
 - **micro** som teksteditor – tastaturgenveje som i VS Code (Ctrl+S, Ctrl+C/V, Ctrl+F, mus).
 - **VS Code Remote-SSH** (valgfrit) – mappen på serveren åbnes i VS Code på min primære PC.
 - **gh** (GitHub CLI) – valgfrit, nemt login på GitHub.
@@ -66,6 +67,7 @@ Ret dem til, hvis jeg vælger noget andet:
 - [ ] BIOS opsat (boot fra USB, power on efter strømsvigt)
 - [ ] Ubuntu Server installeret
 - [ ] SSH-login med nøgle fra primær PC virker
+- [ ] fish sat som login-shell
 - [ ] Skærm taget af
 - [ ] herdr installeret, `herdr --remote homeserver` virker fra primær PC
 - [ ] System opdateret, tidszone sat

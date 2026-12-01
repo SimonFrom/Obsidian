@@ -20,7 +20,7 @@ cron (man. 03:00) → job-soegning.sh → git pull → claude -p "/job-soegning"
 
 Skill'en forventer, at vaulten ligger i `/home/simon/Documents/Obsidian/Obsidian`. Derfor bruger jeg den samme sti på serveren:
 
-```bash
+```fish
 mkdir -p ~/Documents/Obsidian
 git clone git@github.com:SimonFrom/Obsidian.git ~/Documents/Obsidian/Obsidian
 cd ~/Documents/Obsidian/Obsidian
@@ -32,7 +32,7 @@ git config user.email "min@email.dk"
 
 Skill'erne ligger på min **primære PC** i `~/.claude/skills/`. `job-soegning` bruger `job-ansoegning` til udkastene, så begge skal med. Kør på min **primære PC**:
 
-```bash
+```fish
 ssh homeserver 'mkdir -p ~/.claude/skills'
 scp -r ~/.claude/skills/job-soegning ~/.claude/skills/job-ansoegning homeserver:~/.claude/skills/
 ```
@@ -43,7 +43,7 @@ scp -r ~/.claude/skills/job-soegning ~/.claude/skills/job-ansoegning homeserver:
 
 Første kørsel laver jeg **interaktivt**. Så kan jeg godkende Google Drev-adgang og se, hvilke værktøjer skill'en beder om:
 
-```bash
+```fish
 cd ~/Documents/Obsidian/Obsidian
 claude
 ```
@@ -56,7 +56,7 @@ Tjek bagefter `Datamatiker/Job/Jobsøgning/Kørselslog.md` og Google Drev.
 
 ## 4. Script, der står for kørslen
 
-```bash
+```fish
 mkdir -p ~/bin ~/logs
 micro ~/bin/job-soegning.sh
 ```
@@ -103,7 +103,7 @@ ALLOWED_TOOLS="Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,Agent,Skill,Bash(mv:
 find "$HOME/logs" -name 'job-soegning-*.log' -mtime +90 -delete
 ```
 
-```bash
+```fish
 chmod +x ~/bin/job-soegning.sh
 ```
 
@@ -120,16 +120,16 @@ chmod +x ~/bin/job-soegning.sh
 
 cron kører med et næsten tomt miljø. Test med samme betingelser:
 
-```bash
+```fish
 env -i HOME="$HOME" USER="$USER" /bin/bash -c '$HOME/bin/job-soegning.sh'
-cat ~/logs/job-soegning-$(date +%F).log
+cat ~/logs/job-soegning-(date +%F).log
 ```
 
 Står der i loggen, at et værktøj blev afvist (*permission denied* / *not allowed*), tilføjer jeg det til `ALLOWED_TOOLS` og tester igen.
 
 ## 6. Opret cron job
 
-```bash
+```fish
 crontab -e
 ```
 
@@ -154,7 +154,7 @@ Tilføj nederst:
 
 Tjek at den er gemt:
 
-```bash
+```fish
 crontab -l
 ```
 
@@ -171,7 +171,7 @@ Så står mandagens nye jobopslag klar i `Skal søges.md`, når jeg åbner Obsid
 
 Efter første mandag:
 
-```bash
+```fish
 ls ~/logs/
 tail -50 ~/logs/job-soegning-*.log
 grep CRON /var/log/syslog | tail      # kørte cron overhovedet?

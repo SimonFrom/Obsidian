@@ -10,13 +10,13 @@ tags: [server, linux, homelab, editor]
 
 ## 1. Installér
 
-```bash
+```fish
 sudo apt install -y micro xclip
 micro --version
 ```
 
 > Er versionen fra apt for gammel, kan den nyeste hentes direkte:
-> ```bash
+> ```fish
 > cd /tmp && curl https://getmic.ro | bash && sudo mv micro /usr/local/bin/
 > ```
 
@@ -24,27 +24,26 @@ micro --version
 
 Så bruges micro af `git commit`, `crontab -e`, `sudoedit`, `visudo` osv.
 
-```bash
-cat >> ~/.bashrc <<'EOF'
-export EDITOR=micro
-export VISUAL=micro
-export SUDO_EDITOR=micro
-EOF
-source ~/.bashrc
+```fish
+set -Ux EDITOR micro
+set -Ux VISUAL micro
+set -Ux SUDO_EDITOR micro
 ```
+
+(`-U` = universel, gemmes permanent. `-x` = eksporteres til programmer.)
 
 Systemets standard (bruges fx af `sudo visudo`):
 
-```bash
-sudo update-alternatives --install /usr/bin/editor editor "$(command -v micro)" 100
-sudo update-alternatives --set editor "$(command -v micro)"
+```fish
+sudo update-alternatives --install /usr/bin/editor editor (command -v micro) 100
+sudo update-alternatives --set editor (command -v micro)
 ```
 
 ## 3. Indstillinger
 
 Åbn micro, tryk **Ctrl+E** og skriv fx `set tabsize 4`. Eller rediger filen direkte:
 
-```bash
+```fish
 micro ~/.config/micro/settings.json
 ```
 
@@ -87,7 +86,7 @@ Søg og erstat: `Ctrl+E` → `replace "gammel" "ny"` (eller `replaceall`).
 
 ## 5. Rediger systemfiler
 
-```bash
+```fish
 sudoedit /etc/ssh/sshd_config.d/01-hardening.conf
 # eller
 sudo micro /etc/hosts
@@ -97,7 +96,7 @@ sudo micro /etc/hosts
 
 ## 6. Plugins (valgfrit)
 
-```bash
+```fish
 micro -plugin install filemanager    # filtræ i siden (Ctrl+E → tree)
 micro -plugin list
 ```

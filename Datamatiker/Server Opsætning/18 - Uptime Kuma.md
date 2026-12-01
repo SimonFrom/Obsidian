@@ -35,7 +35,7 @@ Uptime Kuma (container) ──hvert 60. sek──► Immich, Nextcloud, Pi-hole,
 
 ## 2. Compose-fil
 
-```bash
+```fish
 mkdir -p ~/docker/uptime-kuma && cd ~/docker/uptime-kuma
 micro compose.yaml
 ```
@@ -74,7 +74,7 @@ services:
 
 **Start:**
 
-```bash
+```fish
 sudo docker compose up -d
 sudo docker compose logs -f     # Ctrl+C for at stoppe visningen
 ```
@@ -213,7 +213,7 @@ Husk at slå *Manual* fra igen bagefter.
 
 ## 9. Opdatering
 
-```bash
+```fish
 cd ~/docker/uptime-kuma
 sudo docker compose pull
 sudo docker compose up -d
@@ -226,10 +226,10 @@ Læs release notes først ved større spring: <https://github.com/louislam/uptim
 
 Alt ligger i `~/docker/uptime-kuma/data` (ejes af root). Stop containeren kort, så SQLite-filen ikke kopieres midt i en skrivning:
 
-```bash
+```fish
 cd ~/docker/uptime-kuma
 sudo docker compose stop
-sudo tar czf ~/uptime-kuma-backup-$(date +%F).tar.gz data
+sudo tar czf ~/uptime-kuma-backup-(date +%F).tar.gz data
 sudo docker compose start
 ```
 

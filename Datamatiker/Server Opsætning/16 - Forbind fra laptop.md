@@ -18,7 +18,7 @@ Laptoppen kører samme opsætning som desktoppen (**CachyOS + Noctalia shell**),
 
 ## 1. Installér værktøjerne på laptoppen
 
-```bash
+```fish
 sudo pacman -S --needed openssh tailscale
 paru -S herdr-bin                      # samme pakke som på desktoppen
 sudo systemctl enable --now tailscaled
@@ -30,7 +30,7 @@ sudo systemctl enable --now tailscaled
 
 Hver enhed skal have sin **egen** nøgle. Jeg kopierer ikke den private nøgle fra min primære PC. Så kan jeg spærre laptoppen alene, hvis den bliver væk.
 
-```bash
+```fish
 ssh-keygen -t ed25519 -C "laptop"
 cat ~/.ssh/id_ed25519.pub
 ```
@@ -44,7 +44,7 @@ Jeg vælger én af metoderne:
 1. Tilføj laptoppens offentlige nøgle på GitHub: **Settings** → **SSH and GPG keys** → **New SSH key**, titel `laptop`.
 2. Kør på serveren (fra min primære PC: `ssh homeserver`):
 
-```bash
+```fish
 ssh-import-id gh:<mit-github-brugernavn>
 ```
 
@@ -54,7 +54,7 @@ Kommandoen henter alle mine offentlige nøgler fra GitHub og tilføjer de nye ti
 
 Få `id_ed25519.pub` fra laptoppen over på min primære PC (det er en offentlig nøgle, så den må gerne sendes). Fx med Taildrop, når Tailscale kører på begge:
 
-```bash
+```fish
 # på laptoppen:
 tailscale file cp ~/.ssh/id_ed25519.pub <navn-på-primær-pc>:
 # på min primære PC:
@@ -63,7 +63,7 @@ sudo tailscale file get ~/Downloads/
 
 Tilføj den så til serveren fra min **primære PC**:
 
-```bash
+```fish
 ssh homeserver 'cat >> ~/.ssh/authorized_keys' < ~/Downloads/id_ed25519.pub
 ```
 
@@ -76,13 +76,13 @@ Kører serveren med `tailscale up --ssh` ([[08 - Tailscale#7. Valgfrit: Tailscal
 
 ## 4. Tailscale på laptoppen
 
-```bash
+```fish
 sudo tailscale up
 ```
 
 Log ind med **samme konto** som serveren. Tjek:
 
-```bash
+```fish
 tailscale status             # homeserver skal stå på listen
 ping homeserver
 ```
@@ -93,7 +93,7 @@ For laptoppen lader jeg **key expiry** være slået til. Den skal kun slås fra 
 
 Det nemmeste er at kopiere `~/.ssh/config` fra desktoppen. Der står `IdentityFile ~/.ssh/id_ed25519`, og den sti peger på laptoppens egen nøgle fra trin 2. Kør på **laptoppen**:
 
-```bash
+```fish
 scp <desktop-navn>:~/.ssh/config ~/.ssh/config     # via Tailscale, kræver SSH på desktoppen
 # eller kopiér filen med USB / Taildrop
 chmod 600 ~/.ssh/config
@@ -116,20 +116,20 @@ Host homeserver-lan
 
 Test:
 
-```bash
+```fish
 ssh homeserver
 ```
 
 ## 6. herdr fra laptoppen
 
-```bash
+```fish
 herdr --remote homeserver
 herdr machine add homeserver --label "Homeserver"
 ```
 
 Sessionerne kører på serveren, så jeg kan **fortsætte arbejdet fra min primære PC på laptoppen**. Har jeg brugt en navngivet session:
 
-```bash
+```fish
 herdr --remote homeserver --session setup
 ```
 
@@ -137,7 +137,7 @@ En Claude Code-session, der kører i herdr på serveren, kan jeg altså starte p
 
 Kopiér min herdr-config fra desktoppen, så laptoppen bruger samme tema (gruvbox) og keybindings:
 
-```bash
+```fish
 mkdir -p ~/.config/herdr
 scp homeserver:~/.config/herdr/config.toml ~/.config/herdr/   # kopien fra trin 04 på serveren
 ```
@@ -151,7 +151,7 @@ Samme fremgangsmåde som på min primære PC ([[07 - Teksteditor (micro)#Alterna
 1. **Tailscale admin console** → Machines → laptoppen → **Remove**.
 2. Fjern nøglen på serveren:
 
-```bash
+```fish
 micro ~/.ssh/authorized_keys      # slet linjen der ender på "laptop"
 ```
 

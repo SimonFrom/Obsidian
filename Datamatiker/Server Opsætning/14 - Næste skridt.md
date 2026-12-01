@@ -17,7 +17,7 @@ Grundopsætningen er færdig. Her er idéer til, hvad der er værd at lave bagef
 - **Hvorhen:** en ekstern disk + et sted uden for huset (fx Backblaze B2, Hetzner Storage Box eller en vens server via Tailscale).
 - Kør backup automatisk med en `systemd`-timer eller `cron`, og **test en gendannelse** mindst én gang.
 
-```bash
+```fish
 sudo apt install -y restic
 ```
 
@@ -28,7 +28,7 @@ sudo apt install -y restic
 - **btop** – live CPU/RAM/disk i terminalen.
 - **Beszel** eller **Netdata** – grafer over ressourceforbrug over tid.
 - Diskens helbred:
-  ```bash
+  ```fish
   sudo apt install -y smartmontools
   sudo smartctl -a /dev/nvme0n1
   ```
@@ -38,7 +38,7 @@ sudo apt install -y restic
 - **Dockge** – nemt web-UI til at styre compose-stacks i `~/docker`.
 - **Portainer** – mere omfattende Docker-UI.
 - **Cockpit** – web-UI til selve Ubuntu (logs, services, opdateringer):
-  ```bash
+  ```fish
   sudo apt install -y cockpit
   # https://homeserver:9090
   ```
@@ -49,7 +49,7 @@ Når der er flere tjenester, kan jeg få adresser som `kuma.homeserver.ts.net` i
 
 - **Caddy** eller **Nginx Proxy Manager** som reverse proxy.
 - **Tailscale Serve** – giver HTTPS på tailnet-adressen med én kommando:
-  ```bash
+  ```fish
   sudo tailscale serve --bg 3001
   ```
 

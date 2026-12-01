@@ -19,7 +19,7 @@ Hver nat kl. 02:00 finder serveren alle git repos i min hjemmemappe og kører `g
 
 ## 1. Scriptet
 
-```bash
+```fish
 mkdir -p ~/bin ~/logs
 micro ~/bin/git-autopull.sh
 ```
@@ -75,7 +75,7 @@ mkdir -p "$HOME/logs"
 find "$HOME/logs" -name 'git-autopull-*.log' -mtime +30 -delete
 ```
 
-```bash
+```fish
 chmod +x ~/bin/git-autopull.sh
 ```
 
@@ -83,9 +83,9 @@ chmod +x ~/bin/git-autopull.sh
 
 ## 2. Test
 
-```bash
+```fish
 env -i HOME="$HOME" USER="$USER" /bin/bash -c '$HOME/bin/git-autopull.sh'
-cat ~/logs/git-autopull-$(date +%F).log
+cat ~/logs/git-autopull-(date +%F).log
 ```
 
 Eksempel på output:
@@ -100,7 +100,7 @@ SKIP (ucommittede ændringer): /home/simon/projekter/test
 
 ## 3. Opret cron job
 
-```bash
+```fish
 crontab -e
 ```
 
@@ -118,7 +118,7 @@ Tilføj under jobsøgningen:
 
 Et `git pull` i `~/docker` henter de nye `compose.yaml`-filer, men containerne kører videre med den gamle opsætning. Ændringerne bliver først brugt, når jeg selv kører:
 
-```bash
+```fish
 cd ~/docker/<tjeneste> && docker compose up -d
 ```
 

@@ -41,7 +41,7 @@ healthchecks.io (udefra) ──► Discord   (serveren er HELT nede / cron-job k
 
 ## 2. Gem URL'en på serveren
 
-```bash
+```fish
 sudo micro /etc/notify.env
 ```
 
@@ -55,7 +55,7 @@ DISCORD_USER_ID="123456789012345678"
 
 Kun root og min bruger må læse den:
 
-```bash
+```fish
 sudo chown root:simon /etc/notify.env
 sudo chmod 640 /etc/notify.env
 ```
@@ -64,7 +64,7 @@ sudo chmod 640 /etc/notify.env
 
 Alle de andre dele kalder bare `notify`. Skal jeg skifte til ntfy eller Telegram senere, er det kun den her fil, der skal rettes.
 
-```bash
+```fish
 sudo micro /usr/local/bin/notify
 ```
 
@@ -120,7 +120,7 @@ curl -fsS -m 10 --retry 3 --retry-all-errors --retry-delay 5 \
   "$url" > /dev/null
 ```
 
-```bash
+```fish
 sudo chmod 755 /usr/local/bin/notify
 ```
 
@@ -128,7 +128,7 @@ sudo chmod 755 /usr/local/bin/notify
 
 **Test:**
 
-```bash
+```fish
 notify "Test" "Hej fra homeserver"
 notify -l alarm "Test af alarm" "Her skulle jeg gerne få en push-besked"
 notify -c status -l ok "Test af status" "Den her skulle lande i #status"
@@ -138,7 +138,7 @@ notify -c status -l ok "Test af status" "Den her skulle lande i #status"
 
 Scriptet lægger en markørfil ved en **ren** nedlukning. Mangler filen ved næste opstart, er serveren gået ned uden at lukke pænt (strømsvigt, frysning, hård genstart), og så kommer der en alarm.
 
-```bash
+```fish
 sudo micro /usr/local/bin/boot-notify
 ```
 
@@ -173,7 +173,7 @@ Se hvad der skete lige før: \`journalctl -b -1 -e\`"
 esac
 ```
 
-```bash
+```fish
 sudo chmod 755 /usr/local/bin/boot-notify
 sudo micro /etc/systemd/system/boot-notify.service
 ```
@@ -197,7 +197,7 @@ WantedBy=multi-user.target
 
 `After=network-online.target` betyder, at beskeden ved opstart først sendes, når netværket er oppe, og at beskeden ved nedlukning sendes, *før* netværket går ned.
 
-```bash
+```fish
 sudo systemctl daemon-reload
 # Lav markøren første gang, så installationen ikke tæller som et nedbrud
 sudo mkdir -p /var/lib/boot-notify
@@ -216,7 +216,7 @@ Et lille script lytter på Docker's hændelser og sender besked, når en contain
 
 Stopper jeg selv en container (`docker stop`, `docker compose down`), er exit code `0` eller `143`, og så kommer der ingen besked. Hænger en container i en genstarts-løkke, kommer der max én besked pr. container hvert 10. minut.
 
-```bash
+```fish
 sudo micro /usr/local/bin/docker-watch
 ```
 
@@ -260,7 +260,7 @@ $logs
 done
 ```
 
-```bash
+```fish
 sudo chmod 755 /usr/local/bin/docker-watch
 sudo micro /etc/systemd/system/docker-watch.service
 ```
@@ -280,7 +280,7 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-```bash
+```fish
 sudo systemctl daemon-reload
 sudo systemctl enable --now docker-watch
 systemctl status docker-watch
@@ -290,7 +290,7 @@ Servicen kører som root, så den virker, selvom min bruger ikke er i `docker`-g
 
 **Test** – en container der "crasher" med exit code 3:
 
-```bash
+```fish
 sudo docker run --name crashtest alpine sh -c 'echo "noget gik galt"; exit 3'
 sudo docker rm crashtest
 ```
@@ -309,11 +309,11 @@ Kører hver morgen kl. 09:00 og sender kun en besked, hvis der er noget:
 
 SMART kræver smartmontools:
 
-```bash
+```fish
 sudo apt install -y smartmontools
 ```
 
-```bash
+```fish
 sudo micro /usr/local/bin/daily-check
 ```
 
@@ -362,13 +362,13 @@ if (( ${#problems[@]} )); then
 fi
 ```
 
-```bash
+```fish
 sudo chmod 755 /usr/local/bin/daily-check
 ```
 
 Cron-job som root (i `/etc/cron.d`, så det ikke blandes med mine egne jobs i `crontab -e`):
 
-```bash
+```fish
 echo '0 9 * * * root /usr/local/bin/daily-check' | sudo tee /etc/cron.d/daily-check
 ```
 
@@ -376,7 +376,7 @@ echo '0 9 * * * root /usr/local/bin/daily-check' | sudo tee /etc/cron.d/daily-ch
 
 **Test** – lav en falsk "genstart påkrævet":
 
-```bash
+```fish
 sudo touch /var/run/reboot-required
 sudo daily-check
 sudo rm /var/run/reboot-required
@@ -400,7 +400,7 @@ Hvert tjek får en ping-URL som `https://hc-ping.com/<uuid>`. Ping-URL'erne er i
 
 ### Heartbeat
 
-```bash
+```fish
 crontab -e
 ```
 
@@ -454,7 +454,7 @@ Til **Docker Container**-monitors skal Uptime Kuma kunne se Docker. Tilføj en l
       - /var/run/docker.sock:/var/run/docker.sock:ro
 ```
 
-```bash
+```fish
 cd ~/docker/uptime-kuma && sudo docker compose up -d
 ```
 
@@ -470,7 +470,7 @@ Derefter: **Settings** → **Docker Hosts** → **Setup Docker Host** → *Conne
 
 `daily-check` fanger fejlede services én gang om dagen. Skal jeg have besked **med det samme** for en vigtig service, fx Tailscale:
 
-```bash
+```fish
 sudo micro /etc/systemd/system/notify-failure@.service
 ```
 
@@ -483,7 +483,7 @@ Type=oneshot
 ExecStart=/bin/sh -c '/usr/local/bin/notify -l alarm "Service fejlede: %i" "$(journalctl -u %i -n 15 --no-pager | tail -c 1500)"'
 ```
 
-```bash
+```fish
 sudo systemctl edit tailscaled
 ```
 
@@ -494,7 +494,7 @@ Indsæt mellem kommentarlinjerne:
 OnFailure=notify-failure@%n.service
 ```
 
-```bash
+```fish
 sudo systemctl daemon-reload
 ```
 
@@ -527,7 +527,7 @@ Stillingerne og "udkast" er links, der kan klikkes på. Fejler kørslen, kommer 
 
 ### Scriptet
 
-```bash
+```fish
 micro ~/bin/job-summary.sh
 ```
 
@@ -615,7 +615,7 @@ fi
 /usr/local/bin/notify -c status -l ok "📋 Jobsøgning $dato" "$text"
 ```
 
-```bash
+```fish
 chmod +x ~/bin/job-summary.sh
 ```
 
@@ -664,7 +664,7 @@ Tre ændringer i `~/bin/job-soegning.sh` fra [[12 - Cron job - Jobsøgning#4. Sc
 
 Uden at køre Claude – sammendrag af den seneste kørsel, der allerede er committet:
 
-```bash
+```fish
 cd ~/Documents/Obsidian/Obsidian
 git reset --soft HEAD~1          # læg sidste commit tilbage som "staged"
 ~/bin/job-summary.sh 0 /dev/null
@@ -673,7 +673,7 @@ git commit -C ORIG_HEAD          # commit igen med samme besked
 
 > Kun hvis den seneste commit er en `jobsøgning: automatisk kørsel`-commit, og den **ikke** er pushet endnu. Ellers: kør hele `job-soegning.sh` som i [[12 - Cron job - Jobsøgning#5. Test scriptet, som cron ville køre det]].
 
-Test af alarmen: `~/bin/job-summary.sh 1 ~/logs/job-soegning-$(date +%F).log`
+Test af alarmen: `~/bin/job-summary.sh 1 ~/logs/job-soegning-(date +%F).log`
 
 ## 11. På sigt: fejlmeldinger fra alle tjenester
 
@@ -710,7 +710,7 @@ Der er to officielle måder i Claude Code. Begge kræver, at en Claude Code-sess
 
 Jeg styrer en session på serveren fra Claude-appen på telefonen eller fra claude.ai/code. Filer og kommandoer bliver på serveren.
 
-```bash
+```fish
 # I en herdr-session på serveren
 cd ~/Documents/Obsidian/Obsidian
 claude --remote-control
@@ -740,7 +740,7 @@ Jeg skriver en DM til en **Discord-bot**, beskeden ryger ind i den kørende Clau
 
 Plugin'et kræver Bun:
 
-```bash
+```fish
 curl -fsSL https://bun.sh/install | bash
 ```
 
@@ -757,7 +757,7 @@ Tokenen bliver gemt i `~/.claude/channels/discord/.env`.
 
 **3. Start sessionen med kanalen slået til** (i herdr):
 
-```bash
+```fish
 cd ~/Documents/Obsidian/Obsidian
 claude --channels plugin:discord@claude-plugins-official
 ```

@@ -10,14 +10,14 @@ Alt herfra foregår over SSH og inde i herdr: `herdr --remote homeserver` fra mi
 
 ## 1. Opdatér systemet
 
-```bash
+```fish
 sudo apt update && sudo apt full-upgrade -y
 sudo apt autoremove -y
 ```
 
 Hvis der står *System restart required*, når jeg logger ind:
 
-```bash
+```fish
 sudo reboot
 # vent ca. 30-60 sek, og log ind igen
 ssh homeserver
@@ -25,7 +25,7 @@ ssh homeserver
 
 ## 2. Tidszone
 
-```bash
+```fish
 sudo timedatectl set-timezone Europe/Copenhagen
 timedatectl    # tjek at Time zone og "System clock synchronized: yes" står rigtigt
 ```
@@ -34,14 +34,14 @@ timedatectl    # tjek at Time zone og "System clock synchronized: yes" står rig
 
 Tjek, hvor meget plads `/` har:
 
-```bash
+```fish
 df -h /
 sudo vgs        # "VFree" viser, hvor meget plads der ikke er brugt
 ```
 
 Er `VFree` mere end 0, så giv al pladsen til root:
 
-```bash
+```fish
 sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
 df -h /         # nu skal størrelsen passe med disken
 ```
@@ -55,7 +55,7 @@ Når nøgle-login virker ([[03 - Første boot og SSH]]), slår jeg password-logi
 > [!danger] Hold en SSH-session åben
 > Hav én terminal med en aktiv SSH-forbindelse åben, mens jeg ændrer SSH. Går noget galt, kan jeg rette det derfra.
 
-```bash
+```fish
 sudo micro /etc/ssh/sshd_config.d/01-hardening.conf
 # micro er ikke installeret endnu? Brug nano indtil videre:
 # sudo nano /etc/ssh/sshd_config.d/01-hardening.conf
@@ -75,7 +75,7 @@ PubkeyAuthentication yes
 
 Tjek og genstart:
 
-```bash
+```fish
 sudo sshd -t                                   # ingen output = ingen fejl
 sudo systemctl restart ssh
 sudo sshd -T | grep -Ei 'passwordauth|permitroot'
@@ -86,14 +86,14 @@ sudo sshd -T | grep -Ei 'passwordauth|permitroot'
 
 Test i en **ny** terminal på min primære PC, mens den gamle stadig er åben:
 
-```bash
+```fish
 ssh homeserver                                  # skal virke (nøgle)
 ssh -o PubkeyAuthentication=no homeserver      # skal give "Permission denied"
 ```
 
 ## 5. Firewall (UFW)
 
-```bash
+```fish
 sudo ufw allow OpenSSH
 sudo ufw enable           # svar y
 sudo ufw status verbose
@@ -101,7 +101,7 @@ sudo ufw status verbose
 
 Standard er: alt indgående blokeret, alt udgående tilladt. Senere åbner jeg kun for det, jeg skal bruge, fx:
 
-```bash
+```fish
 sudo ufw allow 80/tcp     # eksempel – kun når jeg rent faktisk har en webserver
 ```
 
@@ -112,14 +112,14 @@ sudo ufw allow 80/tcp     # eksempel – kun når jeg rent faktisk har en webser
 
 `unattended-upgrades` følger normalt med Ubuntu Server. Tjek og slå til:
 
-```bash
+```fish
 sudo apt install -y unattended-upgrades
 sudo dpkg-reconfigure -plow unattended-upgrades   # vælg "Yes"
 ```
 
 Automatisk genstart om natten, når en opdatering kræver det (valgfrit):
 
-```bash
+```fish
 sudo micro /etc/apt/apt.conf.d/52unattended-upgrades-local
 ```
 
@@ -130,7 +130,7 @@ Unattended-Upgrade::Automatic-Reboot-Time "04:00";
 
 Test (ændrer ikke noget):
 
-```bash
+```fish
 sudo unattended-upgrade --dry-run --debug | tail -20
 ```
 
@@ -138,7 +138,7 @@ sudo unattended-upgrade --dry-run --debug | tail -20
 
 Med password-login slået fra og ingen åbne porte i routeren er fail2ban ikke nødvendigt. Hvis SSH en dag åbnes mod internettet:
 
-```bash
+```fish
 sudo apt install -y fail2ban
 sudo systemctl enable --now fail2ban
 sudo fail2ban-client status sshd

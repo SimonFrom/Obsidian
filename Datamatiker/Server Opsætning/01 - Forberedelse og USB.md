@@ -21,7 +21,7 @@ tags: [server, linux, homelab]
    - Vælg ikke mellemudgaverne (fx 25.10), de har kun 9 måneders support.
 3. Kontrollér filen (valgfrit, men en god vane). Kør i mappen med ISO-filen:
 
-```bash
+```fish
 sha256sum ubuntu-*-live-server-amd64.iso
 ```
 
@@ -34,7 +34,7 @@ Sammenlign resultatet med `SHA256SUMS` på download-siden.
 > [!danger] Vælg det rigtige drev
 > `dd` overskriver alt på det drev, jeg peger på, uden at spørge. Tjek drevet to gange.
 
-```bash
+```fish
 # Find USB-stikket – kig efter størrelsen og TRAN = usb
 lsblk -o NAME,SIZE,TRAN,MODEL
 

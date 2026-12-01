@@ -15,31 +15,23 @@ Jeg har allerede herdr på min primære PC (`herdr-bin` fra AUR), så jeg kan ko
 
 ## 1. Installér på serveren
 
-```bash
+```fish
 ssh homeserver
 curl -fsSL https://herdr.dev/install.sh | sh
 ```
 
-Log ud og ind igen, så `~/.local/bin` kommer med i PATH (Ubuntus `~/.profile` tilføjer mappen, når den findes):
+fish læser ikke `~/.profile`, så `~/.local/bin` skal tilføjes til PATH én gang. `fish_add_path` gemmer det permanent (også Claude Code ligger der senere):
 
-```bash
-exit
-ssh homeserver
+```fish
+fish_add_path ~/.local/bin
 herdr --version
-```
-
-Findes `herdr` ikke:
-
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
 ```
 
 > Alternativ: `herdr machine add homeserver` på min primære PC (trin 3) kan selv installere herdr på serveren i `~/.local/bin`.
 
 ## 2. Brug herdr direkte på serveren
 
-```bash
+```fish
 ssh homeserver
 herdr                      # starter eller hopper ind i den faste session
 ```
@@ -50,14 +42,14 @@ herdr                      # starter eller hopper ind i den faste session
 
 Herdr på min PC kan koble sig på serveren over SSH. Den bruger aliaset `homeserver` fra `~/.ssh/config` ([[03 - Første boot og SSH]]):
 
-```bash
+```fish
 herdr --remote homeserver
 herdr --remote homeserver --session setup     # en navngivet session
 ```
 
 Gem serveren som en fast maskine, så den også står i herdr's oversigt:
 
-```bash
+```fish
 herdr machine add homeserver --label "Homeserver"
 herdr machine list
 herdr machine status
@@ -97,7 +89,7 @@ Musen virker til alt: klik, træk i kanterne og markér for at kopiere.
 
 ## 5. Sessioner
 
-```bash
+```fish
 herdr session list
 herdr session attach setup
 herdr session stop setup
@@ -119,7 +111,7 @@ Efter en ændring: `herdr server reload-config`.
 
 Eller kopiér hele min config fra den primære PC:
 
-```bash
+```fish
 ssh homeserver 'mkdir -p ~/.config/herdr'
 scp ~/.config/herdr/config.toml homeserver:~/.config/herdr/
 ```
@@ -128,14 +120,14 @@ scp ~/.config/herdr/config.toml homeserver:~/.config/herdr/
 
 Når Claude Code er installeret ([[11 - Claude Code]]), kobles herdr på, så den kan se Claude's status:
 
-```bash
+```fish
 herdr integration install claude
 herdr integration status
 ```
 
 ## 8. Opdatering
 
-```bash
+```fish
 herdr update
 ```
 

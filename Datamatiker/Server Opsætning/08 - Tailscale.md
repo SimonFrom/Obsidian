@@ -14,7 +14,7 @@ Gå til <https://login.tailscale.com> og log ind med GitHub/Google. Den gratis *
 
 ## 2. Installér på serveren
 
-```bash
+```fish
 curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
@@ -23,7 +23,7 @@ sudo tailscale up
 
 Tjek:
 
-```bash
+```fish
 tailscale status
 tailscale ip -4      # serverens Tailscale-IP, fx 100.x.y.z
 ```
@@ -36,7 +36,7 @@ Tailscale admin console → **Machines** → `homeserver` → **⋯** → **Disa
 
 ## 4. Installér på min primære PC (CachyOS/Arch)
 
-```bash
+```fish
 sudo pacman -S tailscale
 sudo systemctl enable --now tailscaled
 sudo tailscale up
@@ -48,7 +48,7 @@ Installér også appen på telefonen, hvis jeg vil kunne nå serveren derfra. La
 
 MagicDNS er slået til som standard. Fra min primære PC:
 
-```bash
+```fish
 ping homeserver
 ssh simon@homeserver
 ```
@@ -73,7 +73,7 @@ Host homeserver-lan
 
 Tillad al trafik, der kommer ind via Tailscale. Så kan jeg nå tjenester på serveren fra mine egne enheder uden at åbne dem for hele det lokale netværk:
 
-```bash
+```fish
 sudo ufw allow in on tailscale0
 sudo ufw status
 ```
@@ -82,7 +82,7 @@ sudo ufw status
 
 Tailscale kan også stå for selve SSH-login (adgangen styres af Tailscale-kontoen, så der ikke skal styres nøgler):
 
-```bash
+```fish
 sudo tailscale up --ssh
 ```
 
@@ -91,7 +91,7 @@ Normal SSH med nøgler virker også fint, så det er ikke nødvendigt.
 ## 8. Valgfrit: Exit node / subnet router
 
 - **Exit node** – brug hjemmets internetforbindelse, når jeg er på offentligt WiFi:
-  ```bash
+  ```fish
   echo 'net.ipv4.ip_forward = 1' | sudo tee /etc/sysctl.d/99-tailscale.conf
   echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
   sudo sysctl -p /etc/sysctl.d/99-tailscale.conf

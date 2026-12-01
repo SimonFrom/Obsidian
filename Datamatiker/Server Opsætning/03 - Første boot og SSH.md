@@ -16,7 +16,7 @@ Efter genstart står der `homeserver login:`. Log ind med `simon` og mit passwor
 
 Find serverens IP-adresse:
 
-```bash
+```fish
 hostname -I
 # eller med flere detaljer:
 ip -br a
@@ -26,7 +26,7 @@ Det er den adresse, der starter med `192.168.` (eller `10.`). Min server har `19
 
 Tjek, at SSH kører:
 
-```bash
+```fish
 systemctl status ssh
 ```
 
@@ -47,7 +47,7 @@ Så får serveren altid den samme IP, uden at jeg skal ændre noget på serveren
 
 På **min primære PC**:
 
-```bash
+```fish
 ssh simon@192.168.0.171
 ```
 
@@ -59,13 +59,13 @@ Virker det, er jeg inde. 🎉
 
 ### 4a. Har jeg en nøgle på min primære PC?
 
-```bash
+```fish
 ls ~/.ssh/id_ed25519.pub
 ```
 
 Hvis ikke, laver jeg en:
 
-```bash
+```fish
 ssh-keygen -t ed25519 -C "primaer-pc"
 # Tryk Enter for standard-placering. Brug gerne en passphrase.
 ```
@@ -74,13 +74,13 @@ ssh-keygen -t ed25519 -C "primaer-pc"
 
 Hvis jeg ikke importerede nøglen fra GitHub under installationen:
 
-```bash
+```fish
 ssh-copy-id simon@192.168.0.171
 ```
 
 Test, om den virker – jeg må **ikke** blive spurgt om serverens password (måske om nøglens passphrase, og det er fint):
 
-```bash
+```fish
 ssh simon@192.168.0.171
 ```
 
@@ -88,7 +88,7 @@ ssh simon@192.168.0.171
 
 På **min primære PC**, rediger `~/.ssh/config`:
 
-```bash
+```fish
 micro ~/.ssh/config    # eller en anden editor
 ```
 
@@ -102,13 +102,33 @@ Host homeserver
 
 Nu er det nok at skrive:
 
-```bash
+```fish
 ssh homeserver
 ```
 
 > Når Tailscale er sat op ([[08 - Tailscale]]), ændrer jeg `HostName` til serverens Tailscale-navn, så genvejen også virker uden for hjemmet.
 
-## 6. Tag skærmen af 🖥️❌
+## 6. Skift shell til fish
+
+Jeg bruger **fish** som på min primære PC. Resten af guiden er skrevet med fish-syntaks.
+
+```fish
+sudo apt update && sudo apt install -y fish
+chsh -s /usr/bin/fish
+```
+
+Log ud og ind igen (`exit` → `ssh homeserver`), og tjek:
+
+```fish
+echo $SHELL       # /usr/bin/fish
+```
+
+> [!info] fish og bash
+> - Scripts (cron-jobs, `/usr/local/bin/...`) skrives stadig i **bash** med `#!/usr/bin/env bash` øverst. De kører med bash, uanset hvilken shell jeg logger ind med.
+> - fish læser **ikke** `~/.bashrc` eller `~/.profile`. Konfiguration ligger i `~/.config/fish/config.fish`, og PATH sættes med `fish_add_path`.
+> - Et stykke bash fra en guide på nettet kan køres med `bash -c '...'`.
+
+## 7. Tag skærmen af 🖥️❌
 
 Når `ssh homeserver` virker med nøgle, kan skærm og tastatur fjernes. Resten af guiden foregår over SSH, og fra næste trin inde i herdr.
 

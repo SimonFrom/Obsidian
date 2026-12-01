@@ -10,30 +10,28 @@ tags: [server, linux, homelab, claude]
 
 Den officielle installer kræver ikke Node.js og opdaterer sig selv automatisk:
 
-```bash
+```fish
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Installeren lægger `claude` i `~/.local/bin`. Tjek, at den mappe er i PATH:
+Installeren lægger `claude` i `~/.local/bin`. Den mappe blev lagt i PATH i [[04 - Herdr]]. Tjek:
 
-```bash
-source ~/.bashrc     # eller log ud og ind igen
+```fish
 which claude
 claude --version
 ```
 
 Findes `claude` ikke:
 
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
+```fish
+fish_add_path ~/.local/bin
 ```
 
 ## 2. Log ind (uden skærm/browser på serveren)
 
 Start Claude Code **i herdr**, så det bliver ved med at køre, selvom SSH ryger:
 
-```bash
+```fish
 # på min primære PC:
 herdr --remote homeserver
 # i et nyt panel/fane (Ctrl+b c):
@@ -46,7 +44,7 @@ claude
 
 Tjek installationen:
 
-```bash
+```fish
 claude doctor
 ```
 
@@ -54,7 +52,7 @@ claude doctor
 
 Så kan herdr vise, om Claude arbejder, venter på mig eller er blokeret (se [[04 - Herdr#7. Claude Code-integration (senere)]]):
 
-```bash
+```fish
 herdr integration install claude
 herdr integration status
 ```
@@ -63,7 +61,7 @@ herdr integration status
 
 Lav en `CLAUDE.md` i den mappe, jeg normalt starter Claude fra (fx `~/docker`), så Claude ved, hvordan serveren er sat op:
 
-```bash
+```fish
 micro ~/docker/CLAUDE.md
 ```
 
@@ -81,7 +79,7 @@ micro ~/docker/CLAUDE.md
 
 ## 4. Gode måder at bruge den på
 
-```bash
+```fish
 cd ~/docker
 claude
 ```
@@ -98,7 +96,7 @@ Eksempler på opgaver:
 
 ## 5. Tilbage i sessionen
 
-```bash
+```fish
 herdr                      # på serveren efter ssh homeserver, eller fra min primære PC: herdr --remote homeserver
 ```
 
@@ -108,7 +106,7 @@ Inde i herdr: `Ctrl+b q` forlader sessionen uden at stoppe Claude.
 
 Native installer opdaterer automatisk. Manuelt:
 
-```bash
+```fish
 claude update
 ```
 

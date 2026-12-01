@@ -8,14 +8,13 @@ tags: [server, linux, homelab, git]
 
 ## 1. Installér pakkerne
 
-```bash
+```fish
 sudo apt install -y \
   git curl wget ca-certificates gnupg \
   tmux btop htop ncdu tree \
   unzip zip jq \
   build-essential \
-  net-tools dnsutils \
-  bash-completion
+  net-tools dnsutils
 ```
 
 | Pakke | Hvad bruges den til |
@@ -31,7 +30,7 @@ sudo apt install -y \
 
 ## 2. Konfigurér Git
 
-```bash
+```fish
 git config --global user.name "Simon"
 git config --global user.email "min@email.dk"     # samme som på GitHub
 git config --global init.defaultBranch main
@@ -41,7 +40,7 @@ git config --global core.editor micro             # micro installeres i næste t
 
 Tjek:
 
-```bash
+```fish
 git config --global --list
 ```
 
@@ -49,7 +48,7 @@ git config --global --list
 
 Serveren skal have sin **egen** nøgle. Jeg kopierer ikke min primære PC's private nøgle derover.
 
-```bash
+```fish
 ssh-keygen -t ed25519 -C "homeserver"
 cat ~/.ssh/id_ed25519.pub
 ```
@@ -58,14 +57,14 @@ cat ~/.ssh/id_ed25519.pub
 2. GitHub → **Settings** → **SSH and GPG keys** → **New SSH key**. Titel: `homeserver`.
 3. Test:
 
-```bash
+```fish
 ssh -T git@github.com
 # "Hi <brugernavn>! You've successfully authenticated..."
 ```
 
 ### GitHub CLI (valgfrit)
 
-```bash
+```fish
 sudo apt install -y gh
 gh auth login      # vælg GitHub.com → SSH → "Login with a web browser"
 ```
@@ -76,7 +75,7 @@ Den viser en kode og et link. Åbn linket på min primære PC, og skriv koden.
 
 Til daglig bruger jeg [[04 - Herdr]]. tmux er en reserve, der altid er der (fx hvis herdr er nede efter en opdatering). Jeg starter **ikke** tmux inde i herdr, fordi begge bruger `Ctrl+b`.
 
-```bash
+```fish
 tmux new -s main        # ny session med navnet "main"
 # ... arbejd ...
 # Ctrl+b, derefter d     → "detach" (sessionen kører videre)
@@ -96,30 +95,26 @@ tmux attach -t main     # hop ind i sessionen igen
 
 Lille config med musestøtte (scroll og klik):
 
-```bash
-cat >> ~/.tmux.conf <<'EOF'
-set -g mouse on
-set -g history-limit 50000
-set -g base-index 1
-EOF
+```fish
+printf '%s\n' 'set -g mouse on' 'set -g history-limit 50000' 'set -g base-index 1' >> ~/.tmux.conf
 ```
 
 ## 5. Små forbedringer til shellen (valgfrit)
 
-Tilføj i bunden af `~/.bashrc`:
+Shellen er fish (sat op i [[03 - Første boot og SSH]]). Tilføj i bunden af `~/.config/fish/config.fish`:
 
-```bash
-alias ll='ls -alh'
-alias update='sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y'
-alias dc='docker compose'
-alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
+```fish
+alias ll 'ls -alh'
+alias update 'sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y'
+abbr -a dc docker compose
+alias dps 'docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 ```
 
-```bash
-source ~/.bashrc
+```fish
+source ~/.config/fish/config.fish
 ```
 
-> Kan jeg bedre lide fish (som på min primære PC)? `sudo apt install fish && chsh -s /usr/bin/fish`. Bemærk, at mange guides skriver bash-syntaks, så for en server er bash ofte det nemmeste.
+> `abbr` udvides, når jeg trykker mellemrum, så jeg kan se (og rette) hele kommandoen, før den køres. Velkomstbeskeden slås fra med `set -U fish_greeting ""`.
 
 ---
 

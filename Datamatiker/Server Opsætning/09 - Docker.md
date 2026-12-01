@@ -10,29 +10,31 @@ Docker installeres fra **Dockers eget apt-repository**. Ikke `docker.io` fra Ubu
 
 ## 1. Fjern eventuelle Hgamle/konfliktende pakker
 
-```bash
-for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do
-  sudo apt remove -y $pkg 2>/dev/null
-done
+```fish
+for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc
+    sudo apt remove -y $pkg 2>/dev/null
+end
 sudo snap remove docker 2>/dev/null
 ```
 
 ## 2. Tilføj Dockers repository
 
-```bash
+```fish
 sudo apt update
 sudo apt install -y ca-certificates curl
 sudo install -m 0755 -d /etc/apt/keyrings
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
-Types: deb
-URIs: https://download.docker.com/linux/ubuntu
-Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
-Components: stable
-Signed-By: /etc/apt/keyrings/docker.asc
-EOF
+# /etc/os-release er bash-syntaks, så kodenavnet hentes med bash
+set codename (bash -c '. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}"')
+printf '%s\n' \
+  'Types: deb' \
+  'URIs: https://download.docker.com/linux/ubuntu' \
+  "Suites: $codename" \
+  'Components: stable' \
+  'Signed-By: /etc/apt/keyrings/docker.asc' \
+  | sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null
 
 sudo apt update
 ```
@@ -42,20 +44,20 @@ sudo apt update
 
 ## 3. Installér Docker Engine + Compose
 
-```bash
+```fish
 sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 sudo systemctl enable --now docker
 ```
 
 ## 4. Brug Docker uden sudo
 
-```bash
+```fish
 sudo usermod -aG docker $USER
 ```
 
 Log ud og ind igen (`exit` → `ssh homeserver`), og test så:
 
-```bash
+```fish
 docker run --rm hello-world
 docker compose version
 ```
@@ -67,7 +69,7 @@ docker compose version
 
 Containerlogs kan som standard vokse, til disken er fuld. Sæt en grænse:
 
-```bash
+```fish
 sudo micro /etc/docker/daemon.json
 ```
 
@@ -81,7 +83,7 @@ sudo micro /etc/docker/daemon.json
 }
 ```
 
-```bash
+```fish
 sudo systemctl restart docker
 ```
 
@@ -100,7 +102,7 @@ sudo systemctl restart docker
 └── ...
 ```
 
-```bash
+```fish
 mkdir -p ~/docker && cd ~/docker
 git init
 ```
@@ -109,7 +111,7 @@ git init
 
 ## 7. Første rigtige tjeneste – eksempel: Uptime Kuma
 
-```bash
+```fish
 mkdir -p ~/docker/uptime-kuma && cd ~/docker/uptime-kuma
 micro compose.yaml
 ```
@@ -126,7 +128,7 @@ services:
       - ./data:/app/data
 ```
 
-```bash
+```fish
 docker compose up -d
 docker compose logs -f      # Ctrl+C for at stoppe visningen
 ```
@@ -169,7 +171,7 @@ Muligheder:
 
 ## Valgfrit: lazydocker (TUI til Docker)
 
-```bash
+```fish
 curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash
 lazydocker
 ```
