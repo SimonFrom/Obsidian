@@ -13,11 +13,12 @@ Når en plan er gennemført, flyttes den til en nummereret guide i [[00 - Oversi
 |---|---|---|---|
 | DNS-sikring | Hele hjemmenettet mister internet, hvis serveren (Pi-hole) går ned | ❌ droppet – Pi-hole fjernes i stedet ([[10 - Immich, Pi-hole og Nextcloud#2. Pi-hole – fjernes igen]]) | [[DNS-sikring]] |
 | Opdateringsstrategi | Opdateringer kører uden varsel, og fejl opdages ikke | 📝 planlagt | [[Server opdaterings strategi]] |
+| Backup af billeder | Immich-billeder og ca. 135 GB andre fotos ligger kun på Toshiba-disken | 📝 planlagt | [[Backup af billeder]] |
 
 Status: 📝 planlagt · 🔧 i gang · ✅ færdig (flyttet til guide) · ❌ droppet
 
 ## Idéer til senere noter
-- Backup af Immich, Docker-data og `/etc` (restic + offsite) – se [[14 - Næste skridt]]
+- Backup af resten: Docker-data, `/etc` og `~/.ssh` – kan bruge samme restic-opsætning som [[Backup af billeder]]
 - Strømsvigt: BIOS "Restore on AC Power Loss" + evt. UPS
 - Overvågning udefra (healthchecks.io), så jeg får besked, når serveren er helt nede – se [[17 - Notifikationer (Discord)]]
 
