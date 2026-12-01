@@ -11,12 +11,12 @@ Tre tjenester, der kører i Docker, hver i sin egen mappe under `~/docker` (se [
 | Tjeneste | Hvad | Adresse |
 |----------|------|---------|
 | **Immich** | Billedbackup fra telefonen (Google Photos-alternativ) | `http://homeserver:2283` |
-| **Pi-hole** | Reklame- og tracker-blokering for hele netværket (DNS) | `http://homeserver:8080/admin` |
+| ~~Pi-hole~~ | Fravalgt 2026-12-01 – afsnit 2 fjerner det, der blev sat op | – |
 | **Nextcloud** | Filer, kalender og kontakter (Google Drive-alternativ) | `http://homeserver:8081` |
 
 > [!note] Portoversigt
 > Hold styr på, hvilke porte der er i brug, så to tjenester ikke tager den samme:
-> `53` Pi-hole DNS · `2283` Immich · `3001` Uptime Kuma · `8080` Pi-hole web · `8081` Nextcloud
+> `2283` Immich · `3001` Uptime Kuma · `8081` Nextcloud (`53` og `8080` er ledige, efter Pi-hole er fjernet)
 
 ## 0. Forberedelse
 
@@ -24,7 +24,7 @@ Passwords og data-mapper må ikke ende i git:
 
 ```fish
 cd ~/docker
-printf '%s\n' .env '*/data/' '*/db/' '*/library/' '*/postgres/' '*/etc-pihole/' '*/nextcloud/' >> .gitignore
+printf '%s\n' .env '*/data/' '*/db/' '*/library/' '*/postgres/' '*/nextcloud/' >> .gitignore
 ```
 
 Lav stærke passwords med:
@@ -101,123 +101,107 @@ docker compose pull && docker compose up -d
 
 ---
 
-## 2. Pi-hole
+## 2. Pi-hole – fjernes igen
 
-Pi-hole er en DNS-server, der blokerer reklame- og tracking-domæner for alle enheder, der bruger den.
+> [!info] Fravalgt 2026-12-01
+> Jeg har droppet Pi-hole. Den blev sat op 01-12-2026, men gør hele hjemmenettet afhængigt af serveren: er serveren nede, virker internettet ikke. Afsnittet her fjerner alt det, der blev lavet, og sætter DNS tilbage, som det var.
 
-### 2.1 Frigør port 53
+Det der blev lavet, og som skal fjernes:
 
-Ubuntu kører `systemd-resolved`, som allerede bruger port 53. Slå den lokale "stub listener" fra, så Pi-hole kan få porten:
+| Hvad | Hvor |
+|------|------|
+| Pi-hole-containeren | `~/docker/pihole` (`compose.yaml`, `.env`, `etc-pihole/`) |
+| Docker-imaget | `pihole/pihole:latest` |
+| Routerens DNS peger på serveren | Routerens DHCP/LAN-indstillinger |
+| Tailscale-nameserver (hvis sat op) | Tailscale admin console → DNS |
+| `systemd-resolved`s stub listener slået fra | `/etc/systemd/resolved.conf.d/pihole.conf` + `/etc/resolv.conf`-symlinket |
+| Linje i `.gitignore` | `*/etc-pihole/` i `~/docker/.gitignore` |
+
+> [!warning] Rækkefølgen er vigtig
+> Sæt routeren tilbage **før** containeren stoppes. Ellers mister alle enheder internettet, indtil de får ny DNS.
+
+### 2.1 Routeren tilbage til normal DNS
+
+1. Log ind på routeren (`http://192.168.0.1`).
+2. **DHCP / LAN** → **DNS-server**: sæt tilbage til **automatisk** (routeren selv / internetudbyderen). Fjern `192.168.0.171`.
+3. Har jeg også sat `192.168.0.171` som routerens egen (WAN/upstream) DNS, så sæt den tilbage til automatisk.
+4. Gem. Enhederne får den nye DNS, når de forbinder igen – slå Wi-Fi fra/til på telefon og PC.
+
+Test fra min primære PC (der må **ikke** stå `192.168.0.171` som server, og reklamedomæner skal give en rigtig IP, ikke `0.0.0.0`):
 
 ```fish
-sudo mkdir -p /etc/systemd/resolved.conf.d
-printf '%s\n' '[Resolve]' 'DNSStubListener=no' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf > /dev/null
-sudo ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
+resolvectl dns                 # eller: nmcli dev show | grep DNS
+dig doubleclick.net +short     # skal give en rigtig IP
+```
+
+### 2.2 Tailscale
+
+Kun hvis jeg nåede at lave afsnittet om Tailscale-DNS:
+
+1. Tailscale admin console → **DNS** → **Nameservers** → fjern serverens Tailscale-IP (`100.106.255.65`).
+2. Slå **Override local DNS** fra igen, hvis der ikke er andre nameservere.
+3. Har jeg kørt `sudo tailscale set --accept-dns=false` på serveren, så slå det til igen:
+   ```fish
+   sudo tailscale set --accept-dns=true
+   ```
+
+### 2.3 Stop og slet containeren
+
+Tag eventuelt en kopi af indstillingerne først, hvis jeg skulle fortryde (kan slettes senere):
+
+```fish
+cd ~/docker/pihole
+tar czf ~/pihole-backup-(date +%F).tar.gz compose.yaml .env etc-pihole
+```
+
+Fjern containeren, mappen og imaget:
+
+```fish
+cd ~/docker/pihole
+docker compose down
+cd ~/docker
+rm -rf ~/docker/pihole
+docker image rm pihole/pihole:latest
+```
+
+`etc-pihole` ejes af `simon`, så `rm -rf` virker uden sudo. Får jeg "Permission denied", så brug `sudo rm -rf ~/docker/pihole`.
+
+### 2.4 Giv port 53 tilbage til systemd-resolved
+
+Fjern filen, der slog stub listeneren fra, og sæt `/etc/resolv.conf` tilbage til Ubuntus standard:
+
+```fish
+sudo rm /etc/systemd/resolved.conf.d/pihole.conf
+sudo ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 sudo systemctl restart systemd-resolved
 ```
 
-Tjek at porten er fri, og at serveren stadig kan slå navne op:
+Tjek:
 
 ```fish
-sudo ss -lntup | grep ':53 '   # skal ikke vise noget
+sudo ss -lntup | grep ':53 '   # skal nu vise 127.0.0.53 (systemd-resolved), ikke docker-proxy
+grep nameserver /etc/resolv.conf   # skal vise 127.0.0.53
 ping -c 1 google.com
 ```
 
-### 2.2 compose.yaml
+### 2.5 Ryd op
 
 ```fish
-mkdir -p ~/docker/pihole && cd ~/docker/pihole
-micro .env
+sed -i '/etc-pihole/d' ~/docker/.gitignore
 ```
 
-```env
-PIHOLE_PASSWORD=<password-til-web-ui>
-```
+- **Uptime Kuma:** slet monitorerne *Pi-hole web*, *Pi-hole DNS* og containeren `pihole`, hvis jeg har lavet dem ([[18 - Uptime Kuma]]).
+- Port **8080** og **53** er nu ledige.
+
+### 2.6 Bekræft at alt er væk
 
 ```fish
-micro compose.yaml
+docker ps -a | grep pihole              # intet
+curl -s -o /dev/null -w '%{http_code}\n' localhost:8080   # 000 = intet svarer
+dig @192.168.0.171 example.com +time=2 +tries=1   # skal time ud / blive afvist
 ```
 
-```yaml
-services:
-  pihole:
-    image: pihole/pihole:latest
-    container_name: pihole
-    restart: unless-stopped
-    ports:
-      - "53:53/tcp"
-      - "53:53/udp"
-      - "8080:80/tcp"          # web-UI
-    environment:
-      TZ: Europe/Copenhagen
-      FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
-      FTLCONF_dns_listeningMode: all     # svar på forespørgsler fra LAN og Tailscale
-      FTLCONF_dns_upstreams: 9.9.9.9;149.112.112.112   # Quad9
-    volumes:
-      - ./etc-pihole:/etc/pihole
-```
-
-```fish
-docker compose up -d
-docker compose logs -f
-```
-
-Test fra min primære PC:
-
-```fish
-dig @homeserver example.com       # skal give et svar
-dig @homeserver doubleclick.net   # skal give 0.0.0.0 (blokeret)
-```
-
-### 2.3 Log ind på web-UI'et
-
-|                |                                                                          |
-| -------------- | ------------------------------------------------------------------------ |
-| **Adresse**    | `http://homeserver:8080/admin` (eller `http://192.168.0.171:8080/admin`) |
-| **Brugernavn** | Intet – Pi-hole har kun et password-felt                                 |
-| **Password**   | Værdien af `PIHOLE_PASSWORD` i `~/docker/pihole/.env`                    |
-
-Glemt passwordet? Slå det op på serveren:
-
-```fish
-grep PIHOLE_PASSWORD ~/docker/pihole/.env
-```
-
-> [!warning] Passwordet virker ikke?
-> - Hvis `PIHOLE_PASSWORD` var tom, da containeren startede første gang, laver Pi-hole selv et tilfældigt password og skriver det i loggen: `docker compose logs pihole | grep -i password`
-> - Har jeg ændret `.env` bagefter, skal containeren genskabes: `docker compose up -d --force-recreate`
-> - Eller sæt bare et nyt: `docker exec -it pihole pihole setpassword`
-> - Brug kun bogstaver og tal i passwordet (fx fra `openssl`-kommandoen i afsnit 0) – et `$` bliver tolket af Docker Compose og ødelægger det.
-
-### 2.4 Brug Pi-hole på hjemmenetværket
-
-I routerens indstillinger → **DHCP / LAN** → sæt **DNS-server** til `192.168.0.171`.
-
-> [!warning] Ingen sekundær DNS
-> Sæt **ikke** `8.8.8.8` eller lignende som sekundær DNS i routeren. Så bruger enhederne den i stedet og går uden om Pi-hole. Hvis serveren er nede, virker internettet ikke – så kan jeg midlertidigt sætte routerens DNS tilbage.
-
-Enhederne får den nye DNS, når de forbinder igen (eller slå Wi-Fi fra/til).
-
-### 2.5 Brug Pi-hole via Tailscale (også uden for hjemmet)
-
-1. Tailscale admin console → **DNS** → **Nameservers** → **Add nameserver** → **Custom** → serverens Tailscale-IP (`tailscale ip -4`).
-2. Slå **Override local DNS** til.
-3. Selve serveren må ikke bruge sig selv via Tailscale (giver en løkke):
-   ```fish
-   sudo tailscale set --accept-dns=false
-   ```
-
-Nu får telefon og laptop reklameblokering, når Tailscale er slået til – også på mobildata.
-
-### 2.6 Nyttigt
-
-| Kommando | Hvad |
-|----------|------|
-| `docker exec -it pihole pihole setpassword` | Nyt password til web-UI |
-| `docker exec -it pihole pihole -g` | Opdatér blokeringslister |
-| `docker exec -it pihole pihole disable 5m` | Slå blokering fra i 5 min |
-
-Flere blokeringslister: web-UI → **Lists**. Hvis en side ikke virker: **Query Log** → find domænet → **Allow**.
+Kør `/server-opsaetning` bagefter, så [[homeserver]] også viser, at Pi-hole er væk.
 
 ---
 
@@ -352,9 +336,11 @@ docker compose logs -f app     # opgraderingen kører automatisk ved start
 ## Tjekliste
 
 - [x] Immich kører, admin oprettet, telefonen tager backup
-- [x] Port 53 frigjort, Pi-hole kører, `dig @homeserver` virker
-- [x] Router bruger Pi-hole som DNS
-- [ ] Tailscale DNS peger på Pi-hole, `accept-dns=false` på serveren
+- [ ] Pi-hole fjernet: routerens DNS sat tilbage til automatisk (2.1)
+- [ ] Tailscale-DNS ryddet op, hvis den var sat op (2.2)
+- [ ] Container, mappe og image slettet (2.3)
+- [ ] systemd-resolved har port 53 igen, `ping google.com` virker (2.4)
+- [ ] `.gitignore` og Uptime Kuma ryddet op (2.5)
 - [ ] Nextcloud kører, background jobs sat til Cron, ingen advarsler i Overview
 - [ ] Nextcloud-klient på primær PC og telefon
 - [ ] Hele `~/docker` (billeder, filer og databaser) med i backup (se [[14 - Næste skridt]])

@@ -11,9 +11,9 @@ Når en plan er gennemført, flyttes den til en nummereret guide i [[00 - Oversi
 
 | Emne | Problem | Status | Note |
 |---|---|---|---|
-| DNS-sikring | Hele hjemmenettet mister internet, hvis serveren (Pi-hole) går ned | 📝 planlagt | [[DNS-sikring]] |
+| DNS-sikring | Hele hjemmenettet mister internet, hvis serveren (Pi-hole) går ned | ❌ droppet – Pi-hole fjernes i stedet ([[10 - Immich, Pi-hole og Nextcloud#2. Pi-hole – fjernes igen]]) | [[DNS-sikring]] |
 
-Status: 📝 planlagt · 🔧 i gang · ✅ færdig (flyttet til guide)
+Status: 📝 planlagt · 🔧 i gang · ✅ færdig (flyttet til guide) · ❌ droppet
 
 ## Idéer til senere noter
 - Backup af Immich, Docker-data og `/etc` (restic + offsite) – se [[14 - Næste skridt]]

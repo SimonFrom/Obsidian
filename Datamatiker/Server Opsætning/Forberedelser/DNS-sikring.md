@@ -1,10 +1,13 @@
 ---
 tags: [server, homelab, forberedelse, dns, pihole]
 oprettet: 2026-12-01
-status: planlagt
+status: droppet
 ---
 
 # DNS-sikring
+
+> [!warning] Droppet 2026-12-01
+> Jeg har valgt Pi-hole fra, så planen er ikke længere aktuel. Pi-hole fjernes efter [[10 - Immich, Pi-hole og Nextcloud#2. Pi-hole – fjernes igen]]. Noten gemmes, hvis jeg senere vil have Pi-hole igen.
 
 ← [[Forberedelser - Oversigt]] | Pi-hole-guiden: [[10 - Immich, Pi-hole og Nextcloud#2. Pi-hole]] | Server: [[homeserver]]
 
