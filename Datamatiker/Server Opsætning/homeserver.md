@@ -109,7 +109,7 @@ Der er ingen cron-jobs, der genstarter serveren.
 ## Opmærksomhedspunkter
 - **Pi-hole kører, men bruges ikke af nogen endnu:** serveren selv slår op via routeren (192.168.0.1), og der er ingen tegn på, at routeren eller Tailscale peger på Pi-hole. Følg [[10 - Immich, Pi-hole og Nextcloud#2.4 Brug Pi-hole på hjemmenetværket]] og afsnit 2.5.
 - **Tailscale `accept-dns` er stadig slået til på serveren.** Når Pi-hole sættes som nameserver i Tailscale, skal `sudo tailscale set --accept-dns=false` køres, ellers laver serveren en DNS-løkke (afsnit 2.5).
-- **Serveren er nu et single point of failure for DNS**, når routeren peger på den. Går serveren ned, virker internettet ikke hjemme. Uptime Kuma/Discord-besked bliver vigtigere.
+- **Serveren er nu et single point of failure for DNS**, når routeren peger på den. Går serveren ned, virker internettet ikke hjemme. Uptime Kuma/Discord-besked bliver vigtigere. Plan: [[DNS-sikring]].
 - **Ingen backup, og nu ligger der billeder på serveren** (`~/docker/immich/library` + database). [[14 - Næste skridt]] kalder backup det vigtigste.
 - **Uptime Kumas compose-fil mangler stadig dele fra [[18 - Uptime Kuma]]:** `docker.sock` (til monitortypen *Docker Container*), `TZ=Europe/Copenhagen` og `extra_hosts` (`host.docker.internal`).
 - **Port 2283, 3001, 8080 og 53 er åbne for hele LAN'et**, fordi Docker går uden om UFW. Se [[18 - Uptime Kuma#11. Sikkerhed]], hvis de kun skal kunne nås via Tailscale.

@@ -1,0 +1,23 @@
+---
+tags: [server, homelab, forberedelse]
+oprettet: 2026-12-01
+---
+
+# Forberedelser – Oversigt
+
+Planer til ting, der gør serveren mere robust, men som **ikke er sat op endnu**. Hver note beskriver problemet, de mulige løsninger, hvad jeg skal anskaffe/beslutte, og en trin-for-trin plan, jeg kan følge, når jeg går i gang.
+
+Når en plan er gennemført, flyttes den til en nummereret guide i [[00 - Oversigt]], og status sættes til ✅ her.
+
+| Emne | Problem | Status | Note |
+|---|---|---|---|
+| DNS-sikring | Hele hjemmenettet mister internet, hvis serveren (Pi-hole) går ned | 📝 planlagt | [[DNS-sikring]] |
+
+Status: 📝 planlagt · 🔧 i gang · ✅ færdig (flyttet til guide)
+
+## Idéer til senere noter
+- Backup af Immich, Docker-data og `/etc` (restic + offsite) – se [[14 - Næste skridt]]
+- Strømsvigt: BIOS "Restore on AC Power Loss" + evt. UPS
+- Overvågning udefra (healthchecks.io), så jeg får besked, når serveren er helt nede – se [[17 - Notifikationer (Discord)]]
+
+Status på serveren lige nu: [[homeserver]]
