@@ -31,7 +31,11 @@ healthchecks.io (udefra) ──► Discord   (serveren er HELT nede / cron-job k
 3. Lav en webhook i **hver** kanal: kanalens tandhjul → **Integrations** → **Webhooks** → **New Webhook**
    - Navn: `homeserver`, evt. et ikon
    - **Copy Webhook URL**
-4. Find mit bruger-ID, så alarmer kan nævne mig (`@Simon`) og give push, selvom kanalen er muted:
+   Alarm webhook id: 
+   https://discord.com/api/webhooks/1577661679058161685/KI9wVDi564gb9HAgfgudLl0edhUiL7PJn1wwK_fJgDFjIvg8uFFqUPq7jxLsHCPHVEaG
+   Status webhook id: 
+   https://discord.com/api/webhooks/1577662219162751157/1EEDx4w4w56lWZP8kN7QhWL_eJU3XRF-CCP-tNFZGfGueSs0Ry7F4UyUPVbV1cnqQHdA
+5. Find mit bruger-ID, så alarmer kan nævne mig (`@Simon`) og give push, selvom kanalen er muted:
    - *User Settings* → *Advanced* → slå **Developer Mode** til
    - Højreklik på mit navn → **Copy User ID**
 5. På telefonen: hold på kanalen `#alarm` → *Notification Settings* → **All Messages**. `#status` kan stå på *Only @mentions*, så den ikke bipper.
