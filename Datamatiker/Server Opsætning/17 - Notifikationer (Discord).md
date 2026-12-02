@@ -38,7 +38,8 @@ healthchecks.io (udefra) ──► Discord   (serveren er HELT nede / cron-job k
 5. Find mit bruger-ID, så alarmer kan nævne mig (`@Simon`) og give push, selvom kanalen er muted:
    - *User Settings* → *Advanced* → slå **Developer Mode** til
    - Højreklik på mit navn → **Copy User ID**
-5. På telefonen: hold på kanalen `#alarm` → *Notification Settings* → **All Messages**. `#status` kan stå på *Only @mentions*, så den ikke bipper.
+     User id: simonfrom4
+1. På telefonen: hold på kanalen `#alarm` → *Notification Settings* → **All Messages**. `#status` kan stå på *Only @mentions*, så den ikke bipper.
 
 > [!danger] Webhook-URL'en er en adgangskode
 > Alle med URL'en kan skrive i kanalen. Den må aldrig i git eller i Obsidian. Lækker den: slet webhooken i Discord og lav en ny.
