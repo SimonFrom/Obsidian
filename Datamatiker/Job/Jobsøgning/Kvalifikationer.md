@@ -213,7 +213,7 @@ Hold de to ROEQ-ansættelser adskilt.
 
 **Hjemmeserver** (2026): Ubuntu Server sat op fra bunden med Docker, Tailscale, Pi-hole, Immich, Uptime Kuma og cron-jobs, der kører Claude Code automatisk.
 
-**Shopper** (2026, privat repo): fælles indkøbsliste som PWA til to telefoner. Den kører på hjemmeserveren og kan kun nås via Tailscale. Backend i ASP.NET Core (.NET 10) med EF Core og SQLite, frontend i Svelte 5. Virker offline med en lokal kø, der synkroniseres bagefter, med faste regler for konflikter. Docker Compose, integrationstests, specifikation og ADR'er.
+**Shopper** (2026, privat repo): fælles indkøbsliste til to telefoner, selvhostet på hjemmeserveren og kun tilgængelig via Tailscale. Backend i ASP.NET Core (.NET 10) med EF Core, SQLite og integrationstests, kørt med Docker Compose. Skrevet ud fra en specifikation og ADR'er. Fremhæv backend, drift og dokumentation. Svelte-frontenden og offline-synkroniseringen kender jeg kun lidt til (karakter 1), så de må ikke beskrives som noget, jeg kan.
 
 **Familie-Planen / HouseHelper** (2026, privat repo): familiedashboard til en køkkentablet og telefoner i Expo og Supabase. Henter Google Kalender (OAuth), styrer Spotify, viser vejret fra Open-Meteo og har madplan og huslige pligter.
 
