@@ -23,17 +23,17 @@ Overblik over hvad jeg kan, og hvor godt. Bruges til at tilpasse ansøgninger og
 
 ## Sprog
 
-| Emne                     | Kar. | Hvor                                                                                                                   |
-| ------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------- |
-| C#                       | 4    | Hele studiet, FuelPace, CykelService.Mcp                                                                               |
-| TypeScript               | 4    | AirPlate (frontend og backend), cykelservice-app. Logbogen nævner TypeScript som en udfordring i starten af praktikken |
-| JavaScript               | 3    | AirPlate, React Native-valgfag                                                                                         |
-| Python                   | 3    | Automatiserede tests hos ROEQ, Machine Learning-valgfag                                                                |
-| SQL                      | 3    | MySQL hos AirPlate (tabeller, migrations-scripts), databasefag                                                         |
-| HTML og CSS              | 3    | Webprojekter på studiet og AirPlate                                                                                    |
-| Bash og fish (scripting) | 2    | Hjemmeserver, cron-scripts, repo `scripts`                                                                             |
-| Lua                      | 2    | `nvim-config`, `Sink-Your-Mate` (spil i LÖVE)                                                                          |
-| QML                      | 2    | `betterworkspaces` (widget til Omarchy-baren)                                                                          |
+| Emne                     | Kar. | Hvor                                                           |
+| ------------------------ | ---- | -------------------------------------------------------------- |
+| C#                       | 4    | Hele studiet, FuelPace, CykelService.Mcp                       |
+| TypeScript               | 4    | AirPlate (frontend og backend), cykelservice-app.              |
+| JavaScript               | 3    | AirPlate, React Native-valgfag                                 |
+| Python                   | 3    | Automatiserede tests hos ROEQ, Machine Learning-valgfag        |
+| SQL                      | 3    | MySQL hos AirPlate (tabeller, migrations-scripts), databasefag |
+| HTML og CSS              | 3    | Webprojekter på studiet og AirPlate                            |
+| Bash og fish (scripting) | 2    | Hjemmeserver, cron-scripts, repo `scripts`                     |
+| Lua                      | 2    | `nvim-config`, `Sink-Your-Mate` (spil i LÖVE)                  |
+| QML                      | 2    | `betterworkspaces` (widget til Omarchy-baren)                  |
 
 ## Frontend og mobil
 
