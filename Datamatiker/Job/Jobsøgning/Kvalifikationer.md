@@ -1,20 +1,14 @@
 ---
 opdateret: 2026-12-03
-gennemgået: false
-tags: [job, cv]
+gennemgået: true
+tags:
+  - job
+  - cv
 ---
 
 # Kvalifikationer
 
 Overblik over hvad jeg kan, og hvor godt. Bruges til at tilpasse ansøgninger og vurdere jobopslag.
-
-Karaktererne er Claudes første bud ud fra noter, CV, ansøgninger, kode og GitHub (github.com/SimonFrom) (3/12-2026). Ret dem til, og sæt `gennemgået: true` øverst, når jeg har kigget dem igennem.
-
-> [!info] Sådan retter jeg
-> - **Ret en karakter:** skift tallet i kolonnen *Kar.*
-> - **Tilføj noget:** kopiér en linje i den rigtige tabel. Kolonnen *Hvor* skal sige, hvor jeg har brugt det, så det kan bruges som eksempel.
-> - **Fjern noget:** slet linjen. Eller sæt den i `%% %%`, så bliver den ignoreret uden at være væk.
-> - `[TJEK: …]` betyder, at Claude ikke kunne bekræfte det. Ret det eller slet det.
 
 ## Karakterskala
 
@@ -29,58 +23,58 @@ Karaktererne er Claudes første bud ud fra noter, CV, ansøgninger, kode og GitH
 
 ## Sprog
 
-| Emne | Kar. | Hvor |
-|---|---|---|
-| C# | 4 | Hele studiet, FuelPace, CykelService.Mcp |
-| TypeScript | 3 | AirPlate (frontend og backend), cykelservice-app. Logbogen nævner TypeScript som en udfordring i starten af praktikken |
-| JavaScript | 3 | AirPlate, React Native-valgfag |
-| Python | 3 | Automatiserede tests hos ROEQ, Machine Learning-valgfag |
-| SQL | 3 | MySQL hos AirPlate (tabeller, migrations-scripts), databasefag |
-| HTML og CSS | 3 | Webprojekter på studiet og AirPlate |
-| Bash og fish (scripting) | 2 | Hjemmeserver, cron-scripts, repo `scripts` |
-| Lua | 2 | `nvim-config`, `Sink-Your-Mate` (spil i LÖVE) |
-| QML | 2 | `betterworkspaces` (widget til Omarchy-baren) |
+| Emne                     | Kar. | Hvor                                                                                                                   |
+| ------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------- |
+| C#                       | 4    | Hele studiet, FuelPace, CykelService.Mcp                                                                               |
+| TypeScript               | 4    | AirPlate (frontend og backend), cykelservice-app. Logbogen nævner TypeScript som en udfordring i starten af praktikken |
+| JavaScript               | 3    | AirPlate, React Native-valgfag                                                                                         |
+| Python                   | 3    | Automatiserede tests hos ROEQ, Machine Learning-valgfag                                                                |
+| SQL                      | 3    | MySQL hos AirPlate (tabeller, migrations-scripts), databasefag                                                         |
+| HTML og CSS              | 3    | Webprojekter på studiet og AirPlate                                                                                    |
+| Bash og fish (scripting) | 2    | Hjemmeserver, cron-scripts, repo `scripts`                                                                             |
+| Lua                      | 2    | `nvim-config`, `Sink-Your-Mate` (spil i LÖVE)                                                                          |
+| QML                      | 2    | `betterworkspaces` (widget til Omarchy-baren)                                                                          |
 
 ## Frontend og mobil
 
-| Emne | Kar. | Hvor |
-|---|---|---|
-| React | 3 | AirPlate-dashboardet |
-| Tailwind CSS | 3 | AirPlate, Nativewind i cykelservice-app |
-| shadcn/ui | 3 | AirPlate |
-| TanStack Query | 2 | AirPlate |
-| Vite | 2 | AirPlate, Shopper |
-| Svelte | 2 | Shopper (Svelte 5, Vite, Vitest) |
-| PWA og offline-first | 2 | Shopper: lokal kø af ændringer, der synkroniseres, når der er net igen |
-| Next.js | 1 | Kun stødt på det lidt gennem React Native-projekterne |
-| Blazor (WebAssembly) | 3 | FuelPace, Blazor-noter fra studiet |
-| MudBlazor | 3 | FuelPace |
-| WPF | 2 | Studiet, idé til Fuel Calculator |
-| React Native og Expo | 3 | Cykelservice-app (14 PR'er), strikkeapp (4. semester valgfag), Familie-Planen |
-| Integration med eksterne API'er (OAuth, Google Calendar, Spotify, Open-Meteo) | 2 | Familie-Planen |
-| Zustand, react-hook-form | 2 | Cykelservice-app |
-| UX/UI, wireframes, Atomic Design | 2 | Systemudvikling, AirPlate (UI-justeringer efter feedback) |
+| Emne                                                                          | Kar. | Hvor                                                                          |
+| ----------------------------------------------------------------------------- | ---- | ----------------------------------------------------------------------------- |
+| React                                                                         | 3    | AirPlate-dashboardet                                                          |
+| Tailwind CSS                                                                  | 3    | AirPlate, Nativewind i cykelservice-app                                       |
+| shadcn/ui                                                                     | 3    | AirPlate                                                                      |
+| TanStack Query                                                                | 2    | AirPlate                                                                      |
+| Vite                                                                          | 2    | AirPlate, Shopper                                                             |
+| Svelte                                                                        | 1    | Shopper (Svelte 5, Vite, Vitest)                                              |
+| PWA og offline-first                                                          | 1    | Shopper: lokal kø af ændringer, der synkroniseres, når der er net igen        |
+| Next.js                                                                       | 1    | Kun stødt på det lidt gennem React Native-projekterne                         |
+| Blazor (WebAssembly)                                                          | 4    | FuelPace, Blazor-noter fra studiet                                            |
+| MudBlazor                                                                     | 4    | FuelPace                                                                      |
+| WPF                                                                           | 2    | Studiet, idé til Fuel Calculator                                              |
+| React Native og Expo                                                          | 4    | Cykelservice-app (14 PR'er), strikkeapp (4. semester valgfag), Familie-Planen |
+| Integration med eksterne API'er (OAuth, Google Calendar, Spotify, Open-Meteo) | 2    | Familie-Planen                                                                |
+| Zustand, react-hook-form                                                      | 3    | Cykelservice-app                                                              |
+| UX/UI, wireframes, Atomic Design                                              | 3    | Systemudvikling, AirPlate (UI-justeringer efter feedback)                     |
 
 ## Backend
 
-| Emne | Kar. | Hvor |
-|---|---|---|
-| .NET og ASP.NET Core Web API | 3 | FuelPace, Shopper (.NET 10), Netværket, mange øvelsesrepos fra studiet |
-| Entity Framework Core og migrations | 3 | FuelPace, Shopper |
-| ASP.NET Core Identity | 3 | FuelPace: sletning og deaktivering af atleter med security stamp, så de bliver logget ud. Netværket |
-| JWT-autentificering | 2 | Netværket (sat op, ikke færdigt) |
-| Clean Architecture | 3 | FuelPace (Domain, Application, Infrastructure, Server, Client) |
-| Dependency Injection | 3 | FuelPace, studiet |
-| REST-API'er | 3 | API-ruter hos AirPlate, FuelPace |
-| Elysia på Bun | 3 | AirPlate-backend |
-| Knex | 2 | AirPlate |
-| Dapper | 2 | CykelService.Mcp |
-| WebSockets og SignalR | 2 | Notifikationer hos AirPlate (frontend-siden), chat-øvelser med SignalR og MudBlazor, Shopper |
-| Sockets (TCP, klient/server) | 2 | Socket-øvelser på studiet, LAN-spillet `Sink-Your-Mate` |
-| FastAPI | 1 | Kun brugt til `Eventbilletten-FastAPI-Script` |
-| Tråde og asynkron programmering | 2 | Studiet, baggrundsjob til zone-backfill hos AirPlate |
-| PDF-generering (QuestPDF og i TS) | 3 | FuelPace: PDF-eksport med tidslinje og produktanbefalinger. PDF-rapporter hos AirPlate |
-| Garmin FIT SDK | 2 | FuelPace: eksport af energiplan som .fit-fil til Garmin-ure |
+| Emne                                | Kar. | Hvor                                                                                                |
+| ----------------------------------- | ---- | --------------------------------------------------------------------------------------------------- |
+| .NET og ASP.NET Core Web API        | 4    | FuelPace, Shopper (.NET 10), Netværket, mange øvelsesrepos fra studiet                              |
+| Entity Framework Core og migrations | 4    | FuelPace, Shopper                                                                                   |
+| ASP.NET Core Identity               | 4    | FuelPace: sletning og deaktivering af atleter med security stamp, så de bliver logget ud. Netværket |
+| JWT-autentificering                 | 2    | Netværket (sat op, ikke færdigt)                                                                    |
+| Clean Architecture                  | 3    | FuelPace (Domain, Application, Infrastructure, Server, Client)                                      |
+| Dependency Injection                | 3    | FuelPace, studiet                                                                                   |
+| REST-API'er                         | 3    | API-ruter hos AirPlate, FuelPace                                                                    |
+| Elysia på Bun                       | 3    | AirPlate-backend                                                                                    |
+| Knex                                | 2    | AirPlate                                                                                            |
+| Dapper                              | 2    | CykelService.Mcp                                                                                    |
+| WebSockets og SignalR               | 2    | Notifikationer hos AirPlate (frontend-siden), chat-øvelser med SignalR og MudBlazor, Shopper        |
+| Sockets (TCP, klient/server)        | 2    | Socket-øvelser på studiet, LAN-spillet `Sink-Your-Mate`                                             |
+| FastAPI                             | 1    | Kun brugt til `Eventbilletten-FastAPI-Script`                                                       |
+| Tråde og asynkron programmering     | 2    | Studiet, baggrundsjob til zone-backfill hos AirPlate                                                |
+| PDF-generering (QuestPDF og i TS)   | 3    | FuelPace: PDF-eksport med tidslinje og produktanbefalinger. PDF-rapporter hos AirPlate              |
+| Garmin FIT SDK                      | 2    | FuelPace: eksport af energiplan som .fit-fil til Garmin-ure                                         |
 
 ## Data og databaser
 
@@ -252,6 +246,4 @@ Til spørgsmål om styrker og svagheder. Ret frit.
 - **Styrke:** går hurtigt i gang og tager ansvar for en opgave hele vejen fra database til UI.
 - **Styrke:** mange års kundekontakt. Er god til at finde ud af, hvad folk egentlig har brug for.
 - **Styrke:** sætter mig ind i store, ukendte kodebaser (AirPlate) og spørger, når kravene er uklare.
-- **Arbejder på:** at sige ja til for meget på én gang og så miste overblikket (fra logbogen uge 37).
-- **Arbejder på:** TypeScript i store kodebaser, hvor jeg havde mindre erfaring end i C#.
 - **Mangler:** flere års erhvervserfaring som udvikler. Har tre måneders praktik plus en del år i andre fag.
