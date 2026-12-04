@@ -1,6 +1,6 @@
 ---
 host: homeserver
-opdateret: 2026-12-01 14:05
+opdateret: 2026-12-04
 os: Ubuntu 26.04.1 LTS (kerne 7.0.0-44)
 tags: [server, homelab]
 ---
@@ -14,11 +14,28 @@ En lille Ubuntu-server på en AMD G-Series-tynd klient. Den kører Immich (bille
 ## Hardware og system
 | | |
 |---|---|
-| CPU | AMD Embedded G-Series GX-215JJ (2 kerner) |
-| RAM | 14 GiB + 4 GiB swap (2,7 GiB brugt) |
-| Disk | Intel SSD 240 GB, LVM `/`: 21 GB brugt, 184 GB fri (11 %) |
+| Maskine | HP t530 Thin Client (bundkort 8267) |
+| CPU | AMD Embedded G-Series GX-215JJ, 2 kerner / 2 tråde, 1,1–1,5 GHz |
+| RAM | 14 GiB synlig + 4 GiB swap (4,6 GiB brugt, 9,5 GiB tilgængelig) |
+| Systemdisk | Intel SSDSCKKW24 (540s), 240 GB, LVM `/`: 34 GB brugt, 172 GB fri (17 %) |
+| Datadisk | Toshiba MQ04UBF100, 1 TB 2,5" HDD i USB-kabinet, NTFS på `/mnt/toshiba`: 180 GB brugt, 752 GB fri (20 %) |
+| Netværk | Realtek RTL8111, 1 Gbit Ethernet (`enp1s0`) |
+| Grafik | AMD Radeon R2E, integreret i CPU'en |
+| BIOS | HP M41 v01.13 (19-01-2026) |
 | OS | Ubuntu 26.04.1 LTS, kerne 7.0.0-44-generic |
-| Oppetid | 4 dage, 23 timer |
+| Oppetid | 1 uge, 18 timer |
+
+### Komponenttyper og opgradering
+| Komponent | Type / interface | Kan opgraderes? |
+|---|---|---|
+| CPU | AMD GX-215JJ, loddet fast på bundkortet (BGA) | Nej |
+| RAM | DDR4 SO-DIMM, 1 slot. 14 GiB synlig tyder på et 16 GB-modul, hvor ca. 2 GB er reserveret til grafikken | Sandsynligvis allerede maks. Ikke bekræftet: kræver `sudo dmidecode -t memory` |
+| Systemdisk | M.2 SATA (AHCI), link 6 Gb/s | Ja, med en større **M.2 SATA**-disk (ikke NVMe). Tjek længden (2242/2280), når kabinettet er åbent |
+| Datadisk | 2,5" HDD via USB. Monteres via UUID i `/etc/fstab` (`nofail`), så porten er ligegyldig | Ja, enhver USB-disk |
+| Netværk | Indbygget Realtek 1 Gbit | Ikke reelt |
+| Grafik | Integreret i CPU'en | Nej |
+
+Flaskehalsen er CPU'en, og den kan ikke skiftes. Kræver Immich (machine learning, transcoding) mere kraft, skal hele maskinen skiftes, fx til en brugt mini-pc (Lenovo M720q, HP EliteDesk 800 G4 mini).
 
 ## Netværk og adgang
 | Hvad | Værdi | Bemærkning |
@@ -107,6 +124,7 @@ Der er ingen cron-jobs, der genstarter serveren.
 | `~/.claude/skills/` | Symlink til `~/Code/claude-skills` (job-soegning, job-ansoegning, server-opsaetning) |
 
 ## Opmærksomhedspunkter
+- **Toshiba-disken kører med USB 2.0-hastighed (480 Mbit/s)**, selvom maskinen har USB 3-porte. Flyt den til en USB 3-port: stop `immich_server`, `sudo umount /mnt/toshiba`, flyt kablet, `sudo mount -a`, start Immich igen. Tjek bagefter at `findmnt /mnt/toshiba` viser disken, ellers skriver Immich backup til den tomme mappe på SSD'en.
 - **Pi-hole kører, men bruges ikke af nogen endnu:** serveren selv slår op via routeren (192.168.0.1), og der er ingen tegn på, at routeren eller Tailscale peger på Pi-hole. Følg [[10 - Immich, Pi-hole og Nextcloud#2.4 Brug Pi-hole på hjemmenetværket]] og afsnit 2.5.
 - **Tailscale `accept-dns` er stadig slået til på serveren.** Når Pi-hole sættes som nameserver i Tailscale, skal `sudo tailscale set --accept-dns=false` køres, ellers laver serveren en DNS-løkke (afsnit 2.5).
 - **Serveren er nu et single point of failure for DNS**, når routeren peger på den. Går serveren ned, virker internettet ikke hjemme. Uptime Kuma/Discord-besked bliver vigtigere. Plan: [[DNS-sikring]].
@@ -126,6 +144,7 @@ Der er ingen cron-jobs, der genstarter serveren.
 - Skal Immich-billederne på sigt ligge på en ekstern disk (fx `/mnt/data/immich`)?
 
 ## Ændringslog
+- 2026-12-04: Udvidet "Hardware og system" med maskinmodel, Toshiba-datadisk, netværk, grafik og BIOS, og ny tabel "Komponenttyper og opgradering". Opdateret disk-, RAM- og oppetidstal. Nyt opmærksomhedspunkt: Toshiba-disken kører på USB 2.0.
 - 2026-12-01 14:05: Immich (4 containere, port 2283) og Pi-hole (port 53 + 8080) er sat op og kører healthy – flyttet fra "Planlagt" til "Services". `systemd-resolved`s stub listener er slået fra. `~/docker/.gitignore` er lavet. Jobsøgningen er nu kørt korrekt (01-12 kl. 03:00), så det gamle opmærksomhedspunkt er fjernet; autopull logger ikke længere vaulten dobbelt. Nye punkter: Pi-hole bruges endnu ikke som DNS, Tailscale accept-dns, backup af billeder. Tilføjet "Claude via Discord" under "Planlagt".
 - 2026-11-30 21:15: Uptime Kuma kører nu (healthy) og linker til [[18 - Uptime Kuma]]. Simon er nu i `docker`-gruppen. `~/Code/claude-skills` er tilføjet (`~/.claude/skills` peger dertil). Tilføjet Discord-notifikationer og healthchecks.io under "Planlagt". Nyt opmærksomhedspunkt: compose-filen afviger fra guiden.
 - 2026-11-30 21:05: Tilføjet sektionen "Automatisk genstart" (genstart efter opdateringer kl. 04:00, Dockers restart policy, services der starter ved boot).
