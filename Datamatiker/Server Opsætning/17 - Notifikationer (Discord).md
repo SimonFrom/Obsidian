@@ -344,8 +344,10 @@ while read -r use mount; do
 done < <(df --output=pcent,target -x tmpfs -x devtmpfs -x overlay -x squashfs -x efivarfs | tail -n +2)
 
 # 3. Diskens helbred (SMART)
+# Output gemmes først: grep -q i et pipe + pipefail giver falske alarmer (SIGPIPE/141)
 while read -r dev _; do
-  if ! smartctl -H "$dev" 2>/dev/null | grep -qE 'PASSED|: OK'; then
+  health=$(smartctl -H "$dev" 2>/dev/null)
+  if ! grep -qE 'PASSED|: OK' <<<"$health"; then
     problems+=("🩺 SMART-advarsel på \`$dev\` → \`sudo smartctl -a $dev\`")
   fi
 done < <(smartctl --scan 2>/dev/null)
@@ -386,6 +388,11 @@ sudo touch /var/run/reboot-required
 sudo daily-check
 sudo rm /var/run/reboot-required
 ```
+
+> [!bug] Rettet 2026-12-05: falske SMART-advarsler
+> Den første version kørte `smartctl -H "$dev" | grep -q PASSED` direkte i et pipe. `grep -q` stopper ved første match, og hvis `smartctl` stadig skriver (den tomme linje efter `PASSED`), bliver den dræbt med SIGPIPE (exit `141`). Med `set -o pipefail` tæller det som fejl, så **begge** diske fik "SMART-advarsel", selvom de var sunde. Det sker kun nogle gange, fordi det afhænger af timing.
+> **Fix:** gem outputtet i en variabel først og kør `grep` på den (`<<<"$health"`), som i scriptet ovenfor.
+> **Regel:** brug aldrig `cmd | grep -q` sammen med `pipefail`.
 
 ## 7. healthchecks.io – når serveren er HELT nede
 
@@ -505,6 +512,9 @@ sudo systemctl daemon-reload
 
 ## 10. Statusbesked når jobsøgningen har kørt
 
+> [!success] Sat op 2026-12-05
+> Trin 10 var kun skrevet her og aldrig lavet på serveren. Det er gjort nu: `~/bin/job-summary.sh` er oprettet, og `job-soegning.sh` har fået de tre ændringer. Testet på kørslen fra 01/12/26 (se *Test* nedenfor).
+
 Efter hver kørsel af `/job-soegning` ([[12 - Cron job - Jobsøgning]]) kommer der et kort sammendrag i `#status`:
 
 ```
@@ -545,7 +555,7 @@ set -uo pipefail
 
 STATUS="${1:-0}"
 LOG="${2:-}"
-VAULT="$HOME/Documents/Obsidian/Obsidian"
+VAULT="${VAULT:-$HOME/Documents/Obsidian/Obsidian}"   # kan overstyres ved test
 LIST="Datamatiker/Job/Skal søges.md"
 RUNLOG="Datamatiker/Job/Jobsøgning/Kørselslog.md"
 MAX=12   # max antal opslag i beskeden (Discord har en grænse på længden)
@@ -657,13 +667,16 @@ Tre ændringer i `~/bin/job-soegning.sh` fra [[12 - Cron job - Jobsøgning#4. Sc
     git push
   fi
 
+  # Slet logs ældre end 90 dage (skal stå før exit)
+  find "$HOME/logs" -name 'job-soegning-*.log' -mtime +90 -delete
+
   echo "=== Slut $(date '+%F %T') ==="
   exit "$status"   # så healthchecks.io også ser fejlen
 } >> "$LOG" 2>&1
 ```
 
 > [!note] `exit` inde i `{ … }`
-> Linjen `find … -mtime +90 -delete` efter blokken bliver ikke kørt, når der er `exit` i blokken. Flyt den op lige før `echo "=== Slut`.
+> Linjen `find … -mtime +90 -delete` efter blokken ville ikke blive kørt, når der er `exit` i blokken. Derfor er den flyttet op lige før `echo "=== Slut` (som ovenfor), og den gamle linje under blokken er slettet.
 
 ### Test
 
@@ -677,6 +690,16 @@ git commit -C ORIG_HEAD          # commit igen med samme besked
 ```
 
 > Kun hvis den seneste commit er en `jobsøgning: automatisk kørsel`-commit, og den **ikke** er pushet endnu. Ellers: kør hele `job-soegning.sh` som i [[12 - Cron job - Jobsøgning#5. Test scriptet, som cron ville køre det]].
+
+**Uden at røre vaulten** – i en midlertidig worktree (sådan blev det testet 2026-12-05). Sender en rigtig besked til `#status`:
+
+```bash
+V=~/Documents/Obsidian/Obsidian; WT=/tmp/job-summary-test
+git -C $V worktree add --detach $WT <commit>^   # commit = en "automatisk kørsel"-commit
+git -C $WT read-tree <commit>                    # læg kørslens ændringer som "staged"
+VAULT=$WT ~/bin/job-summary.sh 0 /dev/null
+git -C $V worktree remove --force $WT
+```
 
 Test af alarmen: `~/bin/job-summary.sh 1 ~/logs/job-soegning-(date +%F).log`
 
@@ -833,4 +856,5 @@ claude --channels plugin:discord@claude-plugins-official
 | Discord-botten svarer ikke (Channels) | Kører sessionen med `--channels`? Tjek `/mcp` i sessionen. Er *Message Content Intent* slået til? |
 | Ingen besked når en container dør | `systemctl status docker-watch` og `journalctl -u docker-watch -f`, mens jeg tester |
 | Besked når jeg selv stopper en container | Den stoppede ikke inden for 10 sek. og blev dræbt (exit code `137`). Normalt for langsomme containere. Sæt `stop_grace_period: 30s` i compose-filen |
+| "SMART-advarsel" på alle diske på én gang | Næsten altid scriptet, ikke diskene. Tjek med `sudo smartctl -H /dev/sdX`. Står der `PASSED`, er det en falsk alarm (se boksen under trin 6) |
 | healthchecks.io siger "down", selvom serveren kører | `grep CRON /var/log/syslog \| tail`, og prøv curl-linjen manuelt |

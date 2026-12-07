@@ -4,7 +4,59 @@ Opslag, som agenten har set og valgt fra. De bliver ikke vurderet igen. Flyt et 
 
 Hver kørsel har sin egen boks, nyeste øverst. Den nyeste er foldet ud, de ældre er foldet sammen. Klik på en boks for at folde den ud.
 
-> [!note]+ 01/12/26 · 11 frasorteret
+> [!note]+ 07/12/26 · 35 frasorteret
+>
+> ### Gode match, men for langt væk
+>
+> | Stilling | Virksomhed | Sted | Bemærkning |
+> |---|---|---|---|
+> | [Forward Deployed AI Engineer til Semler IT](https://www.jobindex.dk/vis-job/h1722318) | Semler Gruppen | Brøndby (Park Allé 355) | Hjemmearbejde ikke nævnt. Ellers et godt match: AI-agenter, LLM'er, RAG og tool calling, med React/Next, .NET og PostgreSQL som fordele og intet krav om antal år. Ingen frist, samtaler fra januar |
+> | [Robotics Vision & AI Engineer](https://www.jobindex.dk/vis-job/h1722103) | BEUMER Group A/S | Aarhus N | "Based in Aarhus", hjemmearbejde ikke oplyst, ca. 1 t 25 min. derhen. Python og/eller C#, og alle erfaringsniveauer er velkomne, men computer vision og 3D er nyt for dig. Ingen frist |
+> | [Vil du arbejde med AI, Software eller Data? Bliv konsulent gennem ExOpi](https://www.jobindex.dk/vis-job/r14134085) | Ex-Opi Consulting ApS | Kgs. Lyngby | Akademiforløb for nyuddannede i AI, data og software med mulig konsulentstilling bagefter. Arbejdsform ikke oplyst. Frist 07/01/27, start 16/02/27 |
+>
+> ### For langt væk
+>
+> | Stilling | Virksomhed | Sted | Bemærkning |
+> |---|---|---|---|
+> | [ML/AI Platform Engineer](https://www.jobindex.dk/vis-job/h1721081) | Udviklings- og Forenklingsstyrelsen | Frederiksberg | Intet om hjemmearbejde. MLOps/DevOps med Jenkins, Docker, Kubernetes og Python, "par års erfaring", frist 16/12/26 |
+> | [Senior Frontend Developer - Vue 3](https://www.jobindex.dk/vis-job/h1721452) | twoday A/S | København (Pakhus 47) | "Full time onsite". Vue 3 og flydende dansk. Startdatoen aug./sep. 2026 er overskredet |
+> | [Senior Software Engineer – SECTRO](https://www.jobindex.dk/vis-job/h1720863) | BEUMER Group A/S | Aarhus N | Hjemmearbejde ikke oplyst. Teknisk lead med "extensive experience", C# og .NET 10 |
+> | [Senior Software Developer for Satellite Radio Systems](https://www.jobindex.dk/vis-job/h1721918) | Satlab A/S | Aalborg | Seniorstilling |
+> | [Software Engineer (FAP-BC-DL-2026-236-LD)](https://www.jobindex.dk/vis-job/r14138523) | CERN | Frankrig | Udlandet |
+> | [Bliv graduate i GF Udvikling?](https://www.jobindex.dk/vis-job/h1722223) | Nykredit | Nordhavn | Hjemmearbejde ikke oplyst. Kræver kandidatgrad, frist 08/01/27 |
+> | [Full-Stack and UI/UX Student Assistant](https://www.jobindex.dk/vis-job/r14135315) | Wallhack | København | Studiejob, arbejdsform ikke oplyst. React, TypeScript, Node.js og Figma |
+> | [Data Engineer til nyoprettet stilling](https://www.jobindex.dk/vis-job/h1722245) | Roskilde Festival Gruppen | Roskilde | Arbejdsform ikke oplyst. Microsoft Fabric og Power BI, frist 04/01/27 |
+> | [Group AI, Machine Learning & Data Engineer](https://www.jobindex.dk/vis-job/h1721963) | Aalborg Portland | Aalborg | Opslaget kunne ikke læses |
+> | [Customer Engagement \| Aarhus, Aalborg or Copenhagen \| Full-time](https://www.jobindex.dk/vis-job/r14131778) | Fellowmind | Frederiksberg C, Aarhus eller Aalborg | Testkonsulent med testautomatisering på Dynamics 365, "several years", arbejdsform ikke oplyst, frist 16/12/26 |
+> | [Student Worker](https://www.jobindex.dk/vis-job/h1722115) | Everllence | København SV | Studiejob på stedet, frist 23/12/26 |
+> | [Solution Architect](https://www.jobindex.dk/vis-job/h1717064) | twoday A/S | København (Pakhus 47) | "Full-time onsite". Arkitektrolle med Java og Kafka |
+>
+> ### Ikke softwareudvikling
+>
+> | Stilling | Virksomhed | Bemærkning |
+> |---|---|---|
+> | [Infrastructure Engineer til udvikling og modernisering af IT-infrastruktur](https://www.jobindex.dk/vis-job/h1722271) | Energinet | Storage, SAN og virtualisering i Fredericia |
+> | [FPGA Developer for Satellite Radio Systems](https://www.jobindex.dk/vis-job/h1721929) | Satlab A/S | FPGA, Aalborg |
+> | [Associate Consultant til IT Infrastructure Management (vikariat)](https://www.jobindex.dk/vis-job/h1721671) | Lidl Danmark K/S | Infrastruktur, Aarhus C |
+> | [Hotline Engineer](https://www.jobindex.dk/vis-job/h1705955) | BEUMER Group A/S | Support |
+> | [Network Engineer](https://www.jobindex.dk/vis-job/h1705632) | Saab Danmark A/S | Netværk |
+> | [Teknisk støtteassistent til PET's OSINT-afdeling](https://www.jobindex.dk/vis-job/h1721687) | Politiets Efterretningstjeneste | Teknisk støtte |
+> | [Bliv IT-projektleder i PET's OSINT-afdeling](https://www.jobindex.dk/vis-job/h1721708) | Politiets Efterretningstjeneste | Projektledelse |
+> | [Senior Engineer II (Information Security)](https://www.jobindex.dk/vis-job/r14137199) | Monta ApS | Informationssikkerhed |
+> | [IT Drift- & Projektmedarbejder søges til Kids-world](https://www.jobindex.dk/vis-job/r14136895) | Kids-World.dk | Drift, Esbjerg |
+> | [Brugerklubben SBSYS søger konsulent med flair for IT og service](https://www.jobindex.dk/vis-job/r14130659) | Ishøj Kommune | Konsulent |
+> | [Erfaren driftsmedarbejder til Integrationsplatforme](https://www.jobindex.dk/vis-job/h1722280) | Udviklings- og Forenklingsstyrelsen | Drift |
+> | [PhD scholarship in Integrated Sustainability Screening for Early-Stage Technology … - DTU Construct](https://www.jobindex.dk/vis-job/h1718666) | DTU | Ph.d.-stipendium |
+> | [PhD scholarship in Abrasive Flow Polishing of Metallic, Ceramic, and Multi-Material Impellers - DTU Construct](https://www.jobindex.dk/vis-job/h1718665) | DTU | Ph.d.-stipendium |
+> | [PhD scholarship in Deterministic Post-Processing Routes for Metallic, Ceramic, and Multi-Material Impellers - DTU Construct](https://www.jobindex.dk/vis-job/h1718611) | DTU | Ph.d.-stipendium |
+> | [SEO and GEO Specialist](https://www.jobindex.dk/vis-job/h1722319) | AccuRanker | SEO |
+> | [Aktuar med solid faglighed og lyst til at skabe bedre løsninger](https://www.jobindex.dk/vis-job/h1722150) | ATP | Aktuar |
+> | [Medarbejder søges til Teknisk Efterforskning](https://www.jobindex.dk/vis-job/h1722124) | Midt- og Vestsjællands Politi | Politiets efterforskning |
+> | [Nykredit Markets is looking for a Valuation Data & Platform Specialist](https://www.jobindex.dk/vis-job/h1722107) | Nykredit | Værdiansættelse og data |
+> | [Økonom til arbejdsmarkedsområdet i ROCKWOOL Fondens Analyseenhed](https://www.jobindex.dk/vis-job/h1722030) | ROCKWOOL Fonden | Økonomi |
+> | [Vil du analysere Kinas indflydelse i verden …](https://www.jobindex.dk/vis-job/h1721702) | Forsvarets Efterretningstjeneste | Analyse |
+
+> [!note]- 01/12/26 · 11 frasorteret
 >
 > ### Frasorteret af dig
 >
