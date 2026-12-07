@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/154JuTNHQCSeUd2CR6EGY3CFo4RC3JFD5TCtOxQU1T_Y/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # AI & Automation Developer, Søstrene Grene

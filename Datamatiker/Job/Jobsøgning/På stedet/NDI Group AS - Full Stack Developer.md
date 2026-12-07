@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1HW5kWGn1MOVxXqQjl8MOAo1ryQIUJOZpyrExRvFt38s/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Full Stack Developer, NDI Group A/S

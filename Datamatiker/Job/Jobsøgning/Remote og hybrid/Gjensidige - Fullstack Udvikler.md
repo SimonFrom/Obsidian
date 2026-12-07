@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1krrR3NytiuonDRiLWxXPjT9CV_tSmE1OttiFQ0yxcGY/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Fullstack Udvikler, Gjensidige

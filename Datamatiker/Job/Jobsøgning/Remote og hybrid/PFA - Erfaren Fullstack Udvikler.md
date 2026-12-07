@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1US09OJDSZFQtqYmJp42dxwpMNOEwMCQCaK72h2QGfwg/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Erfaren Fullstack Udvikler, PFA
