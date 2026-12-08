@@ -121,7 +121,7 @@ Nu er **alle** hostnames på domænet, også dem, der kommer i fremtiden, bag lo
 **Networks** → **Tunnels** → **Create a tunnel** → **Cloudflared**
 - Name: `homeserver`
 - Environment: **Docker**
-- Kopiér **kun tokenet** fra kommandoen, der vises (den lange tekst efter `--token`). Trinet med *Public hostnames* springes over indtil videre
+- Kopiér **kun tokenet** fra kommandoen, der vises (den lange tekst efter `--token`). Trinet med *routes* (Public hostnames) springes over indtil videre
 
 > [!danger] Tokenet er en adgangskode
 > Med tokenet kan alle køre min tunnel. Det må aldrig i git eller i Obsidian. Lækker det: **Tunnels** → `homeserver` → **Refresh token**, og indsæt det nye i `.env`.
@@ -218,19 +218,40 @@ networks:
 docker compose up -d
 ```
 
-**Networks** → **Tunnels** → `homeserver` → **Public hostnames** (kan hedde *Published application routes*) → **Add**
-- Subdomain: `test` · Domain: `simonsserver.app`
-- Service: **HTTP** · URL: `whoami:80`
+Der skal laves **to** routes: én til `test` og én til selve domænet.
 
-Cloudflare opretter selv DNS-posten (`test` → CNAME → tunnelen).
+**Networks** → **Tunnels** → `homeserver` → **Published application routes** → **Add route**
+
+| | Route 1 | Route 2 (selve domænet) |
+|---|---|---|
+| Subdomain | `test` | *(tom)* |
+| Domain | `simonsserver.app` | `simonsserver.app` |
+| Path | *(tom)* | *(tom)* |
+| Service URL | `http://whoami:80` | `http://whoami:80` |
+| Additional application settings | standard | standard |
+
+> [!important] Service URL skal starte med `http://`
+> Den nye formular har ingen separat vælger til typen. Typen skrives i URL'en. Brug **`http://`** og ikke `https://`: containerne taler almindelig HTTP inde på serveren, og med `https://` kommer der **502**. Trafikken mellem browser og Cloudflare er stadig HTTPS. Får feltet fejlen *Invalid service URL format*, selvom det ser rigtigt ud, så slet alt (Ctrl+A) og skriv det igen. Der sniger sig nemt et mellemrum ind foran.
+
+> [!warning] Selve domænet SKAL have en route
+> Uden route 2 har `simonsserver.app` ingen DNS-post. Efter Access-login kan browseren ende på selve domænet og give **`ERR_NAME_NOT_RESOLVED`** ("IP-adressen … blev ikke fundet"), selvom `test.` virker. Det skete første gang. Selve domænet er stadig bag login, fordi fang-alt-appen fra trin 4.2 dækker det.
+
+Cloudflare opretter selv DNS-posterne (CNAME → tunnelen) for begge.
 
 **Test** fra telefonen på mobildata (ikke wifi):
 1. Åbn `https://test.simonsserver.app`
 2. → Cloudflare Access-login. Skriv min e-mail, og indtast koden
 3. → `whoami`-siden vises. Linjen `Cf-Connecting-Ip` viser telefonens IP
-4. Prøv i et privat vindue med en e-mail, der **ikke** er på listen → ingen kode / adgang nægtet ✅
+4. Åbn `https://simonsserver.app` → samme `whoami`-side (allerede logget ind)
+5. Prøv i et privat vindue med en e-mail, der **ikke** er på listen → ingen kode / adgang nægtet ✅
 
-Når alt virker, kan testsiden fjernes: slet hostnamet i tunnelen og kør `docker compose down` i `~/docker/whoami`.
+> [!tip] Hvis telefonen siger "kan ikke finde IP-adressen"
+> - **Se på adresselinjen:** står der `simonsserver.app` uden `test.`? Så mangler route 2, eller Chrome har autofuldført til en gammel adresse. Skriv hele adressen, tryk **Gå** på tastaturet og ikke på et forslag. Slet gamle forslag ved at holde fingeren på dem.
+> - **Test uden login:** `https://test.simonsserver.app/cdn-cgi/trace` besvares af Cloudflare selv. Kommer der tekst, virker DNS for `test.`.
+> - **Gammelt "findes ikke" i cachen:** Har jeg prøvet adressen, før routen fandtes, kan telefonen huske fejlen i op til 30 min. Slå flytilstand til og fra.
+> - **Tjek fra serveren:** `dig +short test.simonsserver.app @1.1.1.1` skal give to Cloudflare-IP'er, og `curl -sI https://test.simonsserver.app` skal give `302` til `…cloudflareaccess.com`.
+
+Når alt virker, kan testsiden fjernes: slet route 1 i tunnelen og kør `docker compose down` i `~/docker/whoami`. **Route 2 skal blive**: peg den på en forside eller en af mine apps (ret Service URL), før `whoami` stoppes. Ellers giver selve domænet 502.
 
 ## 7. Mine egne webapps
 
@@ -254,7 +275,7 @@ networks:
     external: true
 ```
 
-Tilføj derefter et hostname i tunnelen: `minapp.simonsserver.app` → HTTP → `minapp:<port appen lytter på inde i containeren>`.
+Tilføj derefter et hostname i tunnelen: `minapp.simonsserver.app` → Service URL `http://minapp:<port appen lytter på inde i containeren>`.
 
 > Lytter appen på `localhost` inde i containeren, kan cloudflared ikke nå den. Den skal lytte på `0.0.0.0` (fx ASP.NET: `ASPNETCORE_URLS=http://0.0.0.0:8080`, Node: `app.listen(3000, '0.0.0.0')`).
 
@@ -264,7 +285,7 @@ Skal jeg også kunne nå appen via Tailscale/LAN under udvikling, så tilføj `p
 
 Fx `dotnet run` eller `npm start` på port 5000:
 
-- Hostname: Service **HTTP** · URL: `host.docker.internal:5000`
+- Route: Service URL `http://host.docker.internal:5000`
 - Appen skal lytte på `0.0.0.0`, og UFW skal tillade trafik fra Docker-netværkene:
 
 ```fish
@@ -286,7 +307,7 @@ Et konkret hostname vinder over fang-alt-appen `*`, så kun den app bliver offen
 Når Nextcloud er sat op ([[10 - Immich, Pi-hole og Nextcloud]]):
 
 1. Sæt Nextcloud-containeren på netværket `web` (ud over dens eget netværk med databasen)
-2. Hostname: `cloud.simonsserver.app` → HTTP → `nextcloud:80`
+2. Hostname: `cloud.simonsserver.app` → Service URL `http://nextcloud:80`
 3. Fortæl Nextcloud, at den står bag en proxy med HTTPS. I compose under `environment`:
 
 ```yaml
@@ -337,10 +358,11 @@ Zero Trust → **Notifications** → **Add** → **Tunnel Health Alert** → min
 | Fejl i browseren | Årsag | Løsning |
 |---|---|---|
 | **Error 1033** | Tunnelen er nede | `docker compose -f ~/docker/cloudflared/compose.yaml logs --tail 30`. Ugyldigt token? → ny token (trin 5.1) |
-| **502 Bad Gateway** | cloudflared kan ikke nå appen | Forkert containernavn/port i hostnamet, appen er ikke på netværket `web`, eller den lytter på `localhost` i stedet for `0.0.0.0`. Test fra netværket `web`: `docker run --rm --network web busybox wget -qO- http://minapp:8080` |
-| `ERR_TOO_MANY_REDIRECTS` | Appen sender selv videre til HTTPS | Slå app'ens egen HTTPS-redirect fra, eller brug Service **HTTPS** + *No TLS Verify* under hostnamets *Additional settings* |
+| **502 Bad Gateway** | cloudflared kan ikke nå appen | Service URL starter med `https://` i stedet for `http://`, forkert containernavn/port i routen, appen er ikke på netværket `web`, eller den lytter på `localhost` i stedet for `0.0.0.0`. Test fra netværket `web`: `docker run --rm --network web busybox wget -qO- http://minapp:8080` |
+| `ERR_TOO_MANY_REDIRECTS` | Appen sender selv videre til HTTPS | Slå app'ens egen HTTPS-redirect fra, eller brug Service URL `https://…` + *No TLS Verify* under routens *Additional application settings* → *TLS* |
 | Access-login sender tilbage til login | Cookies blokeret / forkert e-mail | Prøv et privat vindue. Tjek **Access** → **Logs** (Zero Trust) for afvist login og årsag |
 | **413** ved upload | Over 100 MB | Del filen op, eller brug Tailscale-adressen |
+| `ERR_NAME_NOT_RESOLVED` efter login | Selve domænet mangler en route | Tilføj route 2 fra trin 6 |
 | Domænet virker slet ikke | Nameservers / DNS | `dig +short test.simonsserver.app` skal give Cloudflare-IP'er. Står domænet **Active** i Cloudflare? |
 
 ## Filer
@@ -362,7 +384,8 @@ Zero Trust → **Notifications** → **Add** → **Tunnel Health Alert** → min
 - [ ] Tunnelen `homeserver` oprettet, token i `~/docker/cloudflared/.env` (chmod 600)
 - [ ] `docker network create web`
 - [ ] `cloudflared` kører, `/ready` svarer 200, tunnelen er HEALTHY
-- [ ] `test.simonsserver.app` testet: login virker, og en fremmed e-mail afvises
+- [ ] Routes til `test.` og selve domænet (`http://whoami:80`)
+- [ ] `test.simonsserver.app` og `simonsserver.app` testet: login virker, og en fremmed e-mail afvises
 - [ ] Første egen webapp gennem tunnelen
 - [ ] Uptime Kuma-monitor for tunnelen
 - [ ] `cloudflared` tilføjet til `AUTO_PROJECTS`
