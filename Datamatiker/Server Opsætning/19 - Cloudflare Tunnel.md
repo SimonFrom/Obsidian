@@ -104,8 +104,8 @@ Access sættes op **før** der kommer noget på internettet, så der aldrig er e
 
 **Access** → **Applications** → **Add an application** → **Self-hosted**
 - Application name: `Alt på mitdomaene.dk`
-- Public hostname: subdomain `*`, domain `mitdomaene.dk`
-- Tilføj endnu et hostname uden subdomain (selve `mitdomaene.dk`)
+- Public hostname: subdomain `*`, domain `simonsserver.com`
+- Tilføj endnu et hostname uden subdomain (selve `simonsserver.com`)
 - Policies: **Mig og familie**
 - Gem
 
