@@ -13,6 +13,7 @@ Når en plan er gennemført, flyttes den til en nummereret guide i [[00 - Oversi
 |---|---|---|---|
 | DNS-sikring | Hele hjemmenettet mister internet, hvis serveren (Pi-hole) går ned | ❌ droppet – Pi-hole fjernes i stedet ([[10 - Immich, Pi-hole og Nextcloud#2. Pi-hole – fjernes igen]]) | [[DNS-sikring]] |
 | Opdateringsstrategi | Opdateringer kører uden varsel, og fejl opdages ikke | 📝 planlagt | [[Server opdaterings strategi]] |
+| Netværket test-deploy | Prøve Netværket som rigtig app på `netvaerket.simonsserver.app` (midlertidigt) | 🔧 i gang – fjernes efter test | [[Netværket test-deploy]] |
 | Backup af billeder | Immich-billederne ligger kun på Toshiba-disken – små udgaver som zip på Google Drive | 📝 planlagt | [[Backup af billeder]] |
 
 Status: 📝 planlagt · 🔧 i gang · ✅ færdig (flyttet til guide) · ❌ droppet
