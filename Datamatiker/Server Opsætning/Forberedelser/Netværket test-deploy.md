@@ -14,7 +14,7 @@ En **midlertidig** test af Netværket som "rigtig" app på `https://netvaerket.s
 |---|---|
 | Kode | Egen klon på serveren: `~/apps/netvaerket`, branch `chore/server-test` (= main + Docker-filerne). Udviklingsklonen `~/Code/Netværket` (dev) røres ikke |
 | Filer | `deploy/` i Netværket-repoet: `backend.Dockerfile`, `web.Dockerfile`, `nginx.conf`, `compose.yaml`, `.env.example` |
-| Miljø | **Development**: dev-konti seedes, og rolleskiftet vises (web-build med `--dev`) |
+| Miljø | API i **Development**, så dev-konti seedes. Web-buildet er et almindeligt produktionsbuild, så knappen "Skift til Arrangør" vises ikke |
 | Opdatering | Ingen automatik: `git pull` + `docker compose up -d --build` i hånden, hvis det overhovedet bliver nødvendigt |
 
 ## Hvad kører
@@ -70,8 +70,8 @@ Access-appen `*.simonsserver.app` dækker den automatisk.
 
 1. Åbn `https://netvaerket.simonsserver.app` → Access-login → Netværkets login-side
 2. Log ind som `dev.frivillig@netvaerket.dk` med dev-passwordet → frivillig-fanerne
-3. **Skift til Arrangør** → arrangør-visningen
-4. Opret og publicér et event som arrangør, skift til frivillig, og vælg en hjælperrolle → notifikation hos arrangøren
+3. Log ud, og log ind som `dev.arrangoer@netvaerket.dk` → arrangør-visningen
+4. Opret og publicér et event som arrangør, log ind som frivillig igen, og vælg en hjælperrolle → notifikation hos arrangøren
 
 Native-appen (Expo Go) kan ikke bruges: den kan ikke komme igennem Access-login.
 
@@ -101,5 +101,6 @@ Skal `deploy/`-filerne gemmes til senere, så push branchen `chore/server-test` 
 
 - `dotnet ef migrations bundle` kører `Program.cs` for at finde `AppDbContext`, og den kræver en `Jwt`-sektion. Byggetrinnet får derfor dummy-værdier som miljøvariabler (kun i det `RUN`, ikke i det færdige image)
 - `appsettings.Development.json` er git-ignoreret, så en frisk klon har ingen Jwt/forbindelsesstreng. Alt sættes med miljøvariabler i `compose.yaml` (`Jwt__Key`, `ConnectionStrings__DefaultConnection`)
-- `expo export --dev` er nødvendigt, for at `__DEV__` er sand og rolleskiftet vises
+- `expo export --dev` **virker ikke**: alle route-chunks får den samme tomme hash, så filer med samme navn (10 × `_layout`, 10 × `index`) overskriver hinanden, og appen fejler med "Requiring unknown module …". Derfor bruges et produktionsbuild, og så forsvinder `__DEV__`-rolleskiftet
+- Lige efter en genstart giver `/api` 502 i nogle sekunder, indtil API'en lytter
 - Inde i nginx-containeren skal man teste med `127.0.0.1` og ikke `localhost`, fordi nginx kun lytter på IPv4
