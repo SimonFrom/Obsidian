@@ -7,7 +7,7 @@ oprettet: 2026-12-08
 
 ← [[00 - Oversigt]] | Docker: [[09 - Docker]] | Fejlfinding: [[15 - Fejlfinding]]
 
-**Cloudflare Tunnel** gør udvalgte tjenester på serveren tilgængelige på internettet, fx `app.mitdomaene.dk`, med HTTPS. Der åbnes **ingen porte i routeren**: containeren `cloudflared` ringer selv ud til Cloudflare og holder forbindelsen åben. Foran det hele står **Cloudflare Access**, så kun mig og familien kan komme ind.
+**Cloudflare Tunnel** gør udvalgte tjenester på serveren tilgængelige på internettet, fx `app.simonsserver.com`, med HTTPS. Der åbnes **ingen porte i routeren**: containeren `cloudflared` ringer selv ud til Cloudflare og holder forbindelsen åben. Foran det hele står **Cloudflare Access**, så kun mig og familien kan komme ind.
 
 ```
 Familie / mig (browser)
@@ -31,7 +31,7 @@ cloudflared (container) ── Docker-netværket "web" ──► app, nextcloud,
 **Beslutninger:**
 - Tunnelen styres fra Cloudflares dashboard med et token (ingen config-filer på serveren)
 - `cloudflared` kører i Docker i `~/docker/cloudflared`, som de andre tjenester
-- Alt på `*.mitdomaene.dk` er som standard bag Access (mig + familie). En app skal åbnes **bevidst**, hvis den skal være offentlig (fx et projekt til en jobansøgning)
+- Alt på `*.simonsserver.com` er som standard bag Access (mig + familie). En app skal åbnes **bevidst**, hvis den skal være offentlig (fx et projekt til en jobansøgning)
 - Til start: diverse hjemmelavede webapps og projekter. Nextcloud kommer senere
 
 ---
