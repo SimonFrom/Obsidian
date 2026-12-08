@@ -36,6 +36,8 @@ Notifikationer: [[17 - Notifikationer (Discord)]] – besked på Discord ved gen
 
 Overvågning: [[18 - Uptime Kuma]] – dashboard der tjekker, om tjenesterne svarer, og sender besked til Discord
 
+Internettet: [[19 - Cloudflare Tunnel]] – mine webapps på eget domæne med HTTPS bag login (Cloudflare Access), uden at åbne porte. Kan laves når som helst efter trin 9
+
 > [!tip] Hvorfor Claude Code til sidst?
 > Claude Code har mest værdi, når git, Docker og resten allerede er installeret. Så kan den arbejde direkte med `docker compose`, repos og logfiler. Den kan godt installeres tidligere, hvis jeg vil have hjælp undervejs.
 
@@ -90,4 +92,5 @@ Ret dem til, hvis jeg vælger noget andet:
 - [ ] Cron job til ugentlig jobsøgning testet og oprettet
 - [ ] Cron job til natlig auto pull af git repos testet og oprettet
 - [ ] Laptop kan forbinde (se [[16 - Forbind fra laptop]])
+- [ ] Cloudflare Tunnel sat op (se [[19 - Cloudflare Tunnel]])
 - [ ] Backup sat op
