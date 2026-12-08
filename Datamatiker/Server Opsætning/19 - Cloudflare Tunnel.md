@@ -11,7 +11,7 @@ oprettet: 2026-12-08
 
 ```
 Familie / mig (browser)
-      │  https://app.mitdomaene.dk
+      │  https://app.simonsserver.app
       ▼
 Cloudflare ── Access: login med e-mail-kode ── kun godkendte e-mails
       │
@@ -38,6 +38,9 @@ cloudflared (container) ── Docker-netværket "web" ──► app, nextcloud,
 
 ## 1. Køb et domæne
 
+> [!success] Valgt: `simonsserver.app`
+> `.app` er på browsernes HSTS-preload-liste, så alt på domænet **skal** køre over HTTPS. Det klarer Cloudflare af sig selv. `http://`-adresser til domænet virker aldrig, heller ikke til test.
+
 Der er to muligheder:
 
 | | A: Cloudflare Registrar (anbefalet) | B: .dk hos en dansk forhandler |
@@ -46,7 +49,7 @@ Der er to muligheder:
 | Pris | Kostpris, typisk 70–150 kr./år, uden mark-up ved fornyelse | Varierer, typisk 50–100 kr./år |
 | Ekstra arbejde | Ingen: domænet ligger på Cloudflare fra start | Skift nameservers til Cloudflare (trin 2.2) |
 
-**A:** Lav først Cloudflare-kontoen (trin 2.1) → **Domain Registration** → **Register Domains** → søg og køb. Spring derefter trin 2.2 og 2.3 over.
+**A:** Lav først Cloudflare-kontoen (trin 2.1) → **Domain Registration** → **Register Domains** → søg og køb. Spring derefter trin 2.2 over (DNSSEC i 2.3 slås til med ét klik, uden DS-post).
 
 **B:** Køb `.dk` hos fx Simply.com, Gigahost eller One.com. Ved `.dk` bliver jeg selv registrant hos Punktum dk og skal bekræfte med MitID.
 
@@ -103,9 +106,9 @@ Access sættes op **før** der kommer noget på internettet, så der aldrig er e
 ### 4.2 Fang-alt-app for hele domænet
 
 **Access** → **Applications** → **Add an application** → **Self-hosted**
-- Application name: `Alt på mitdomaene.dk`
-- Public hostname: subdomain `*`, domain `mitdomaene.dk`
-- Tilføj endnu et hostname uden subdomain (selve `mitdomaene.dk`)
+- Application name: `Alt på simonsserver.app`
+- Public hostname: subdomain `*`, domain `simonsserver.app`
+- Tilføj endnu et hostname uden subdomain (selve `simonsserver.app`)
 - Policies: **Mig og familie**
 - Gem
 
@@ -216,13 +219,13 @@ docker compose up -d
 ```
 
 **Networks** → **Tunnels** → `homeserver` → **Public hostnames** (kan hedde *Published application routes*) → **Add**
-- Subdomain: `test` · Domain: `mitdomaene.dk`
+- Subdomain: `test` · Domain: `simonsserver.app`
 - Service: **HTTP** · URL: `whoami:80`
 
 Cloudflare opretter selv DNS-posten (`test` → CNAME → tunnelen).
 
 **Test** fra telefonen på mobildata (ikke wifi):
-1. Åbn `https://test.mitdomaene.dk`
+1. Åbn `https://test.simonsserver.app`
 2. → Cloudflare Access-login. Skriv min e-mail, og indtast koden
 3. → `whoami`-siden vises. Linjen `Cf-Connecting-Ip` viser telefonens IP
 4. Prøv i et privat vindue med en e-mail, der **ikke** er på listen → ingen kode / adgang nægtet ✅
@@ -251,7 +254,7 @@ networks:
     external: true
 ```
 
-Tilføj derefter et hostname i tunnelen: `minapp.mitdomaene.dk` → HTTP → `minapp:<port appen lytter på inde i containeren>`.
+Tilføj derefter et hostname i tunnelen: `minapp.simonsserver.app` → HTTP → `minapp:<port appen lytter på inde i containeren>`.
 
 > Lytter appen på `localhost` inde i containeren, kan cloudflared ikke nå den. Den skal lytte på `0.0.0.0` (fx ASP.NET: `ASPNETCORE_URLS=http://0.0.0.0:8080`, Node: `app.listen(3000, '0.0.0.0')`).
 
@@ -273,7 +276,7 @@ sudo ufw allow from 172.16.0.0/12 to any port 5000 proto tcp comment 'cloudflare
 Skal en arbejdsgiver kunne åbne et projekt uden login:
 
 **Access** → **Applications** → **Add an application** → **Self-hosted**
-- Name: `<app> – offentlig` · Hostname: `<app>.mitdomaene.dk`
+- Name: `<app> – offentlig` · Hostname: `<app>.simonsserver.app`
 - **Add a policy**: Action **Bypass**, Include **Everyone**
 
 Et konkret hostname vinder over fang-alt-appen `*`, så kun den app bliver offentlig. Appen er så direkte på internettet: kun appens egen sikkerhed beskytter den, så den bør ikke have adgang til noget privat.
@@ -283,17 +286,17 @@ Et konkret hostname vinder over fang-alt-appen `*`, så kun den app bliver offen
 Når Nextcloud er sat op ([[10 - Immich, Pi-hole og Nextcloud]]):
 
 1. Sæt Nextcloud-containeren på netværket `web` (ud over dens eget netværk med databasen)
-2. Hostname: `cloud.mitdomaene.dk` → HTTP → `nextcloud:80`
+2. Hostname: `cloud.simonsserver.app` → HTTP → `nextcloud:80`
 3. Fortæl Nextcloud, at den står bag en proxy med HTTPS. I compose under `environment`:
 
 ```yaml
-      - NEXTCLOUD_TRUSTED_DOMAINS=cloud.mitdomaene.dk homeserver 192.168.0.171
+      - NEXTCLOUD_TRUSTED_DOMAINS=cloud.simonsserver.app homeserver 192.168.0.171
       - OVERWRITEPROTOCOL=https
       - TRUSTED_PROXIES=172.16.0.0/12
 ```
 
 > [!warning] To begrænsninger
-> - **Sync-apps kan ikke logge ind gennem Access.** Nextcloud-appen på telefon og PC kan ikke vise Cloudflares login-side. Løsning: browseren bruger `cloud.mitdomaene.dk` (bag Access), og sync-apps bruger Tailscale-adressen (`http://homeserver:8081`). Familien uden Tailscale kan få en Bypass-app som i 7.3. Så **skal** Nextcloud have 2FA og brute force-beskyttelse slået til.
+> - **Sync-apps kan ikke logge ind gennem Access.** Nextcloud-appen på telefon og PC kan ikke vise Cloudflares login-side. Løsning: browseren bruger `cloud.simonsserver.app` (bag Access), og sync-apps bruger Tailscale-adressen (`http://homeserver:8081`). Familien uden Tailscale kan få en Bypass-app som i 7.3. Så **skal** Nextcloud have 2FA og brute force-beskyttelse slået til.
 > - **Max 100 MB pr. forespørgsel** på Cloudflares gratis plan. Nextclouds web og apps deler store filer op i bidder, så det virker normalt, men andre apps kan få fejl `413`.
 
 ## 9. Overvågning og opdatering
@@ -338,7 +341,7 @@ Zero Trust → **Notifications** → **Add** → **Tunnel Health Alert** → min
 | `ERR_TOO_MANY_REDIRECTS` | Appen sender selv videre til HTTPS | Slå app'ens egen HTTPS-redirect fra, eller brug Service **HTTPS** + *No TLS Verify* under hostnamets *Additional settings* |
 | Access-login sender tilbage til login | Cookies blokeret / forkert e-mail | Prøv et privat vindue. Tjek **Access** → **Logs** (Zero Trust) for afvist login og årsag |
 | **413** ved upload | Over 100 MB | Del filen op, eller brug Tailscale-adressen |
-| Domænet virker slet ikke | Nameservers / DNS | `dig +short test.mitdomaene.dk` skal give Cloudflare-IP'er. Står domænet **Active** i Cloudflare? |
+| Domænet virker slet ikke | Nameservers / DNS | `dig +short test.simonsserver.app` skal give Cloudflare-IP'er. Står domænet **Active** i Cloudflare? |
 
 ## Filer
 
@@ -355,11 +358,11 @@ Zero Trust → **Notifications** → **Add** → **Tunnel Health Alert** → min
 - [ ] Cloudflare-konto med 2FA, domænet står **Active**
 - [ ] Always Use HTTPS, TLS 1.2 og DNSSEC
 - [ ] Zero Trust: team name, Free plan, One-time PIN
-- [ ] Access: politikken `Mig og familie` + fang-alt-appen `*.mitdomaene.dk` og selve domænet
+- [ ] Access: politikken `Mig og familie` + fang-alt-appen `*.simonsserver.app` og selve domænet
 - [ ] Tunnelen `homeserver` oprettet, token i `~/docker/cloudflared/.env` (chmod 600)
 - [ ] `docker network create web`
 - [ ] `cloudflared` kører, `/ready` svarer 200, tunnelen er HEALTHY
-- [ ] `test.mitdomaene.dk` testet: login virker, og en fremmed e-mail afvises
+- [ ] `test.simonsserver.app` testet: login virker, og en fremmed e-mail afvises
 - [ ] Første egen webapp gennem tunnelen
 - [ ] Uptime Kuma-monitor for tunnelen
 - [ ] `cloudflared` tilføjet til `AUTO_PROJECTS`
