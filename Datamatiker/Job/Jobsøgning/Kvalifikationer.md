@@ -10,6 +10,10 @@ tags:
 
 Overblik over hvad jeg kan, og hvor godt. Bruges til at tilpasse ansøgninger og vurdere jobopslag.
 
+# Fremtid:
+Jeg starter på top up uddannelsen i it sikkerhed på UCL i februar 2027, men er villig til at afbryde den for en fuldtids stilling 
+
+
 ## Karakterskala
 
 | Kar. | Betyder | Sådan kan det skrives i en ansøgning |
