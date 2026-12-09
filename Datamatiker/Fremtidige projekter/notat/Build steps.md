@@ -74,3 +74,14 @@ What gets styled:
 6. Everything from step 0 still works: keybindings, unsaved prompts and the bottom bar.
 
 Not in step 1: undo/redo, cut, selecting with the mouse, tables, images, callouts and turning live preview off.
+
+#### Step 2:  Undo/redo and open another base folder, Obsidian vault for example
+
+
+
+#### Step 3: Show keybinds with Shift+?
+
+
+#### Goal for step 3:
+1. In the bottom bar there should be a help icon(a book or question mark) and show the bind for showing the keybinds in a modal and searching in them.
+2. The modal should also show the path to the config.toml for editing them.
