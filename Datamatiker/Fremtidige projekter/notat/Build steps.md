@@ -20,8 +20,8 @@ On the bottom of the window there should be a bar with the following:
 - Later other features will live down here also.
 
 #### Goal for step 0:
-1. Open tui editor with `notat` and choose a location for the base folder and create it or open an existing Obsidian folder and remember it for next launch. Stored in `.config/notat/config.toml`.
-2. Prompt the user if there's unsaved changes that will be lost
+1. Open tui editor with `notat` and choose a location for the base folder and create it or open an existing Obsidian folder and remember it for next launch. Stored in `~/.config/notat/config.toml`.
+2. Prompt the user if there's unsaved changes that will be lost.
 3. Navigate with keyboard and simple keybindings:
 	1. Save file -> Ctrl+S
 	2. Navigate -> arrow keys
