@@ -56,7 +56,7 @@ What gets styled:
 - Links `[text](url)` - only the text is shown, underlined.
 - Wikilinks `[[note]]` - only the name is shown, coloured. Not clickable yet (feature 5).
 
-#### Goal for step 1:
+##### Goal for step 1:
 1. The styles above are shown on every line except the one with the cursor.
 2. Moving the cursor onto a line shows its raw markdown, moving away styles it again.
 3. Editing works like in step 0:
@@ -93,7 +93,7 @@ Open another folder:
 - A folder that no longer exists is shown greyed out and can be removed from the list.
 - Opening an existing Obsidian vault leaves its `.obsidian` folder and other files untouched.
 
-#### Goal for step 2:
+##### Goal for step 2:
 1. Undo -> Ctrl+Z
 2. Redo -> Ctrl+Y or Ctrl+Shift+Z
 3. Undo and redo work for typing, Enter, Backspace, Delete, paste and replacing a selection.
@@ -129,12 +129,12 @@ toggle_filetree = "ctrl+b"
 - The modal always shows the keybinds in use, including changed ones.
 - A keybind that can't be read, or that two actions share, is shown as an error at startup, and the default is used instead.
 
-#### Keybinds to be added:
+##### Keybinds to be added:
 Ctrl + up or down -> Jump 10 lines (Should be configurable later)
 Ctrl + left or right -> Jump whole words
 Ctrl + Backspace -> Delete whole word
 
-#### Goal for step 3:
+##### Goal for step 3:
 1. In the bottom bar there is a help hint, `? Keybinds`, showing the key that opens the modal.
 2. Open the keybind modal -> F1 everywhere.
 	1. Type to search, Backspace to clear the search
@@ -172,7 +172,7 @@ Both searches:
 - Opening a note asks about unsaved changes first, like everywhere else.
 - The new keybinds can be changed in config.toml and show up in the F1 help and the config comment.
 
-#### Goal for step 4:
+##### Goal for step 4:
 1. Open Find note -> Ctrl+P
 2. Open Search in notes -> Ctrl+Shift+F (also Ctrl+G, because some terminals can't tell Ctrl+Shift+F from Ctrl+F)
 3. In both:
