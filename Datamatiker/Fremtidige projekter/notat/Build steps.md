@@ -174,7 +174,7 @@ Both searches:
 
 ##### Goal for step 4:
 1. Open Find note -> Ctrl+P
-2. Open Search in notes -> Ctrl+Shift+F (also Ctrl+G, because some terminals can't tell Ctrl+Shift+F from Ctrl+F)
+2. Open Search in notes -> Ctrl+F (not Ctrl+Shift+F, because Alacritty, GNOME Terminal and Konsole use it for their own search)
 3. In both:
 	1. Type to search, results update while typing
 	2. Up/down arrows and Page Up/Page Down to pick a result
