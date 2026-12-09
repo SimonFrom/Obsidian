@@ -21,9 +21,10 @@ These will be elaborated elsewhere, this is just the overview.
 8. Different keybindings - Vim style, normal m&k and custom
 9. Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
 10. Git built in - Sync, clone, auto pull and push
-11. Live preview on/off - With the ability to render to html in a browser or else where
-12. Support CSS for the preview, colour themes for the editor
-13. Support syntax highlighting for code languages
-14. Spell checker for multiple languages
+11. Multitab for open notes and side by side editing
+12. Live preview on/off - With the ability to render to html in a browser or else where
+13. Support CSS for the preview, colour themes for the editor
+14. Support syntax highlighting for code languages
+15. Spell checker for multiple languages
 
 
