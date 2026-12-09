@@ -16,16 +16,16 @@ These will be elaborated elsewhere, this is just the overview.
 2. [x] Should work out of the box - Customization is only an option.
 3. [x] Local storage - Git is an option, not requirement
 4. [x] Open existing Obsidian Vaults
-5. [x] Include wikilinks and backlinks between files
+5. [ ] Include wikilinks and backlinks between files
 6. [ ] Include fuzzy search for files, folders and words
 7. [x] Filetree like Obsidian - Collapsible folders with files in them
 8. [ ] Different keybindings - Vim style, normal m&k and custom
 9. [ ] Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
 10. [ ] Git built in - Sync, clone, auto pull and push
 11. [ ] Multitab for open notes and side by side editing
-12. [x] Live preview on/off - With the ability to render to html in a browser or else where
+12. [ ] Live preview on/off - With the ability to render to html in a browser or else where
 13. [ ] Support CSS for the preview
-14. [ ] colour themes for the editor
+14. [ ] Colour themes for the editor
 15. [ ] Support syntax highlighting for code languages
 16. [ ] Spell checker for multiple languages
 
