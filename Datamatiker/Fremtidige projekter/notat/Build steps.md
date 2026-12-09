@@ -75,13 +75,67 @@ What gets styled:
 
 Not in step 1: undo/redo, cut, selecting with the mouse, tables, images, callouts and turning live preview off.
 
-#### Step 2:  Undo/redo and open another base folder, Obsidian vault for example
+#### Step 2: Undo/redo and open another base folder, Obsidian vault for example
+Two things that make notat safer and more flexible to use day to day:
+- Undo and redo changes in the editor, like in any other editor.
+- Switch to another notes folder without editing the config by hand, like Obsidian's vault switcher. This also completes feature 4, opening existing Obsidian vaults.
 
+Undo/redo:
+- Typing is undone in chunks, about a word at a time, not one letter at a time.
+- Pasting, deleting a selection or replacing it with typed text is one step.
+- After undo or redo the cursor moves to where the change happened.
+- Each open note has its own history. It is cleared when the note is closed or another note is opened.
+- Undoing back to the saved text shows `✓ Saved` again in the bottom bar.
 
+Open another folder:
+- A folder switcher opens as a modal. It lists recently opened folders, the current one marked, and has a field to type a new path, like the setup screen from step 0.
+- Recent folders are remembered in `~/.config/notat/config.toml`, newest first.
+- A folder that no longer exists is shown greyed out and can be removed from the list.
+- Opening an existing Obsidian vault leaves its `.obsidian` folder and other files untouched.
+
+#### Goal for step 2:
+1. Undo -> Ctrl+Z
+2. Redo -> Ctrl+Y or Ctrl+Shift+Z
+3. Undo and redo work for typing, Enter, Backspace, Delete, paste and replacing a selection.
+4. Open the folder switcher -> Ctrl+O
+	1. Up/down arrows to pick a recent folder, Enter to open it
+	2. Tab to move to the path field and type a new folder, Enter to open or create it
+	3. Remove a folder from the list -> Delete (only removes it from the list, never from disk)
+	4. Esc closes the switcher
+5. Switching folder asks about unsaved changes first, like quitting does.
+6. The opened folder is remembered for the next launch, like in step 0.
+
+Not in step 2: undo for file tree actions (rename, delete), keeping undo history after closing a note.
 
 #### Step 3: Show keybinds with Shift+?
+A help modal that lists every keybind, so nobody has to remember them or look them up here.
 
+`?` can't open it while typing in the editor, because there it has to type a question mark. So `?` works in the file tree, and F1 works everywhere.
+
+The modal:
+- Keybinds are grouped by where they work: General, File tree, Editor and Folder switcher.
+- Each row shows the key and what it does, for example `Ctrl+S  Save note`.
+- Typing filters the list by key or description, so `save` or `ctrl+s` both find the save keybind.
+- At the bottom it shows where keybinds can be changed: `Change keybinds in ~/.config/notat/config.toml`.
+
+Changing keybinds in the config:
+```toml
+[keybinds]
+save = "ctrl+s"
+quit = "ctrl+q"
+toggle_filetree = "ctrl+b"
+```
+- Only the keybinds that are changed need to be in the file. The rest use the defaults.
+- The modal always shows the keybinds in use, including changed ones.
+- A keybind that can't be read, or that two actions share, is shown as an error at startup, and the default is used instead.
 
 #### Goal for step 3:
-1. In the bottom bar there should be a help icon(a book or question mark) and show the bind for showing the keybinds in a modal and searching in them.
-2. The modal should also show the path to the config.toml for editing them.
+1. In the bottom bar there is a help hint, `? Keybinds`, showing the key that opens the modal.
+2. Open the keybind modal -> `?` in the file tree, F1 everywhere.
+	1. Type to search, Backspace to clear the search
+	2. Up/down arrows and Page Up/Page Down to scroll
+	3. Esc or F1 closes it
+3. The modal shows the path to config.toml for changing keybinds.
+4. Keybinds can be changed in the `[keybinds]` section of config.toml, and the changes are used after restarting notat.
+
+Not in step 3: changing keybinds from inside notat, Vim keybindings (feature 8).
