@@ -18,3 +18,11 @@ On the bottom of the window there should be a bar with the following:
 - Current filename
 - Saved since changes? Just icon and a short text
 - Later other features will live down here also.
+
+#### Goal for step 0:
+1. Open tui editor with `notat` and choose a location for the base folder and create it.
+2. Navigate with keyboard and simple keybindings - Ctrl+S for save, Enter to open folders in the filetree and so on.
+3. Write text in the editor and save it.
+4. Delete a note or folder from the tui.
+5. Have the bottom bar display the info.
+6. Fold the filetree with Alt+F
