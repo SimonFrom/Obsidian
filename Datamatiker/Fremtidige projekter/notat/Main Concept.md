@@ -5,8 +5,9 @@ git repo: https://github.com/SimonFrom/notat
 #### Idea:
 A dead simple bare bones note taking app that lives in the terminal.
 It can be described as a love child between NeoVim and Obsidian, with what I like from both combined.
-It should both cater to the casual user(Obsidian crowd) and the adventurous user(Vim/NeoVim user) in setup and use. So styling and keybinds for example, should be support customization from the UI and dot files.
-In short, it could be described as: "The ease of use from Obsidian and the freedom from NeoVim".
+It should both cater to the casual user(Obsidian crowd) and the adventurous user(Vim/NeoVim user) in setup and use. So styling and keybinds for example, should support customization from the UI and dot files.
+In short, it could be described as: 
+"The ease of use from Obsidian and the freedom from NeoVim".
 
 #### Main features:
 These will be elaborated elsewhere, this is just the overview.
@@ -14,13 +15,14 @@ These will be elaborated elsewhere, this is just the overview.
 2. Should work out of the box - Customization is only an option.
 3. Local storage - Git is an option, not requirement
 4. Filetree like Obsidian - Collapsible folders with files in them
-5. Different keybindings - Vim style, normal m&k and custom
-6. Include wikilinks between files
-7. Include fuzzy search for files, folders and words
-8. Live preview on/off - With the ability to render to html in a browser or else where
-9. Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
-10. Support CSS or other way to change the styling of content
-11. Support syntax highlighting for code languages
-12. Spell checker for multiple languages
+5. Open existing Obsidian Vaults
+6. Different keybindings - Vim style, normal m&k and custom
+7. Include wikilinks and backlinks between files
+8. Include fuzzy search for files, folders and words
+9. Live preview on/off - With the ability to render to html in a browser or else where
+10. Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
+11. Support CSS for the preview, colour themes for the editor
+12. Support syntax highlighting for code languages
+13. Spell checker for multiple languages
 
 
