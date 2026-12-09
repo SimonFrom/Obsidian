@@ -20,8 +20,9 @@ On the bottom of the window there should be a bar with the following:
 - Later other features will live down here also.
 
 #### Goal for step 0:
-1. Open tui editor with `notat` and choose a location for the base folder and create it or open an existing Obsidian folder and remember it for next launch. Stored in `.config/notat/config.toml`
-2. Navigate with keyboard and simple keybindings:
+1. Open tui editor with `notat` and choose a location for the base folder and create it or open an existing Obsidian folder and remember it for next launch. Stored in `.config/notat/config.toml`.
+2. Prompt the user if there's unsaved changes that will be lost
+3. Navigate with keyboard and simple keybindings:
 	1. Save file -> Ctrl+S
 	2. Navigate -> arrow keys
 	3. Quit notat -> Ctrl+Q with prompt if file is not saved
@@ -32,5 +33,6 @@ On the bottom of the window there should be a bar with the following:
 		2. New folder -> F
 		3. Rename -> r
 		4. Delete item -> d with prompt
-3. Write text in the editor and save it.
-4. Have the bottom bar display the info.
+		5. Open note/Expand folder -> Enter or right arrow
+4. Write text in the editor and save it.
+5. Have the bottom bar display the info.
