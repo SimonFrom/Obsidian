@@ -20,9 +20,16 @@ On the bottom of the window there should be a bar with the following:
 - Later other features will live down here also.
 
 #### Goal for step 0:
-1. Open tui editor with `notat` and choose a location for the base folder and create it.
-2. Navigate with keyboard and simple keybindings - Ctrl+S for save, Enter to open folders in the filetree and so on.
-3. Write text in the editor and save it.
-4. Delete a note or folder from the tui.
-5. Have the bottom bar display the info.
-6. Fold the filetree with Alt+F
+1. Open tui editor with `notat` and choose a location for the base folder and create it or open an existing Obsidian folder and remember it for next launch. Stored in `.config/notat/.config.toml`
+2. Create folders and notes. 
+3. Rename folders and notes.
+4. Navigate with keyboard and simple keybindings:
+	1. Save file -> Ctrl+S
+	2. Navigate -> h,j,k,l or arrow keys
+	3. Quit notat -> Ctrl+Q
+	4. Fold filetree -> Ctrl+B
+	5. Delete item from filetree -> Ctrl+D
+	6. Switch focus between filetree and editor -> Alt+Tab or ½
+5. Write text in the editor and save it.
+6. Delete a note or folder from the tui.
+7. Have the bottom bar display the info.
