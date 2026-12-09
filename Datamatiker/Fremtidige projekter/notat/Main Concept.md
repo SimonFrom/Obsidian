@@ -11,18 +11,19 @@ In short, it could be described as:
 
 #### Main features:
 These will be elaborated elsewhere, this is just the overview.
-1. Should work out of the box - Customization is only an option.
-2. Local storage - Git is an option, not requirement
-3. Open existing Obsidian Vaults
-4. Include wikilinks and backlinks between files
-5. Include fuzzy search for files, folders and words
-6. Filetree like Obsidian - Collapsible folders with files in them
-7. Different keybindings - Vim style, normal m&k and custom
-8. Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
-9. Git built in - Sync, clone, auto pull and push
-10. Live preview on/off - With the ability to render to html in a browser or else where
-11. Support CSS for the preview, colour themes for the editor
-12. Support syntax highlighting for code languages
-13. Spell checker for multiple languages
+1. Editor: Open, edit and save markdown files
+2. Should work out of the box - Customization is only an option.
+3. Local storage - Git is an option, not requirement
+4. Open existing Obsidian Vaults
+5. Include wikilinks and backlinks between files
+6. Include fuzzy search for files, folders and words
+7. Filetree like Obsidian - Collapsible folders with files in them
+8. Different keybindings - Vim style, normal m&k and custom
+9. Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
+10. Git built in - Sync, clone, auto pull and push
+11. Live preview on/off - With the ability to render to html in a browser or else where
+12. Support CSS for the preview, colour themes for the editor
+13. Support syntax highlighting for code languages
+14. Spell checker for multiple languages
 
 
