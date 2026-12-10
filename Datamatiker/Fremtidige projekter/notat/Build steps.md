@@ -392,3 +392,16 @@ Own themes:
 6. The keybind can be changed in config.toml and shows up in the F1 help and the config comment.
 
 Not in step 12: syntax highlighting in code blocks (feature 15), CSS or themes for the HTML preview (feature 13, waits on step 11), changing fonts or font size (the terminal decides those), a colour editor inside notat, and changing a theme automatically with the system's light or dark mode.
+
+##### Step 13: Add logo to a start up splash screen and new cursor feature
+#### Logo:
+I want to use assets/notat-logo.png as a splash screen logo. It should open and let the user choose what vault to open from the config, if there's multiple. 
+If there's only one option or until a note is opened, display it on the empty editor. 
+
+#### Multiline cursor:
+I want to be able to have the cursor be on multiple lines at the same index and edit all lines at once. 
+Alt+Up or Down moves it and Esc goes back to the normal mode.
+
+##### Goals for step 13:
+- Open notat and see the logo and/or choose a vault.
+- Edit multiple lines at once.
