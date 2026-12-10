@@ -5,7 +5,6 @@ Decide on a language that works well for this.
 - Can it ship as a single binary? This matters for "works out of the box", because casual users won't install a runtime first.
 - Are there libraries for markdown, git and fuzzy search?
 
-test 
 Go seems like a good choice.
 
 #### Layout:
