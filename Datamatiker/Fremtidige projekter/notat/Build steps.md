@@ -305,7 +305,7 @@ Alt+Shift+T -> Split or unsplit open tabs into side by side view.
 - Available screen should be enforced when resizing window.
 
 
-##### Step 11: Html preview
+##### Step 11: Html preview (Is build on step-11-preview, but not decided if worth keeping)
 See the open note rendered as a web page next to notat, updated while typing, and turn the live preview in the editor on and off. This completes feature 12.
 
 A terminal can't show a rendered page, so the preview opens in the browser. A browser window can be placed next to the terminal or moved to a second monitor, which makes it detachable for free.
