@@ -1,7 +1,7 @@
 ---
 Name: notat
 git repo: https://github.com/SimonFrom/notat
-local path: ~/Code/notat/
+local code path: ~/Code/notat/
 ---
 #### Idea:
 A dead simple bare bones note taking app that lives in the terminal.
