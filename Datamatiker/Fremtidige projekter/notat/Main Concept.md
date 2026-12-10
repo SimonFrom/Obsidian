@@ -16,7 +16,7 @@ These will be elaborated elsewhere, this is just the overview.
 2. [x] Should work out of the box - Customization is only an option.
 3. [x] Local storage - Git is an option, not requirement
 4. [x] Open existing Obsidian Vaults
-5. [ ] Include wikilinks and backlinks between files
+5. [x] Include wikilinks and backlinks between files
 6. [x] Include fuzzy search for files, folders and words
 7. [x] Filetree like Obsidian - Collapsible folders with files in them
 8. [x] Different keybindings - Vim style, normal m&k and custom

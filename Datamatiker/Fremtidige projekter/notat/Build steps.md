@@ -5,6 +5,7 @@ Decide on a language that works well for this.
 - Can it ship as a single binary? This matters for "works out of the box", because casual users won't install a runtime first.
 - Are there libraries for markdown, git and fuzzy search?
 
+test 
 Go seems like a good choice.
 
 #### Layout:
@@ -185,3 +186,121 @@ Both searches:
 6. A vault with a few thousand notes can be searched without notat freezing.
 
 Not in step 4: find and replace inside the open note, searching with regex or exact phrases in quotes, searching tags or frontmatter properties.
+
+
+##### Step 5: Small ui improvements
+1. Allow the editor buffer to scroll further down that there are lines written to allow text and cursor to be centered. The amount of empty lines allowed should be adjustable in the config. Start with 25.
+2. When doing numbered lists, a new line should continue the list.
+3. Remove the ? from the keybinds helper in the bottom bar.
+4. Add line numbers. Togglable in the config.
+
+##### Goals for step 5:
+All of the above.
+
+
+##### Step 6: Markdown cheatsheet
+Add a markdown cheatsheet which can be opened with F2 and closed with Esc or F2.
+
+It should display all of the supported item.
+
+##### Goals for step 6:
+The sheet can be opened and closed.
+
+
+##### Step 7: Wikilinks and backlinks and a minor corection to folder search
+Link notes together and move between them, like in Obsidian. This completes feature 5.
+
+Wikilinks:
+- The forms Obsidian uses all work:
+	- `[[Note]]` - links to a note by name.
+	- `[[Folder/Note]]` - links by path, when two notes share a name.
+	- `[[Note|shown text]]` - shows `shown text` in live preview instead of the name.
+	- `[[Note#Heading]]` - links to a heading in the note.
+- A link finds its note like Obsidian does: by name anywhere in the folder, not case sensitive, with or without `.md`. If several notes share the name, the one closest to the base folder wins.
+- In live preview, a link to a note that doesn't exist is shown in another colour (faint), so broken links are easy to spot.
+
+Following a link:
+- With the cursor on a link, a keybind opens the linked note. A `[[Note#Heading]]` link puts the cursor on the heading.
+- Links in the markdown form `[text](Note.md)` to notes in the folder can be followed too.
+- Following a link to a note that doesn't exist creates it in the base folder and opens it, like Obsidian.
+- Opening another note asks about unsaved changes first, like everywhere else.
+- Back and forward go through the notes opened by following links, like in a browser. The cursor returns to where it was.
+
+Typing a link:
+- Typing `[[` opens a small list of notes below the cursor, using the fuzzy matching from Find note (step 4).
+- Typing filters the list, up/down picks, Enter or Tab puts in the note name and closes the link with `]]`. Esc closes the list and keeps what was typed.
+
+Backlinks:
+- The bottom bar shows how many other notes link to the open note, for example `3 backlinks`.
+- A backlinks modal, like Search in notes, lists the notes that link here, each with the line that holds the link and its line number.
+- Opening a result opens the note with the cursor on the link.
+- Backlinks are found in the background, so a big vault doesn't freeze notat, and are updated when a note is saved.
+- 
+Folder search improvement:
+When a folder i found with Ctrl+P and selected and opened with Enter, the filetree should unfold folders to that path.
+
+##### Goal for step 7:
+1. Follow the link under the cursor -> Ctrl+G (not Ctrl+Enter, because many terminals send it as a plain Enter)
+2. Go back -> Alt+Left, go forward -> Alt+Right
+3. Open backlinks -> Ctrl+L
+	1. Up/down arrows and Page Up/Page Down to pick a result
+	2. Enter opens it
+	3. Esc closes
+4. Typing `[[` suggests notes, and picking one completes the link.
+5. Links to missing notes look different, and following one creates the note.
+6. The bottom bar shows the number of backlinks.
+7. The new keybinds can be changed in config.toml and show up in the F1 help and the config comment. The cheatsheet (step 6) shows the wikilink forms.
+8. Filetree unfolds when a folder is opened through search
+
+Not in step 7: updating links when a note is renamed or moved, embeds `![[Note]]`, block links `[[Note#^id]]`, unlinked mentions, opening web links in the browser, a graph view.
+
+
+##### Step 8: Multitab support
+It should be posible to have two or more notes open at the same time in tabs. WikiLinks and Backlinks should also open in a new tab.
+Keybinds for tabs:
+- Alt+1...9 -> Navigate to tabbed note
+- Alt+Enter -> Open note on next empty tab
+- Alt+Q -> Close tab
+- Alt+Left or Right -> Move note in tabs. Remove them from links, the tabs solve this problem.
+
+
+##### Goal for step 8:
+- Notes can be tabbed from the filetree
+- Navigation can be done to other tabs
+- Tabs can be closed
+- Tabs can be moved
+
+
+##### Step 9: Git functionality and two new keybinds for navigation
+#### Git:
+From inside notat it should be possible to push and pull to repos. Creating repos and showing git ignore files and other git functions are not important now. 
+On openening a folder that is a repo, it should be pulled on every open and display a small notification. On merge conflicts, show a notification that says "There is conflicts in the git repo. Resolve them outside of notat."
+There is no ambition to include a full git suite of tools. A simple call through a hidden terminal is fine for right now.
+
+Keybinds:
+Ctrl+Shift+P -> Stage, commit and push
+Ctrl+P -> Pull
+
+#### Navigation:
+Ctrl+Alt+Up or down should scroll to the beginning or end of the document.
+
+
+##### Goals for step 9:
+- Pull and stage, commit and push from notat.
+- Notify on errors.
+- Move with Ctrl+Alt+Up and down
+
+
+##### Step 10: Side by side view for notes and mouse support for placing cursor in the editor
+When notat has more than 50% of the screen available it should be an option to have two or more notes open side by side and switch back and forth.
+Essentially its two tabs open at the same time, so moving between them should just be done with the tab navigation keys, the same for closing.
+
+Keybinds:
+Alt+Shift+Enter -> Open note from filetree next to another open note. If none is open, just open normally.
+Alt+Shift+T -> Split or unsplit open tabs into side by side view.
+
+##### Goals for step 10:
+- Notes can be opened and closed in tabs.
+- Notes can be moved in order.
+- Tabbed notes can be tabbed and untabbed.
+- Available screen should be enforced when resizing window.
