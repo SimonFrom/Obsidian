@@ -21,8 +21,8 @@ These will be elaborated elsewhere, this is just the overview.
 7. [x] Filetree like Obsidian - Collapsible folders with files in them
 8. [x] Different keybindings - Vim style, normal m&k and custom
 9. [x] Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
-10. [ ] Git built in - Sync, clone, auto pull and push
-11. [ ] Multitab for open notes and side by side editing
+10. [x] Git built in - Sync, auto pull and push
+11. [x] Multitab for open notes and side by side editing
 12. [ ] Live preview on/off - With the ability to render to html in a browser or else where
 13. [ ] Support CSS for the preview
 14. [ ] Colour themes for the editor
@@ -30,3 +30,9 @@ These will be elaborated elsewhere, this is just the overview.
 16. [ ] Spell checker for multiple languages
 
 
+#### New features:
+- [ ] Scratchpad for just writing text that will get copied over to another place without saving it as a note.
+- [ ] Multi line edit like VS Code. Alt+Up or Down places another cursor on the next line at the same index as where started.
+- [ ] Make readme and skill to create release docs.
+- [ ] Check security.
+- [ ] Add CLUADE.md to ignore.
