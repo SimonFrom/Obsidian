@@ -23,8 +23,8 @@ These will be elaborated elsewhere, this is just the overview.
 9. [x] Markdown cheatsheet at the press of a key - Searchable by keywords, actions, characters and so on
 10. [x] Git built in - Sync, auto pull and push
 11. [x] Multitab for open notes and side by side editing
-12. [ ] Live preview on/off - With the ability to render to html in a browser or else where
-13. [ ] Support CSS for the preview
+12. [x] Live preview on/off - With the ability to render to html in a browser or else where
+13. [x] Support CSS for the preview
 14. [ ] Colour themes for the editor
 15. [ ] Support syntax highlighting for code languages
 16. [ ] Spell checker for multiple languages
@@ -36,3 +36,4 @@ These will be elaborated elsewhere, this is just the overview.
 - [ ] Make readme and skill to create release docs.
 - [ ] Check security.
 - [ ] Add CLUADE.md to ignore.
+- [ ] Auto update text if added outside the editor, Claude for example.
