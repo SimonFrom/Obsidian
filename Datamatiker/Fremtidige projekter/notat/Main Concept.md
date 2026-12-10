@@ -37,3 +37,4 @@ These will be elaborated elsewhere, this is just the overview.
 - [ ] Check security.
 - [x] Add CLUADE.md to ignore.
 - [ ] Auto update text if added outside the editor, Claude for example.
+- [ ] Remember where you left off when closed
