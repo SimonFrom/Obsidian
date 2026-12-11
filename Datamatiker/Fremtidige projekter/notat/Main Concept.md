@@ -38,3 +38,4 @@ These will be elaborated elsewhere, this is just the overview.
 - [x] Add CLUADE.md to ignore.
 - [ ] Auto update text if added outside the editor, Claude for example.
 - [ ] Remember where you left off when closed
+- [ ] Git push and pull should be reworked to help with the option to keep one collection per project and not having to have multiple repos to pull and push from. 
