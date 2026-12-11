@@ -405,3 +405,23 @@ Alt+Up or Down moves it and Esc goes back to the normal mode.
 ##### Goals for step 13:
 - Open notat and see the logo and/or choose a vault.
 - Edit multiple lines at once.
+
+
+##### Step 14: Move line or selection up or down and changes to previous items as well
+#### Line movement.
+Unbind the Alt+Up and Down from the cursor and use Alt+Shift+Up or Down instead.
+Instead use Alt+Up or Down for moving the line the cursor is on up or down. If text is selected, it should instead only move the text. Works with multi line selections as well.
+
+#### Wording change and create new collection of notes from the start screen.
+Change the "Vault" to "Collection", vault is to Obsidian. Both code and ui should get this change.
+It should also be an option to create new collections directly from the start screen. 
+
+#### Pick up where you left off.
+When notat is closed and opened, it should open the same notes and cursor location as when closed.
+Im thinking it just gets added to the config.toml and the written at same time the user shuts down the program and then read on start up.
+
+#### Move F1,2 and 3 helper text to live in the bottom of the filetree instead of the bottombar.
+When the window is the bottombar fills up quick and i would like those to be visible at all widths.
+
+##### Step 15: Auto update when file is changed outside notat
+When the files are updated outside of notat, like another editor or by AI, the files should update both on refocussing and when focussed. The key part is that you shouldn't have to close and open notat to get the newest changes.
