@@ -31,11 +31,11 @@ These will be elaborated elsewhere, this is just the overview.
 
 
 #### New features:
-- [ ] Scratchpad for just writing text that will get copied over to another place without saving it as a note.
 - [x] Multi line edit like VS Code. Alt+Up or Down places another cursor on the next line at the same index as where started.
+- [x] Add CLUADE.md to ignore.
+- [x] Remember where you left off when closed
+- [ ] Scratchpad for just writing text that will get copied over to another place without saving it as a note.
 - [ ] Make readme and skill to create release docs.
 - [ ] Check security.
-- [x] Add CLUADE.md to ignore.
 - [ ] Auto update text if added outside the editor, Claude for example.
-- [ ] Remember where you left off when closed
 - [ ] Git push and pull should be reworked to help with the option to keep one collection per project and not having to have multiple repos to pull and push from. 
