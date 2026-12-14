@@ -7,7 +7,7 @@ arbejdsform: hybrid (delvist hjemmearbejde efter aftale)
 frist: 11/12/26
 fundet: 01/12/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/1krrR3NytiuonDRiLWxXPjT9CV_tSmE1OttiFQ0yxcGY/edit
+udkast:
 cv:
 sendt: false
 frasorter: true

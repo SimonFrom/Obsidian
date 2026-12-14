@@ -7,7 +7,7 @@ arbejdsform: hybrid (mulighed for hjemmearbejde)
 frist: løbende
 fundet: 07/12/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/154JuTNHQCSeUd2CR6EGY3CFo4RC3JFD5TCtOxQU1T_Y/edit
+udkast:
 cv:
 sendt: false
 frasorter: true

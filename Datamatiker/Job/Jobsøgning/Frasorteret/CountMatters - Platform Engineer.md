@@ -7,8 +7,8 @@ arbejdsform: ukendt
 frist: snarest
 fundet: 07/12/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/1sc3Az2RbRRcNLRva1M5nc_EYASIqB0Ila6S8ppCdBgA/edit
-cv: https://docs.google.com/document/d/1upXx9zBiSAagJy9W4JOrkcDo_bmRtqHXUUz9F1n-J1Y/edit
+udkast:
+cv:
 sendt: false
 frasorter: true
 ---

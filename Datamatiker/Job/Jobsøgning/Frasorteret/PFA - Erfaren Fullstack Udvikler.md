@@ -7,7 +7,7 @@ arbejdsform: hybrid
 frist: 09/12/26
 fundet: 30/11/26
 gruppe: udkast
-udkast: https://docs.google.com/document/d/1US09OJDSZFQtqYmJp42dxwpMNOEwMCQCaK72h2QGfwg/edit
+udkast:
 cv:
 sendt: false
 frasorter: true

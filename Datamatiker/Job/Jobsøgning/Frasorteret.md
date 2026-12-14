@@ -4,7 +4,78 @@ Opslag, som agenten har set og valgt fra. De bliver ikke vurderet igen. Flyt et 
 
 Hver kørsel har sin egen boks, nyeste øverst. Den nyeste er foldet ud, de ældre er foldet sammen. Klik på en boks for at folde den ud.
 
-> [!note]+ 07/12/26 · 35 frasorteret
+> [!note]+ 14/12/26 · 49 frasorteret
+>
+> ### Frasorteret af dig
+>
+> | Stilling | Virksomhed | Note |
+> |---|---|---|
+> | [Platform Engineer](https://www.jobindex.dk/vis-job/r14133229) | CountMatters | [[CountMatters - Platform Engineer\|note]] · udkast slettet · CV slettet |
+> | [Full Stack Developer](https://www.jobindex.dk/vis-job/h1720794) | NDI Group A/S | [[NDI Group AS - Full Stack Developer\|note]] · udkast slettet |
+> | [Fullstack Udvikler](https://www.jobindex.dk/jobannonce/h1720627/fullstack-udvikler) | Gjensidige | [[Gjensidige - Fullstack Udvikler\|note]] · udkast slettet |
+> | [Erfaren Fullstack Udvikler](https://www.jobindex.dk/jobannonce/h1720143/erfaren-fullstack-udvikler-til-vores-pfa-skab-fremtidens-digitale-platform-for-pfas-erhvervskunde) | PFA | [[PFA - Erfaren Fullstack Udvikler\|note]] · udkast slettet |
+> | [AI & Automation Developer](https://www.jobindex.dk/vis-job/h1722299) | Søstrene Grene | [[Søstrene Grene - AI & Automation Developer\|note]] · udkast slettet |
+> | [Senior Backend Udvikler](https://www.jobindex.dk/jobannonce/h1720843) | Gjensidige | [[Gjensidige - Senior Backend Udvikler\|note]] |
+> | [Software Developer](https://www.jobindex.dk/vis-job/h1721646) | Everllence | [[Everllence - Software Developer\|note]] |
+> | [Experience Technology Engineer (XR & AI)](https://www.jobindex.dk/vis-job/h1720750) | JBT Marel | [[JBT Marel - Experience Technology Engineer (XR & AI)\|note]] |
+> | [Softwareudvikler med flair for DevOps](https://www.jobindex.dk/vis-job/h1720601) | DTU Bibliotek | [[DTU - Softwareudvikler med flair for DevOps (DTU Bibliotek)\|note]] |
+>
+> ### Gode match, men for langt væk
+>
+> | Stilling | Virksomhed | Sted | Bemærkning |
+> |---|---|---|---|
+> | [Fullstack-softwareudvikler søges til Nymand A/S](https://www.jobindex.dk/vis-job/r14139289) | Nymand A/S | Nykøbing F | Arbejdsform ikke oplyst, ca. 2 t derhen. Ellers et godt match: C#/.NET, PostgreSQL, Docker, Linux og Blazor. Kræver 3 års erfaring, frist 23/12/26 |
+> | [AI-udvikler i PET med flair for lyd og sprog](https://www.jobindex.dk/vis-job/h1723928) | Politiets Efterretningstjeneste | Søborg | "Vi møder på arbejde hver dag". Ellers et godt match: Python, FastAPI og Docker, intet antal år. Frist 03/01/27, start 01/04/27 |
+> | [AI Solutions Specialist](https://www.jobindex.dk/vis-job/h1724032) | Sky-Watch | Støvring | På stedet, ca. 1 t 45 min. AI-agenter, RAG, Python, Linux og Docker, men 3–5 års erfaring og open-weight-modeller på egne GPU'er. Frist snarest |
+> | [FE søger Data Engineers og Senior Data Engineers](https://www.jobindex.dk/vis-job/h1723522) | Forsvarets Efterretningstjeneste | København Ø | Intet hjemmearbejde (klassificerede data). Nyuddannede er velkomne. Python, Kafka og Spark, frist 03/01/27 |
+>
+> ### For langt væk
+>
+> | Stilling | Virksomhed | Sted | Bemærkning |
+> |---|---|---|---|
+> | [DevSecOps Engineer til PET's Platform-team](https://www.jobindex.dk/vis-job/h1724259) | Politiets Efterretningstjeneste | Søborg | Møder hver dag. "Solid erfaring inden for DevSecOps", frist 27/12/26 |
+> | [Erfaren Java-udvikler til IT i PET](https://www.jobindex.dk/vis-job/h1723939) | Politiets Efterretningstjeneste | Søborg | Møder hver dag. Java og Spring Boot, flere års erfaring |
+> | [MLOps-specialist til machine learning og AI](https://www.jobindex.dk/vis-job/h1724432) | Danmarks Statistik | København Ø | Arbejdsform ikke oplyst. Akademisk uddannelse, tidsbegrænset til 2028, frist 03/01/27 |
+> | [Senior Software Engineer](https://www.jobindex.dk/vis-job/h1723694) | Hamamatsu Photonics | Birkerød | Opslaget kunne ikke læses. Linux-platform til lasersystemer i C/C++ og Yocto |
+> | [Software Engineer (Frontend)](https://www.jobindex.dk/vis-job/r14143643) | Teton.ai ApS | København | Opslaget kunne ikke læses, arbejdsform ukendt |
+> | [Student Assistant – AI Engineer](https://www.jobindex.dk/vis-job/r14149801) | Weibel Scientific A/S | Allerød | Studiejob, frist 14/01/27 |
+> | [Data Engineer til Data Management](https://www.jobindex.dk/vis-job/h1723979) | Nukissiorfiit | Nuuk | Grønland |
+>
+> ### Ikke softwareudvikling
+>
+> | Stilling | Virksomhed | Bemærkning |
+> |---|---|---|
+> | [Cloud Tooling Engineer](https://www.jobindex.dk/vis-job/h1722609) | Ellab A/S | Cloud-infrastruktur med Terraform og Azure, 3–5 år, Hillerød |
+> | [Platform & DevOps Engineer for fremtidens rejsebookingplatform](https://www.jobindex.dk/vis-job/h1723325) | TOURPAQ (Travelheart Family) | Cloud-drift, 4+ år |
+> | [Site Reliability Engineer](https://www.jobindex.dk/vis-job/r14144712) | All Gravy | Drift og oppetid, remote i Europa, 5+ år |
+> | [Applikationsspecialist til serverovervågning og automation](https://www.jobindex.dk/vis-job/h1709230) | Energinet | Serverovervågning, 5+ år, Fredericia |
+> | [Forretningsarkitekt til data, softwareløsninger og digitalisering](https://www.jobindex.dk/vis-job/h1723278) | Bygningsstyrelsen | Forretningsarkitektur |
+> | [Nysgerrig elektronikingeniør](https://www.jobindex.dk/vis-job/h1723219) | Talenttrack ApS | Elektronik |
+> | [Digitaliseringskonsulent](https://www.jobindex.dk/vis-job/h1722574) | Beierholm | Konsulent, Aalborg |
+> | [Studiejob: Administrations- og økonomikonsulent](https://www.jobindex.dk/vis-job/r14148910) | Cand ApS | Administration |
+> | [Delivery Manager til Login & Brugerrelationer](https://www.jobindex.dk/vis-job/h1723464) | DR | Ledelse |
+> | [Solutions Architect](https://www.jobindex.dk/vis-job/h1724275) | Atreides Caseri Denmark ApS | Arkitekt, Nordhavn |
+> | [Engineering Lead, Software, Test and Automation](https://www.jobindex.dk/vis-job/h1723797) | Johnson Controls | Ledelse |
+> | [It-driftschef](https://www.jobindex.dk/vis-job/h1723800) | Danmarks Statistik | Ledelse og drift |
+> | [IT Infrastructure & Operations Manager](https://www.jobindex.dk/vis-job/h1723347) | Alex Andersen Ølund A/S | Ledelse og drift, Odense SV |
+> | [Specialist i infrastruktur-automatisering til PET's Platform-team](https://www.jobindex.dk/vis-job/h1724253) | Politiets Efterretningstjeneste | Infrastruktur |
+> | [SIEM-specialister til sikkerhedsovervågning i PET](https://www.jobindex.dk/vis-job/h1723922) | Politiets Efterretningstjeneste | Sikkerhedsovervågning |
+> | [IT-specialist til klientplatforme og VDI i PET](https://www.jobindex.dk/vis-job/h1723885) | Politiets Efterretningstjeneste | Klientplatforme |
+> | [Senior Cyber Security Specialist til Naviair](https://www.jobindex.dk/vis-job/h1724351) | Naviair | IT-sikkerhed |
+> | [Senior Netværksspecialist med fokus på 802.1X og NAC](https://www.jobindex.dk/vis-job/h1724227) | Region Hovedstaden | Netværk |
+> | [Senior Network Engineer til 2nd Level Infrastructure and Network Operations](https://www.jobindex.dk/vis-job/h1723742) | Norlys | Netværk |
+> | [Infrastrukturspecialist til storage og fagkoordination](https://www.jobindex.dk/vis-job/h1723211) | IT-Universitetet i København | Storage |
+> | [Linux- & Application Operations Specialist](https://www.jobindex.dk/vis-job/h1722992) | Netic A/S | Drift, Aalborg |
+> | [IT-supporter med interesse for drift og Linux](https://www.jobindex.dk/vis-job/h1723532) | Dekra Danmark | Support |
+> | [IT og Infrastruktur Supporter](https://www.jobindex.dk/vis-job/h1722999) | XCI A/S | Support |
+> | [Electrical Engineer - DTU Physics](https://www.jobindex.dk/vis-job/h1724172) | DTU | Elektronik |
+> | [PhD scholarship in Socio-Economic and Regulatory Modelling … - DTU Wind](https://www.jobindex.dk/vis-job/h1724380) | DTU | Ph.d.-stipendium |
+> | [Refrigeration Specialist](https://www.jobindex.dk/vis-job/h1708122) | Maersk Container Industry | Køleteknik |
+> | [Graduate til Investment Operations](https://www.jobindex.dk/vis-job/h1723934) | PFA | Investering |
+> | [Graduate til Investment Products & Projects](https://www.jobindex.dk/vis-job/h1723927) | PFA | Investering |
+> | [Studiejob: Junior Analytiker](https://www.jobindex.dk/vis-job/h1723865) | Krifa | Studiejob, analyse |
+
+> [!note]- 07/12/26 · 35 frasorteret
 >
 > ### Gode match, men for langt væk
 >
