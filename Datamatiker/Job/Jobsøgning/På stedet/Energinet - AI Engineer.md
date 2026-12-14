@@ -10,7 +10,7 @@ gruppe: udkast mangler
 udkast:
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # AI Engineer, Energinet

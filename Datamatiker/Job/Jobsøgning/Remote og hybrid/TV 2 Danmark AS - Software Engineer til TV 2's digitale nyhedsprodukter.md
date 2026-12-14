@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1DciZ37y7tA5i8p47BI8wb1OQbDmvkAcQd_Zf8tvhmwQ/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Software Engineer til TV 2's digitale nyhedsprodukter, TV 2 Danmark A/S

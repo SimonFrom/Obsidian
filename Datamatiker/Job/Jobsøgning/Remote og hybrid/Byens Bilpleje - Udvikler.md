@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1IdceToCN2aN5fp1EAbVlArWNmAjLLgEZhEJ9egBBXlw/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Udvikler, Byens Bilpleje

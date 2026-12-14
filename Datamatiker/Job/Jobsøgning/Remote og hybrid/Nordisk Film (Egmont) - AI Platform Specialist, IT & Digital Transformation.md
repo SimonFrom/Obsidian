@@ -10,7 +10,7 @@ gruppe: delvis match
 udkast:
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # AI Platform Specialist, IT & Digital Transformation, Nordisk Film (Egmont)

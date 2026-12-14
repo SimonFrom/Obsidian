@@ -165,8 +165,44 @@ Hidden folders such as `.obsidian` and `.git` are left alone, and so are files t
 - Copying uses `wl-copy`, `xclip` or `xsel` when one is installed, and asks the terminal to copy otherwise.
 - Git is optional. notat calls the `git` you already have, and leaves merge conflicts for you to solve outside notat.
 
-## Not yet
+## Limitations
 
-Syntax highlighting in code blocks, a spell checker, and Vim-style keys are planned.
+notat is young and does a few things well rather than everything. Worth knowing before you move your notes over:
+
+**Files**
+- Only markdown files are shown. Images, PDFs and other attachments stay in the folder but can't be opened from notat.
+- If a note changes outside notat while it's open, notat doesn't notice. Saving then overwrites the other change. Close the note first, or reopen it. The exception is a git pull, which does reload open notes.
+- Moving a note to the trash only works when the trash is on the same disk as the note.
+- Open notes are remembered when notat quits normally. If it's killed or crashes, the last session is lost. Your notes themselves are only lost if they weren't saved.
+
+**Writing**
+- No tables, images or embeds (`![[Note]]`) in live preview. They show as plain text.
+- No syntax highlighting in code blocks.
+- No spell checker.
+- No cut or paste keys of its own. Paste with your terminal's paste key, usually `Ctrl+Shift+V`. To cut, copy and then delete.
+- With several cursors, Backspace and Delete stay on their own line, and pasting more than one line goes back to one cursor.
+
+**Links**
+- Renaming or moving a note doesn't update the links that point to it.
+- No block links (`[[Note#^id]]`), unlinked mentions or graph view.
+- Web links can't be opened in the browser from notat.
+
+**Search**
+- No find and replace, and no search in only the open note.
+- No regex, exact phrases in quotes, or search by tag or front matter.
+- Search in notes matches words on the same line only.
+
+**Git**
+- Pull happens when a collection opens, or when you ask. Nothing is pushed automatically.
+- Push commits every change with an automatic message. There's no way to pick files or write the message.
+- Merge conflicts have to be solved outside notat.
+
+**Looks and terminals**
+- Fonts and font size come from your terminal.
+- Themes don't follow your system's light or dark mode.
+- Vim-style keys aren't there yet. Every key can be remapped, but there are no modes.
+- A few key combinations never reach notat in some terminals. See Good to know.
+
+Syntax highlighting, a spell checker and Vim-style keys are planned.
 
 <!-- TODO: License. Pick one (MIT is common for small tools) and add a LICENSE file. -->

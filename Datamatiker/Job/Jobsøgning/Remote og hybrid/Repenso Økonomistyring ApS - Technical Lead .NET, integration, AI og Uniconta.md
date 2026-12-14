@@ -10,7 +10,7 @@ gruppe: delvis match
 udkast:
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Technical Lead – .NET, integration, AI og Uniconta, Repenso Økonomistyring ApS

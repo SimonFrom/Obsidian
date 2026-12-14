@@ -10,7 +10,7 @@ gruppe: udkast
 udkast: https://docs.google.com/document/d/1dqyqrlvxsbv7r8arb0ju86GVUDxr1QClXkU1WFx3YvE/edit
 cv:
 sendt: false
-frasorter: false
+frasorter: true
 ---
 
 # Softwareudvikler med DevOps ansvar, BA technologies ApS
