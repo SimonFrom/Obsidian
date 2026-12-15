@@ -39,3 +39,4 @@ These will be elaborated elsewhere, this is just the overview.
 - [ ] Check security.
 - [ ] Auto update text if added outside the editor, Claude for example.
 - [ ] Git push and pull should be reworked to help with the option to keep one collection per project and not having to have multiple repos to pull and push from. 
+- [ ] Make coloured sections, like the code block, but with custom colours and a title.
