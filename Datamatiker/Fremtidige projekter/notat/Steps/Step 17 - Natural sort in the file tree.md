@@ -1,9 +1,9 @@
 ---
 step: 17
-status: building
+status: closed
 started: 2026-12-16
-closed: 
-commit: 
+closed: 2026-12-16
+commit: 2205a0b
 ---
 # Step 17: Natural sort in the file tree
 
@@ -39,3 +39,4 @@ Look into why the order is wrong.
 | 2 | `TestNaturalOrder` (case), `TestTreeIsInNaturalOrder` (folders first) |
 
 #### After building
+- Built straight after the fix was picked, without a separate go on the plan: picking the fix was the plan.

@@ -6,15 +6,16 @@ Rough order, most wanted first; change it freely.
 
 #### Next up
 - [ ] Reload a note when it changes outside notat (Claude, for example)
+- [ ] Add a keybind and feature to follow markdown links in the editor
 - [ ] Guards against quitting without saving or pushing
 - [ ] Automatic saving, separate from git push
 
 #### Later
+- [ ] Alt+Left/Right moves focus between editor panes and the file tree
 - [ ] Vim keybindings and insert/edit/visual mode, as an option beside the normal ones
 - [ ] HTML preview with CSS, and live preview on and off: pick up or rethink [[Step 11 - HTML preview|step 11]]
 - [ ] Spell checker for several languages
 - [ ] Scrolling moves the cursor in the file tree instead of scrolling it
-- [ ] Alt+Left/Right moves focus between editor panes and the file tree
 - [ ] Scratchpad: write text to copy elsewhere, without saving it as a note
 - [ ] Rework git push and pull, so one collection per project doesn't need its own repo
 - [ ] README and a skill to write release notes
