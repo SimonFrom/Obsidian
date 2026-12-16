@@ -30,7 +30,7 @@ These will be elaborated elsewhere, this is just the overview.
 - [ ] Spell checker for multiple languages
 - [ ] Scrolling moves the cursor in the filetree, not normal scrolling
 - [ ] Saving needs to able to automatic, different from git push
-- [ ] Guards against exiting without saving or pushsing
+- [ ] Guards against exiting without saving or pushing
 
 
 #### New features:
