@@ -1,9 +1,9 @@
 ---
 step: 18
-status: building
+status: closed
 started: 2026-12-17
-closed: 
-commit: 
+closed: 2026-12-17
+commit: d27a328
 ---
 # Step 18: Update files in notat when changed from outside
 
@@ -13,7 +13,6 @@ for the changes to show up.
 
 #### What I want
 Ideally it should happen by itself, either by just checking fairly often or some sort of event. But im open to having a reload keybind or changing something in my workflow.
-Test line from Claude, written outside notat at 00:12:12.
 
 #### Decisions
 - **When to check:** when notat gets focus, and every 2 seconds while it runs.

@@ -5,7 +5,6 @@ Ideas that aren't a step yet. When one is picked, make a step note from [[Templa
 Rough order, most wanted first; change it freely.
 
 #### Next up
-- [ ] Reload a note when it changes outside notat (Claude, for example)
 - [ ] Add a keybind and feature to follow markdown links in the editor
 - [ ] Guards against quitting without saving or pushing
 - [ ] Automatic saving, separate from git push
