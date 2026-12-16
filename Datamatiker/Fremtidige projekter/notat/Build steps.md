@@ -464,8 +464,33 @@ that is coloured. A few basic ones is fine:
 - Red
 
 The font colour should be a nice contrast to the background. 
-The syntax for creating a block should be ```blue```, like the code blocks if thats possible. The code blocks should be able to change colour.
+The syntax for creating a block should be ```blue```, like the code blocks if thats possible.
+
+How it works:
+- A coloured section is written like a code block, with a colour name after the opening fence:
+```
+	```blue My title
+	Some **text** with a [[wikilink]]
+	```
+```
+- The colour names are `black`, `grey` (`gray` works too), `blue` and `red`, in any case. Any other word after the fence is a normal code block, as before.
+- The colour names should not be shown when cursor isnt on the line.
+- The title is optional. It is the text after the colour name, shown bold on the first line of the section.
+- The text inside is Markdown, rendered like the rest of the note (bold, lists, wikilinks and so on). It is not shown as code.
+- The fence lines stay faint, like a code block's.
+- Code blocks are a separate thing and stay as they are. Only coloured sections get the colours.
+- Obsidian's callout syntax (`> [!blue]`) is not used.
+
+Colours:
+- Each built-in theme has its own background for each colour, tuned to fit the theme, with a text colour that contrasts with it. In a dark theme, `black` must still stand out from the editor background.
+- New theme colours: `section_black`, `section_grey`, `section_blue` and `section_red`, each with a matching text colour.
+- Own themes can set them like any other colour, and leave them out to get their base theme's.
 
 ##### Goals for step 16:
-1. Create a block with all of the above colours.
-2. Read the text on all backgrounds and themes.
+1. Create a section in each of the four colours, with and without a title.
+2. The text is easy to read on every colour in every built-in theme.
+3. The colours change with the theme (F3) and can be set in own themes.
+4. Code blocks look and work as before, syntax highlighting included.
+5. The cheatsheet (F2) shows how to make a coloured section.
+
+Not in step 16: coloured sections in the HTML preview, colours beyond the four, colouring code blocks.
