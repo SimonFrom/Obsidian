@@ -29,6 +29,8 @@ These will be elaborated elsewhere, this is just the overview.
 - [ ] Support syntax highlighting for code languages
 - [ ] Spell checker for multiple languages
 - [ ] Scrolling moves the cursor in the filetree, not normal scrolling
+- [ ] Saving needs to able to automatic, different from git push
+- [ ] Guards against exiting without saving or pushsing
 
 
 #### New features:
