@@ -423,6 +423,7 @@ Im thinking it just gets added to the config.toml and the written at same time t
 #### Move F1,2 and 3 helper text to live in the bottom of the filetree instead of the bottombar.
 When the window is the bottombar fills up quick and i would like those to be visible at all widths.
 
-##### Step 15: Auto update when file is changed outside notat
-When the files are updated outside of notat, like another editor or by AI, the files should update both on refocussing and when focussed. 
-The key part is that you shouldn't have to close and open notat to get the newest changes.
+##### Step 15: Syntax Highlighting for code blocks
+I want to introduce syntax highligtning for code blocks. 
+Start with c#, rust and typescript
+
