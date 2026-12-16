@@ -26,7 +26,7 @@ These will be elaborated elsewhere, this is just the overview.
 - [x] Live preview on/off - With the ability to render to html in a browser or else where
 - [x] Support CSS for the preview
 - [x] Colour themes for the editor
-- [ ] Support syntax highlighting for code languages
+- [x] Support syntax highlighting for code languages
 - [ ] Spell checker for multiple languages
 - [ ] Scrolling moves the cursor in the filetree, not normal scrolling
 - [ ] Saving needs to able to automatic, different from git push

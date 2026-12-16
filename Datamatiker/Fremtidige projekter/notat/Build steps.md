@@ -453,3 +453,19 @@ Colours:
 5. The cheatsheet (F2) shows how to name the language of a code block.
 
 Not in step 15: highlighting inline code, guessing the language of a block without one, more languages than the three above, highlighting in the HTML preview.
+
+
+##### Step 16: Make coloured sections, like the code block, but with custom colours and a title.
+I want the option to create a small section, like code blocks but for normal text,
+that is coloured. A few basic ones is fine:
+- Black
+- Very light grey
+- Blue
+- Red
+
+The font colour should be a nice contrast to the background. 
+The syntax for creating a block should be ```blue```, like the code blocks if thats possible. The code blocks should be able to change colour.
+
+##### Goals for step 16:
+1. Create a block with all of the above colours.
+2. Read the text on all backgrounds and themes.

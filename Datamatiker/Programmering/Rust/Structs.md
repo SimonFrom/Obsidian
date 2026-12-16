@@ -29,6 +29,7 @@ user1.email = String::from("enNyEmail@mail.com")
 ```
 
 
+
 ## Tuple Struct
 
 ## Unit Struct
