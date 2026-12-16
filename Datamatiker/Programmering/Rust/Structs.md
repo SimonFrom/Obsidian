@@ -62,3 +62,8 @@ Altså kan en metode der kræver Color, ikke tage imod et Point, på trods af at
 
 
 ## Unit Struct
+Disse kan sammenlignes med anonyme metoder, som bare bliver navngivet og defineret et andet sted.
+```rust
+struct AlwaysEqual:
+```
+Semikolon er vigtigt som afslutning.
