@@ -28,6 +28,7 @@ These will be elaborated elsewhere, this is just the overview.
 - [x] Colour themes for the editor
 - [ ] Support syntax highlighting for code languages
 - [ ] Spell checker for multiple languages
+- [ ] Scrolling moves the cursor in the filetree, not normal scrolling
 
 
 #### New features:
