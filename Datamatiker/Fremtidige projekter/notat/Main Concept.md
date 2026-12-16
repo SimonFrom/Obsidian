@@ -31,6 +31,7 @@ These will be elaborated elsewhere, this is just the overview.
 - [ ] Scrolling moves the cursor in the filetree, not normal scrolling
 - [ ] Saving needs to able to automatic, different from git push
 - [ ] Guards against exiting without saving or pushing
+- [ ] Alt should be reserved for pane navigation. So Alt+Left or Right should move focus from editor panes to the next or move to filetree
 
 
 #### New features:
