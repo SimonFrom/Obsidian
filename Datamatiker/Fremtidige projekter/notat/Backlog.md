@@ -1,0 +1,25 @@
+# Backlog
+
+Ideas that aren't a step yet. When one is picked, make a step note from [[Templates/Step]], link it here, and remove the line once the step is closed.
+
+Rough order, most wanted first; change it freely.
+
+#### Next up
+- [ ] Reload a note when it changes outside notat (Claude, for example)
+- [ ] Guards against quitting without saving or pushing
+- [ ] Automatic saving, separate from git push
+
+#### Later
+- [ ] Vim keybindings and insert/edit/visual mode, as an option beside the normal ones
+- [ ] HTML preview with CSS, and live preview on and off: pick up or rethink [[Step 11 - HTML preview|step 11]]
+- [ ] Spell checker for several languages
+- [ ] Scrolling moves the cursor in the file tree instead of scrolling it
+- [ ] Alt+Left/Right moves focus between editor panes and the file tree
+- [ ] Scratchpad: write text to copy elsewhere, without saving it as a note
+- [ ] Rework git push and pull, so one collection per project doesn't need its own repo
+- [ ] README and a skill to write release notes
+- [ ] Security check
+
+#### Parked
+Ideas that were dropped, with why, so they don't come back unexamined.
+- Callout syntax (`> [!blue]`) for coloured sections: Simon prefers fences. See [[Step 16 - Coloured sections]].
