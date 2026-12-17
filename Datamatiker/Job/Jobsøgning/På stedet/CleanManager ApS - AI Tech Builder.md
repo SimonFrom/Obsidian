@@ -3,7 +3,7 @@ url: https://www.jobindex.dk/jobannonce/r14155562/ai-tech-builder-til-cleanmanag
 virksomhed: CleanManager ApS
 stilling: AI Tech Builder
 by: Odense SV
-arbejdsform: ukendt
+arbejdsform: på stedet
 frist: 09/02/27
 fundet: 17/12/26
 gruppe: udkast
