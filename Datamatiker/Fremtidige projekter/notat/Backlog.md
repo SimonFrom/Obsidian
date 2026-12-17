@@ -19,6 +19,8 @@ Rough order, most wanted first; change it freely.
 - [ ] Rework git push and pull, so one collection per project doesn't need its own repo
 - [ ] README and a skill to write release notes
 - [ ] Security check
+- [ ] New dark theme. Main colours should black and white, with accents in yellow, orange and teal
+- [ ] Support hyperlinks/urls and open them in the standard browser
 
 #### Parked
 Ideas that were dropped, with why, so they don't come back unexamined.
