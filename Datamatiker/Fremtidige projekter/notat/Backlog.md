@@ -21,6 +21,7 @@ Rough order, most wanted first; change it freely.
 - [ ] Security check
 - [ ] New dark theme. Main colours should black and white, with accents in yellow, orange and teal
 - [ ] Support hyperlinks/urls and open them in the standard browser
+- [ ] Resize the foldertree. With 3 or more layers open, most of the titles cant be read. Fixed size changeable in the config file.
 
 #### Parked
 Ideas that were dropped, with why, so they don't come back unexamined.
