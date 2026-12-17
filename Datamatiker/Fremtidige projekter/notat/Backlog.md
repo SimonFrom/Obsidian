@@ -6,8 +6,8 @@ Rough order, most wanted first; change it freely.
 
 #### Next up
 - [ ] Add a keybind and feature to follow markdown links in the editor
-- [ ] Guards against quitting without saving or pushing
 - [ ] Automatic saving, separate from git push
+- [ ] Resize the foldertree. With 3 or more layers open, most of the titles cant be read. Fixed size changeable in the config file.
 
 #### Later
 - [ ] Alt+Left/Right moves focus between editor panes and the file tree
@@ -21,7 +21,6 @@ Rough order, most wanted first; change it freely.
 - [ ] Security check
 - [ ] New dark theme. Main colours should black and white, with accents in yellow, orange and teal
 - [ ] Support hyperlinks/urls and open them in the standard browser
-- [ ] Resize the foldertree. With 3 or more layers open, most of the titles cant be read. Fixed size changeable in the config file.
 
 #### Parked
 Ideas that were dropped, with why, so they don't come back unexamined.
