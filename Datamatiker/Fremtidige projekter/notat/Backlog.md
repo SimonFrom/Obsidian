@@ -17,7 +17,7 @@ Rough order, most wanted first; change it freely.
 - [ ] Scrolling moves the cursor in the file tree instead of scrolling it
 - [ ] Scratchpad: write text to copy elsewhere, without saving it as a note
 - [ ] Rework git push and pull, so one collection per project doesn't need its own repo
-- [ ] README and a skill to write release notes
+- [ ] A skill to write release notes (README and release script are done in [[Step 19 - First release|step 19]])
 - [ ] Security check
 - [ ] New dark theme. Main colours should black and white, with accents in yellow, orange and teal
 - [ ] Support hyperlinks/urls and open them in the standard browser

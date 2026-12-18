@@ -44,4 +44,5 @@ A feature is ticked when the step that built it is closed.
 - [x] Coloured sections: [[Step 16 - Coloured sections|step 16]]
 - [x] File tree in natural order (Step 2 before Step 10): [[Step 17 - Natural sort in the file tree|step 17]]
 - [x] Notes changed outside notat show up by themselves: [[Step 18 - Update files and editor without reloading|step 18]]
+- [x] MIT license, `--version`, release script: [[Step 19 - First release|step 19]]
 - [ ] Different keybindings: Vim style, normal mouse and keyboard, and own. Own keybinds are done ([[Step 3 - Keybind help and own keybinds|step 3]]); Vim style is in [[Backlog]].

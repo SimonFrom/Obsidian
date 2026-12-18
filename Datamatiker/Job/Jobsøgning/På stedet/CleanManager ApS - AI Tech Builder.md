@@ -9,7 +9,7 @@ fundet: 17/12/26
 gruppe: udkast
 udkast: https://docs.google.com/document/d/1J6kOwxAl1gqtdaSpVmX3AnSYnnVwyo27K5VL-TjcZzw/edit
 cv: https://docs.google.com/document/d/1GeBMItoiDBItlDHIaKoUpBc1yzCrv7-aSRLQlZDs2-M/edit
-sendt: false
+sendt: true
 frasorter: false
 ---
 

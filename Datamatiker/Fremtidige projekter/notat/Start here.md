@@ -33,6 +33,7 @@ The specs for notat. They decide what gets built; the code is in `~/Code/notat`.
 - [[Step 16 - Coloured sections]]
 - [[Step 17 - Natural sort in the file tree]]
 - [[Step 18 - Update files and editor without reloading]]
+- [[Step 19 - First release]]
 
 #### v1
 The old notes, [[v1/Main Concept]], [[v1/Build steps]] and [[v1/README draft]], are kept in `v1/` as they were. Steps 0 to 15 were split out of them; their specs are copied word for word, with decisions from earlier sessions, commits and tests added.

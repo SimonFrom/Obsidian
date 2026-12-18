@@ -17,29 +17,50 @@ notat edits plain markdown files in a folder you choose. It opens existing Obsid
 
 ## Install
 
-notat is a single binary. You need [Go](https://go.dev/dl/) 1.27 or newer to build it.
+### Download a release
+
+notat is a single binary with nothing else to install. Download it from the [releases page](https://github.com/SimonFrom/notat/releases): `notat_<version>_linux_amd64.tar.gz` for most PCs, or `_arm64` for ARM machines such as a Raspberry Pi.
+
+```sh
+tar -xzf notat_*_linux_amd64.tar.gz
+cd notat_*_linux_amd64
+mkdir -p ~/.local/bin
+mv notat ~/.local/bin/
+```
+
+Check that it works with `notat --version`. If your shell can't find `notat`, add `~/.local/bin` to your `PATH`:
+
+```sh
+# bash / zsh
+export PATH="$HOME/.local/bin:$PATH"
+
+# fish
+fish_add_path ~/.local/bin
+```
+
+`checksums.txt` on the release page lets you check the download: `sha256sum -c checksums.txt --ignore-missing`.
+
+### With Go
+
+You need [Go](https://go.dev/dl/) 1.27 or newer.
 
 ```sh
 go install github.com/SimonFrom/notat@latest
 ```
 
-This puts `notat` in `~/go/bin`. If your shell can't find it, add that folder to your `PATH`:
+This puts `notat` in `~/go/bin`; add that to your `PATH` the same way if needed.
 
-```sh
-# bash / zsh
-export PATH="$HOME/go/bin:$PATH"
-
-# fish
-fish_add_path ~/go/bin
-```
-
-From source:
+### From source
 
 ```sh
 git clone https://github.com/SimonFrom/notat.git
 cd notat
 go install .
 ```
+
+### Updating and removing
+
+To update, install the new version the same way. To remove notat, delete the binary. Your notes are never touched; settings are in `~/.config/notat/` if you want those gone too.
 
 ## Getting started
 
@@ -58,13 +79,15 @@ Press **F1** at any time to see every key. **F2** shows a markdown cheatsheet, a
 **Writing**
 - Live preview like Obsidian's editing view: markdown is styled as you type, and the line with the cursor shows the raw text.
 - Headings, bold, italic, strikethrough, `==highlights==`, code, quotes, lists, tasks, links and rules.
+- Code blocks are coloured by language: C#, Rust and TypeScript so far.
+- Coloured sections: a block of text on a black, grey, blue or red background, with an optional title. See below.
 - Numbered lists continue on Enter. Tabs stay tabs.
 - Undo and redo, word jumps, line numbers.
 - Move lines up and down. Edit several lines at once with extra cursors.
 - Select with Shift or the mouse, copy to the system clipboard.
 
 **Finding things**
-- File tree with folders that fold, like Obsidian's.
+- File tree with folders that fold, like Obsidian's. Numbers sort as numbers, so `Step 2` comes before `Step 10`.
 - Find a note or folder by name with fuzzy search.
 - Search the text of every note. Results open with the cursor on the match.
 
@@ -72,6 +95,11 @@ Press **F1** at any time to see every key. **F2** shows a markdown cheatsheet, a
 - `[[wikilinks]]` in every form Obsidian uses: `[[Note]]`, `[[Folder/Note]]`, `[[Note|text]]` and `[[Note#Heading]]`.
 - Typing `[[` suggests notes. Links to notes that don't exist yet are greyed out, and following one creates the note.
 - Backlinks: see which notes link to the one you're in.
+
+**Works alongside other tools**
+- Notes changed outside notat, by another editor, a sync tool or an AI assistant, show up by themselves within a couple of seconds, or as soon as you switch back to notat.
+- New, renamed and deleted notes show up in the file tree too.
+- If you have unsaved edits to a note that changed outside, notat asks which version to keep. Loading the new version can be undone.
 
 **Working with many notes**
 - Tabs, and two notes side by side.
@@ -85,6 +113,18 @@ Press **F1** at any time to see every key. **F2** shows a markdown cheatsheet, a
 **Git, if you want it**
 - A collection that is a git repository is pulled when it opens.
 - One key stages, commits and pushes everything.
+
+## Coloured sections
+
+Write a block like a code block, with a colour after the opening fence and an optional title:
+
+````markdown
+```blue Remember
+Text inside is **markdown**, with [[links]] and lists.
+```
+````
+
+The colours are `black`, `grey`, `blue` and `red`. Each theme has its own version of them, picked so the text is easy to read.
 
 ## Keys
 
@@ -144,7 +184,7 @@ heading = "#ebcb8b"
 link = "12"
 ```
 
-Colours are hex values or terminal colour numbers (`0` to `15`).
+Colours are hex values or terminal colour numbers (`0` to `255`). Code colours (`code_keyword`, `code_string` and so on) and coloured sections (`section_blue`, `section_blue_text` and so on) can be set the same way.
 
 ## Where things are kept
 
@@ -164,6 +204,7 @@ Hidden folders such as `.obsidian` and `.git` are left alone, and so are files t
 - Some terminals keep certain keys for themselves. Alacritty, GNOME Terminal and Konsole use `Ctrl+Shift+F` for their own search, which is why notat searches with `Ctrl+F`.
 - Copying uses `wl-copy`, `xclip` or `xsel` when one is installed, and asks the terminal to copy otherwise.
 - Git is optional. notat calls the `git` you already have, and leaves merge conflicts for you to solve outside notat.
+- notat checks for changes made outside it every 2 seconds, and when it gets focus. Checking on focus needs a terminal that reports it, as Alacritty does; in tmux, turn on `set -g focus-events on`.
 
 ## Limitations
 
@@ -171,13 +212,15 @@ notat is young and does a few things well rather than everything. Worth knowing 
 
 **Files**
 - Only markdown files are shown. Images, PDFs and other attachments stay in the folder but can't be opened from notat.
-- If a note changes outside notat while it's open, notat doesn't notice. Saving then overwrites the other change. Close the note first, or reopen it. The exception is a git pull, which does reload open notes.
+- When a note changes outside notat while you have unsaved edits to it, you pick one version. The two aren't merged.
 - Moving a note to the trash only works when the trash is on the same disk as the note.
 - Open notes are remembered when notat quits normally. If it's killed or crashes, the last session is lost. Your notes themselves are only lost if they weren't saved.
 
 **Writing**
 - No tables, images or embeds (`![[Note]]`) in live preview. They show as plain text.
-- No syntax highlighting in code blocks.
+- Syntax highlighting only for C#, Rust and TypeScript. Other languages show as plain code.
+- Coloured sections are notat's own. Obsidian and GitHub show them as plain code blocks.
+- A code block inside a coloured section needs `~~~` fences, because a ```` ``` ```` line ends the section.
 - No spell checker.
 - No cut or paste keys of its own. Paste with your terminal's paste key, usually `Ctrl+Shift+V`. To cut, copy and then delete.
 - With several cursors, Backspace and Delete stay on their own line, and pasting more than one line goes back to one cursor.
@@ -203,6 +246,8 @@ notat is young and does a few things well rather than everything. Worth knowing 
 - Vim-style keys aren't there yet. Every key can be remapped, but there are no modes.
 - A few key combinations never reach notat in some terminals. See Good to know.
 
-Syntax highlighting, a spell checker and Vim-style keys are planned.
+More languages for syntax highlighting, a spell checker and Vim-style keys are planned.
 
-<!-- TODO: License. Pick one (MIT is common for small tools) and add a LICENSE file. -->
+## License
+
+MIT. See [LICENSE](LICENSE).
